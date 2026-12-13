@@ -1,6 +1,7 @@
 # Our Erdos Problems
 
-Ziyu Neroli
+Ziyu Neroli  
+Our Proof & Department of Mathematics, Imperial College London, United Kingdom
 
 Each folder contains the paper, its Lean 4.36.0 source files and the verification logs. Open the Lean directory for build instructions and dependencies.
 
