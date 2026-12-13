@@ -1,0 +1,93 @@
+d1597ba7330e7cd98e3791a547a6c848a4d779c36e4977294c60f9f91b62b8a8 MultDefs.lean
+7c63dad5a58df31d8e106bf4867b786a2f9bd248853c7d4fd457a7521eb02827 MultExcessScale.lean
+'Multiples.scale_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+e55ff28a42d5ac07d8b60de3e38cd42b8a90e0807263c982248e69219b492255 MultDiff.lean
+'Multiples.diff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.diff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+41c5cb7977d9618976c6bbd5dbf639341e7a969ea550ce7e37b7205dfb92c2a6 MultTailBase.lean
+'Multiples.tail_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+1336d57d8e8cec880fbb59a2fa9a43376e7ef8e7d8cd4affad6b632a0c6a10a2 MultDual.lean
+'Multiples.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+d21f5f63256ab5b0a3e8bb37ba966a27705ae2165fe5e81cac942a7dbc8beafd MultBorel.lean
+'Multiples.Sharp.lebesgue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.stability_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.unique_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+dfef195bd3c6776e9e4b740056392dd2d0495c0b0baf2f66adafbf0de3a9581e MultPositive.lean
+'Multiples.sharp_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.unique_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+9140e9bd7ee050cd24aa47448e84f6f4817aff6beb6f79395f967162b6ea963c MultSmall.lean
+'Multiples.sharp_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.sharp_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+cfec2e923b5e4796999066aebedaac76f67c2975a6f40eacb833537fc77cc9bc MultIntegral.lean
+'Multiples.weight_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.smallWeight_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+f04eba56b74a85fc5d2c8ebcc85dd20df264e3c816700e522d43aa83f71ed39c MultConstructMeasure.lean
+'Multiples.exchange_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+05c252c9377cf67015215e5af60f855665afd09c1529f3748f8d7345673e67a0 MultExcess.lean
+'Multiples.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+131d3bf8708fc517ff4c5acfb9042278b751d5295045d03a47ecc344ed170fb4 MultTable.lean
+'Multiples.table_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.table_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.small_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.small_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+ca354679ff3234cee43dadab24e48af326a7cd471dcf8fac574bc71eea94a0b4 MultTail.lean
+'Multiples.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+d09a8ee314569db814fba17d145f85ef8b8bb561e164bf6ce9730f49889e8ff8 MultHoles.lean
+'Multiples.holes_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+c3976d37a4e82e986db08faace21666060fd133f1a7af2976fe1969b13e9ac23 MultBounds.lean
+'Multiples.large_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.full_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.outside_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.third_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+4b8133aaba0eebab43c6297c29b6be0d66b61a51bbfbb052a871435fcac612e9 MultConstruct.lean
+'Multiples.exchange_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+3dc14b6674a6350cef6ffd7e5870fa52b001eae13a4a685d3b9eb6e7838f61c7 MultBudget.lean
+'Multiples.cost_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.cost_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+41489a3bf63566a7c81a4cecf449f4516593a3b21bb9da88bca87d59b0633d93 MultOriginalWeight.lean
+'Multiples.original_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.original_weight_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+e2369dfc912629d14a01e2560a6ccc8842a61aac926008f1a8c426ea0def00b5 MultConstructAll.lean
+'Multiples.first_construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.exchange_construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+274a8a295165be69dab13b3edbb49d25a11d7a934f7b6f71aa8a0d8bc3979b99 MultCuts.lean
+'Multiples.sharp_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.sharp_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.sharp_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+1686d6f138b8db6a9570f55a14316d67cd3258ab77502805cf75c17ee29ef15f MultArithmetic.lean
+'Multiples.excess_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+cd6fc7b849037282056be16b25bd125aea2cb7e11c18a327c14205b0923b1ab3 MultMain.lean
+'Multiples.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.positive_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.unique_above_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.unique_half_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+d04fc30a82565d93b835b41b989e856a7b0567cb26d56cb92e19b183355c8099 MultExact.lean
+'Multiples.admissible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiples.extremiser_half_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT 23
+PASS MultBudget
+PASS MultDefs
+PASS MultExcess
+PASS MultIntegral
+PASS MultBounds
+PASS MultExact
+PASS MultMain
+PASS MultPositive
+PASS MultTail
+PASS MultTailBase
+PASS MultOriginalWeight
+PASS MultDual
+PASS MultConstructAll
+PASS MultBorel
+PASS MultArithmetic
+PASS MultCuts
+PASS MultSmall
+PASS MultConstructMeasure
+PASS MultHoles
+PASS MultConstruct
+PASS MultExcessScale
+PASS MultDiff
+PASS MultTable
+REPLAYED 23

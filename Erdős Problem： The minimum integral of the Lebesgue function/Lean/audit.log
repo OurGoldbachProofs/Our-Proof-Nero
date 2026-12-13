@@ -1,0 +1,530 @@
+9e7c33ce28da6338af3c172a91bc9dede8dc3b93f4419e25f550ff3182f5e2bf LebReflectShift.lean
+488eb5fc2f0dabd3f1530c10ddcef536716e34b918fe4665f298356e9e6286ea LebBase.lean
+fb1a984458d0ebe39e2a32ec697bf1f61a6dc84a792158b2229f7acaab7c3aa7 LebChebSingEulerRL.lean
+'Leb.euler_cos_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+66310a5baf58520e14317394eed2b2bbf7cca8e43ff3357db6d4f2da3380f735 LebChebSingEulerRem.lean
+'Leb.euler_rem_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.euler_rem_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+a2315a3e1c70a6d5845ad3e46d3da13ea32fb6e3d02fbf238d7ccbed574490c0 LebChebRegPrim.lean
+'Leb.centered_cos_primitive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+404f486dcf5110adbfda3aad22f699e254526b221d8517ad8930f27e6951145e LebChebSingEulerGlue.lean
+'Leb.euler_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+f53b3b75d36c1fc287a4fefbd29809edab58e6eac83f3a6087b5a186bf5947f4 LebChebSingTail.lean
+'Leb.cosine_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+23b34a9594b433b699be77d3be3a8bdc5513a593a704f4bcab5c24ff9d154355 LebChebRegLog.lean
+'Leb.reg_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+70692805a29c0eff2e3373dff0e186199e713c3a630de4d18c065f39250426d5 LebChebRegBound.lean
+'Leb.reg_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+b682bbde570d155606ca68b3857305cf160bda3b8603e080836ec6d4082622b8 LebNearMomGeom.lean
+'Leb.even_fraction_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.fraction_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+17cd40cb3d1947a7c7e1534259a4e9d83f7c0fd7e16cf86b186a85691b2b4f9f LebChebSingFourierCoeff.lean
+6ea47418f2c4a5cbd232dec732d68793fdeeb2f2724fc6f0a7007b7b4ee9f3f2 LebExamplesOpt.lean
+'Leb.Examples.three_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.three_value_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+73bf2f89d555ce9e8eec5a3acf024c6a690abe391aea3202cf901cb2a4a400b2 LebChebTranslate.lean
+'Leb.cheb_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+f855376bfb84acbba4c7d949f3339d2e38febfbfda177a12e3a4979b0802306e LebChebSingEulerHarmonic.lean
+'Leb.euler_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+a0511af40460a042be084b19a40ec0c03090ba4cae9eeb7ae631e88700f7547b LebChebSingFourierInt.lean
+'Leb.sin_fourier_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+f421bb4e301bfda0f2e62eacee5d9872a477967b404c38d699446fe28c8163e9 LebNearMomPoly.lean
+e8c4e80231de813f950a646d894efe5d3ba414664427ab09643f4c54625d4e0b LebChebSingFourierLift.lean
+'Leb.absSin_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.phase_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+273853c15e34ba6155953ac631898ebaa24995f2b5986865ec5a17adb3212188 LebNearPhaseWeight.lean
+'Leb.phaseMajorant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.phaseMajorant_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+0feda257ac4e97067b1ef29c930e3a35cb90c6f5df53e48fb4362493a68a6e59 LebRecipFirstAnalytic.lean
+'Leb.poisson_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+494ffef67196fbea0654067a86d611ae02d55f1a1d58d9e6aaea8ccf0bce7584 LebFarForm.lean
+'Leb.bil_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.bil_mono2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.bil_add_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.bil_smul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.bil_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.bil_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+0cda284bc3778bfcc7b68da7ebaa7d54808ecfa617d8b2809501e2867fc47981 LebRecipFirstPolynomial.lean
+'Leb.wave_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+90e2558f5411440b85fc4531b8fbea3bcc013cfdd6cd48ab7c9472d4e18243c8 LebRecipFirstKernel.lean
+'Leb.poisson_trunc_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+6a02659fefbd195e5624ce36d52bd6c0669167adad4022cbdad1a033653fad20 LebFarGridSin.lean
+'Leb.grid_sin_of_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+90bb9c0e08933f651809df324a3d9842969b618cce46f2a6389b61ee63a3728b LebNearPhaseLog.lean
+'Leb.logDeriv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.symmetric_sub_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+06f410e5c6e0ad99d90eef8258106aadb643395e9be4a20f112f9b56ab866b4a LebRecipFirstSquare.lean
+'Leb.wave_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.wave_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.wave_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+e7035e711364579676e93543abb07e22a1321ce106dd71b52211277e73f4daae LebChebRegMono.lean
+'Leb.reg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.reg_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+4f94a7791574fbe42ebe6175ff7a8d4e75c31b19728e2f226f0ccb9c0085d18f LebRecipFirstFilter.lean
+'Leb.filter_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+b34c6bd9813c8974923cd3613b36145609e5d5a4e9766c85fd4facdb5fd3c0ff LebInverseContour.lean
+'Leb.contour_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+108c3aa807046b55ece7c884ef07464a3686a8561e01102dc39faa2e6132a2da LebInverseComplexAlg.lean
+'Leb.zdiv_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+4b5f14c3d6ec78009e7d0be96ef616bebf1bf83c8e689c9f8ae1300187621234 LebZeros.lean
+'Leb.zeros_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+1ce3c5c400516228671974b0c8af12e5e086078132d28dd2578818b4317187d4 LebAttainBound.lean
+'Leb.continuousAt_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.numeratorIntegral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+c5424bfb4c308f3636e07529ca36b2ab8f0df1347d1021cf9c1944595f05f600 LebReflectAlgebra.lean
+'Leb.split_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.a_cos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.a_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+70ee386bbdbb59813e19b23673b674467e86dff031372c70de559c3c0d15a7af LebReflectNodal.lean
+'Leb.atom_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.basis_mul_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.basis_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+06033cb48ad348b8d20be1c2683febeaba0b2c946c25334e37835b3a12c641a8 LebInverseSwap.lean
+'Leb.mode_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.mode_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+153e2788fe83d0ff9328a24866539dd20fe86f5703db9895435cd658e0854d0f LebReflectAngularSub.lean
+3d5bf771e8099f3717eac6130dc7df53ca17c39dee3a0eba7c46b5112837ff07 LebInverseUnique.lean
+'Leb.fourier_eq_of_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+8f5f4580deb25b66d0b40cba3c0af078898d02a3a94de8ace9e8d37e196f466c LebReflectMassA.lean
+'Leb.massA_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+fd17387be217e8c3825ddf245085d6b0e1bb6aa2c7984b844822c234c9866669 LebChebNodePoly.lean
+'Leb.cheb_prod_cos' depends on axioms: [propext, Classical.choice, Quot.sound]
+525a7f4f399511e27a063a0d1d9d3dd441d5b1b57b11a43601514989d8d68bcb LebChebSingExchange.lean
+0aa45862511a767ee380482368cf54f89eee0af913fbe4f195b1b02ca4ec7bcd LebChebSingCombine.lean
+31b50e226c67e69bec7fc5da1f2f8d616fc0b2417c17e501dc4f187a9424b1b8 LebNearBase.lean
+97d801345de41ff9a0a253af52f76f8fc29730f4fb16fd1bfe9a0d45c57bbfa7 LebChebTrig.lean
+'Leb.cheb_sine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+0496ecb0c229459d381abd8c5ccb1515349c5f9b7fcd826c3e4d263812bbcffa LebChebBound.lean
+3c277361b0f9ee9342c837cf9f72544675974a4bc61a7b38420c3bd83ec1bd04 LebExamplesBasis.lean
+'Leb.Examples.two_le_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.two_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.three_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+ca58d5401027ac584069e6ff29b0468ed3d2165ef88e834645e59eb315cd3880 LebNearOscWeight.lean
+984ef02494946ae1d8d581475cb86078aff7947011282320d9bcb39ed93959de LebReflectCircle.lean
+'Leb.Fpoly_deriv_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+9aef734a5883afe58e6a1c53dec170a5daf117a974e182b2bfdd3582acda546e LebFarError.lean
+0377293b241d62a3b9823931a5bf241502a5d1831b512d39f1c9fb0c367deb6e LebNearWeight.lean
+'Leb.weight_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+2f243ea1dc60a7c2163070e1d3c5ac1b4bca99339cb24ae5523a729b1e6df544 LebFarTransport.lean
+'Leb.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.paired_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+668ab1aabecc1bfded4bee4da5a74a2058e7aef88a494cc2b946f27428734f00 LebNearPhaseDiscCore.lean
+7e2279aac65903e2df90985b873aef445342f32c8637ed89c41cd7b16da6998e LebNearPhaseRot.lean
+'Leb.rot_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+7d8b80a2dc82f66559cb5120285b399e0297d9c4ef66f35cc02485015f4bab3b LebFarGridQuad.lean
+'Leb.grid_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+35ccb8ded864b2b78a6c14ac3e98fd16a9b19c5014b58acbd486190767b68d51 LebRecipBasic.lean
+'Leb.continuous_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+78e86490de18ae8eb5e60db38c7c714c32fe9ea5981f121272697caffd725a41 LebFarGridProduct.lean
+'Leb.grid_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+793686829125f11d947bc21b0d83979357ed901ab8f914c949256890b8cdeec2 LebFarGridError.lean
+'Leb.grid_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+2b93b60cf13a1f921099426caa2651e97b378152ba16128c5bc199c9f1f76427 LebFarWeight.lean
+7a589925ca8721f83b2f54b12e416e0bf47a363a28b059a264fbabcc430ca5c6 LebFarMassOne.lean
+30253cb88191fb5ab0161899debae6dc004f449044c04200d21800e9371e859f LebInverseKernel.lean
+'Leb.a_shift_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Kd_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+f385e222239d8045c37bb99b0f50135e1c9cc8bcbe02045e4fb2f85e5ac9a185 LebFarLossPoint.lean
+'Leb.FarLoss.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+68f4b7e4e8f8881c25dfcfc92689adda3e1762412d6168c4dd2d346a2f9885da LebFarRate.lean
+'Leb.far_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+1c35936a9ed175566d0a4e321043dfe5f4c1879c2cb305fbfa5a67cdfeaadde1 LebRecipMom.lean
+'Leb.poisson_first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.poisson_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+06cf58317cea82c277c52b486051bb1eb0c1ad670b9e5586903435011f2c16a4 LebRecipSecondKernel.lean
+'Leb.ReciprocalB.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+0e5c92b99180f6639a7b76aed238b3bffa3f9db8d005c830d27f2968d008008c LebInverseBase.lean
+2eb991a63d81dc6a0c883b823ab2a9df9a3f1bd34f3d44063ed23c492988042d LebChebSingEuler.lean
+'Leb.euler_integral_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2495bb9975c910bbe862176d4089abfe93b3e5df8bfabdfc77bd0ada3a5e1ad0 LebRecipSecondFracAux.lean
+c27b711911963c919cde33a359220e918f5bb9249e94a16f78fead71b4b4dcf4 LebChebSingFourier.lean
+4590f3c668046856622738d93df8100214106aa7722a61f487b68e69961dd98a LebInversePoissonMode.lean
+'Leb.poisson_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+94f2f8ca7771ba16e297a9bc514c56592cf23dfb2451fd326fc02c3054b15e60 LebNearPhaseBound.lean
+47ed7b4002042aa318783c42194e2ade06bf40b7ff8158e1ef8a4eb1f57c089b LebExamplesCorrection.lean
+'Leb.Examples.correction_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+7b8cc3f9ffdc1989fe76f07d60adb9732e63e385d1b9f7ec6bc5ae55b9ff52f8 LebInverseMomentBase.lean
+'Leb.inv_smooth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+1b23f38696ba3d5d78ab8b9523e7dc0d8ce7eaa9ac2d30140919d3797f52ebb5 LebNearPhaseLip.lean
+'Leb.phaseIntegral_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+94851f4c79fb99e0ebd7bbc41ef31385fbeb276a7ba9046eef3e654cb88c5962 LebFarGridKernel.lean
+'Leb.grid_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+955554408b5b35924387db5b4fe43229f8be2eaabf05efd7595738ed6b0757cd LebRecipFirstResidue.lean
+'Leb.wave_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+0899aed54e361422ed5902003441297d7c66f0aa2a0c01074b8c47530bb3fec9 LebRecipFirstError.lean
+'Leb.wave_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+7bbf2b03cf6f3cac3db37cccc6babea431a5937ffe200d0aa86c53868e26df81 LebAttain.lean
+'Leb.minimum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+6a0306dd43553db006af4406b7ac299d0e048dffacd664f052b358763d2e9d33 LebReflectPoint.lean
+a16c0d2152a01f3cc0aaa0a366426077fe6e2cc4e90dd66f14fe8a727e8bf22f LebChebReg.lean
+'Leb.reg_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+6ea11db263f63a81cf19fe73a6e5e90c36fc5624b2e09c81120cbed978099e08 LebReflectAngular.lean
+'Leb.mass_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+5d64bcb47215b98facba507121cadbd0995d08e1dca5a72fbf0521afabfa775a LebInverseTranslate.lean
+'Leb.kernel_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ab664419fa504c9efa89abccc11b3c3f5c2dfe6f94448583dd9a931c520d1d88 LebReflectMassB.lean
+'Leb.massB_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+128c89d6df22cccce7f92bd93c931f8482ef6587c4dea4c02ab7503be5f86422 LebNearGridRatio.lean
+bf57482f9dbf067b4327883f3172d639f04dc04f198184e61f8abbf35f060c2e LebChebNodeDer.lean
+'Leb.cheb_omit_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ebed1b2d59ab0d697d9b109163505b01262322a1b71bdd482411034c73c0afa1 LebNearMomSeries.lean
+'Leb.momentCoeff_even_of_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.momentCoeff_series_of_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+a6ec2091af9078b878b9cbfc8d0f81e6f07b9ba98ac198df5c92e5d24e5501d4 LebNearMomZero.lean
+'Leb.sumQuotient_of_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+0cea76dc20cc1bf6b68e725062c9e1b43cb04c8499e8afe7718c9d7145a4ccf1 LebChebCombine.lean
+'Leb.cheb_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ad64f253c3d03ff851cd435e30fe84797b6b41ed9e7352196071aa8eff860088 LebExamplesIntegrals.lean
+'Leb.Examples.two_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.three_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+19170ed34e280f531751820d8884ea5c344324ae185c02b69eef02d9cd0c1aaa LebNearOscCell.lean
+5ae840c2cd97d3a675422ada3b052045027e152af00bd5d199ab5e0a7ee53740 LebReflectCircleDeriv.lean
+'Leb.Fpoly_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+511e0b6b15b8780ac3e99e97a4e00abed86dc60c4889beef10421c074eaa4e8a LebFarPoint.lean
+ca1f338ea0f3b2da338673ebcbd8e8482ddbe4469047efaf31e97769d0b94e99 LebRecipRadius.lean
+'Leb.recip_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+23ad210c204ce6f13e48e7ea87909ad88e49199cd83a8e7a293b5698e3118909 LebNearJ.lean
+'Leb.nearJ_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.nearJ_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.nearJ_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.nearJ_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+f68cfcd9b5eed9d2e13dce0392a7e5acffa488c8551c78ea7eff47d26d74898d LebInverseKernelFormula.lean
+'Leb.K_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+cd59a5ecea05fa9aab87d7423a70e535ddd2f44fe8d7254a3f6ce14221875ba4 LebFarGridQuadReal.lean
+'Leb.grid_quad_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+1ca523f9b114f56ba874071374cdbd6007f954eafb9b147ae69e6568e20b8a38 LebFarErrorBound.lean
+'Leb.discrepancy_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+e58e36cd43c32a6befd0cf4dc10e5b29dd0e86170dd1b4c103e080591b218ab2 LebFarMassRows.lean
+6ebd5852c8ec8b74e721ebbb7a58d8e597669b8c4b4c0ff5f580ab86b5ed005d LebInverseKernelLoss.lean
+'Leb.K_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+f95810e14d599c31db4e5f77cc078e5e9fd3e800305df7973e0661eee48fecfc LebInverseShift.lean
+'Leb.zreg_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+411902351c8d02fff9b408861e88825bc20f1e3311fe7912a4ac318aeb6cc318 LebFarLossBound.lean
+'Leb.FarLoss.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+1835079b86eea32ad1e14e4892c74917fce074b39ab37f058134c6347dc016ba LebNearMomRot.lean
+d7b753fae86a2861c1e045d58ba8ef9d55e806b8209837753b118ca36a6ad3b1 LebRecipSecondFracNorm.lean
+b34cca8c80b49f98beacbc9d82767a2c9a2527039245aeb560949b3a7d7799d1 LebChebSing.lean
+'Leb.constant_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.singular_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+11cbc4a2697a73b1ab80402a103d34aaabf6e60005b958488ebea3908cc07053 LebFarWeightFinal.lean
+'Leb.far_weight_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+1f93285b5640de284b87353a82d6a0abbadeda2372bb3c276dcd417df7f52d69 LebInverseAux.lean
+d246e337a1539d1ef6b66e942213caaca60e43d624edf8031de96eceadad0dcf LebFarGridSinReady.lean
+'Leb.grid_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+9cbff46b5845f0884bf65d71243d351cf92968fd7688fd50568ae9c6339ef41c LebInverseCommute.lean
+'Leb.smoothC_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+debd5a18511739b4d43b83c28e63480bc6c230074f3afd5a0213ad894ba8c492 LebNearPhaseNum.lean
+53c5862520bf03fcc31a68913c51f3550842835d047df7910a5c9d14c1b85bc1 LebNearPhaseRaw.lean
+'Leb.phase_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.phase_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+91b22330a5ea3d2bd810afd0ba89e860a0a78ea2ad08d5162bdecaddd71de69f LebClosed.lean
+'Leb.lower_bound_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+fdd5988db00fc10afab74334af6542ba71a7a183878e1be3c33196dd0cc21eea LebInverseStepMode.lean
+'Leb.mode_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+df1301ee5510c6dac5c0b7ea836e52e863130ec5d0217df8bb067d383d282302 LebReflectMassUpper.lean
+'Leb.massA_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.massB_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+1083dd859e4a99d664b4cc20d000a56ac5a2203b4a990eea4587268bb65f25ae LebReflect.lean
+'Leb.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.near_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+f5db4a6f3c800fb60166c4801f053ed9f4115dd19feba7b569d60200530844fc LebInverseTranslateK.lean
+'Leb.K_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+634f04b758659013ee2326eb613296974af12a1c060c49318328b80879c8b8b5 LebChebNode.lean
+'Leb.cheb_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+1f710907ef4ab5a39f80d4a54dae170c06438544580d750a1d14ee13fddac772 LebNearGrid.lean
+'Leb.grid_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+009c740c6c23f0522367f2133c8646493048ffd4ab59718f5a4ce554cd1249fd LebRecipFirstPhase.lean
+'Leb.first_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+55998faff08b8eb149a09f2d8986f774afb02e1621916da16ce363582e251a6b LebNearFourier.lean
+'Leb.near_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+a8415774ceddd7b6d7b00a408361e1d2732d949abe232eb7f3e34f0abbc4a170 LebExamples.lean
+'Leb.Examples.minimum_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.two_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.three_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.three_chebyshev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.three_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+aa97ee8124341446e33cfbba475fd3844e8a7197148caed95051eaaca22f769b LebRecipUpper.lean
+'Leb.smooth_upper_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+85114a8cbca2b733b07bad77c31aa767663041455dd90b804f3f714f77a7b18a LebNearOscSum.lean
+'Leb.Osc.half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+96675d58273bf8890213332100614a478790552faf7b710e704980b2d47e17d5 LebFarMass.lean
+'Leb.far_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+0ad36451c2ffd6a40ffd96409254abf28b8d6b1dca053cdabde5795e723c1901 LebFarGridMass.lean
+'Leb.grid_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+28e6a74b2a66e3729e26ffedf7f026196afc50c20de2dfdb1e971cf6bc0016a8 LebFarCompare.lean
+'Leb.Far.bil_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+63db3ee75ed9be772bc1fc0d5ac503e04f1f4e4417f8bc35e873097ddab61d2b LebFarLoss.lean
+'Leb.far_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+0cbb0b17aa081f0ce77793262450d2e4c1e7b7140e444fb5ebac259a32ceb276 LebRecipAnalytic.lean
+a3dc2a848a628a0633d66bf5ca274781c11de35cb264b433a1f5bb0007a96aa8 LebRecipSecondFrac.lean
+'Leb.fractions' depends on axioms: [propext, Classical.choice, Quot.sound]
+29ae349d0738948deb071fb02b065f10a78bc351ef1e405175261076b6649d06 LebFarErrorGrid.lean
+'Leb.discrepancy_of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+3aa7cb592dee8dcab0306d3c7fa6bad24f83fa3bc0403b18203c2d281244f570 LebInverseJoint.lean
+'Leb.continuous_inversePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+f74b3a44141ca34147b5a5951a45d26d71732eeabe5cb25be451bfb748cdd2dc LebInverseBounds.lean
+'Leb.smooth_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+6b4ec11143552d34f54e9247404b6350c5c0e422504d82ec55b75892c9cebe26 LebInverseSymm.lean
+'Leb.inversePair_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2ffb6ac13c4430764b435cbc9a943a6812228bd9337ab16063ca8d08aed86ba3 LebExamplesLimit.lean
+'Leb.Examples.correctedPartial_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+55051f354db1da5b204098ee6a632272a0120d886e41d1404b85684ed2c7ad03 LebInverseOne.lean
+'Leb.inverseStep_of_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.smoothC_inverseStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+2a2849cd918562839fbe5c057f3e616c9461ea1c3d6e05c633defda95165cb4c LebMain.lean
+'Leb.comparison_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.minimum_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+e666141ac89e39c9694ae8332d5923fc4e8bbe6265068291d37d642e8532d350 LebInverseComplex.lean
+'Leb.zH_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.zH_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+0be5808a979bd839c68cb33d8347057b37a97494e5899392b2c68d09c79b08c8 LebNearMom.lean
+'Leb.partialFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.sumQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.momentCoeff_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+71921538671eb1e3a9161881f85b1a98610e7e1cc2a0c19a4decdf49d31e71f1 LebCheb.lean
+'Leb.cheb_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+040b138467dafb77fee84d68bd135e9ebdf27a80e544e1b0a2c952601588c366 LebInverseMoment.lean
+'Leb.inverse_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+38b8f256cc73f4db00d4bb25f3ff05e60ef06c25dacdfcc33fcde7ee08c762b9 LebRecipBound.lean
+'Leb.smooth_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+42f189f42e2f9d9e3fd2349033ac192e2a9d899c92bc9a5051d34f12e2030546 LebExamplesDyadic.lean
+'Leb.Examples.minimum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.doubling_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.dyadic_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.dyadic_increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.dyadic_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.dyadic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+6d70fc31ddbbdfc60ea662ac3817def3e79fc981cf3f16818f446d64c3ff39ba LebRecipSecond.lean
+'Leb.reciprocal_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+aa71e3fb44a1d5af1b8461b5153783772907355cf48c8677975265efdc9050f6 LebNearOsc.lean
+'Leb.oscillatory_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+22ed9493932e36f499c6d76abe5e8513f60efdf213d166ef8d3925d7c55f99e8 LebNearPhaseDisc.lean
+'Leb.phase_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+299a3d5ca368c931163b91e030bef0e1c0d37a3d76fb5f6598e3e191451b30d8 LebRecipFirst.lean
+'Leb.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+7cd443d48640771f12591c2091f336cded6e39e307e3f6519ac03e99730e3468 LebFarGrid.lean
+'Leb.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.discrepancy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+a236eb2da10083d04b66455cebbeb2f8ee14a8396c08c297f5f09d8a2995fe77 LebInverseTwo.lean
+'Leb.smooth_inversePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+6a6c173d717cf55c211688267ce01ed196efc6debafb813cb12cf8e5268fb132 LebSets.lean
+'Leb.minimum_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+d8483e59803e3dd8cb6194b630e73d142f44fb61462f37923829fbf9e684cf30 LebReduction.lean
+'Leb.comparison_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.relative_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.minimum_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+485e7ce88a8a727c87c711ba75bead1d15dd32fe47e10e8f52862b4bbf9c91e4 LebInverseError.lean
+'Leb.pair_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+4473716bcb9d8970d961bd6c1e97946fb331291f3576e86391cd658ffed8fcb1 LebNearIneq.lean
+'Leb.near_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+c161cdb26db37d61a0cfb49f397e4403d3e763f00360653bb572491e84c41c80 LebNearPhaseSingle.lean
+'Leb.phase_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+0156f87714d20a5a8fb3dce9ee5113d4a6d1c03e737133e1eb1a8acceb917b8e LebExamplesConstant.lean
+'Leb.Examples.constant_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+9ffa658cb5950a56a32e0cc9ab04c6a692982ad58d1700f94a49a69619a211d7 LebRecipProduct.lean
+'Leb.reciprocal_product_of_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.smooth_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+2783f75b703a55b88e1219796de682932ae05d83c08ca26e08ae8c5f4496b6f0 LebFar.lean
+'Leb.far_of_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+485e17fdd5dde1946e954cbefe762bf1271c78abae0741703e88f71ed6dfe652 LebInverseReal.lean
+'Leb.inverse_of_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+c258141efd801a63c6aa4414257de7254935e76ba3a6d5eb34964f34cf32e3be LebNearComparison.lean
+'Leb.signed_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.near_of_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+2ae0e6f2c7c84fc027ea0e93e6bbb74c2c61f21c8209ba9264eff9bd56d508b8 LebExamplesAll.lean
+'Leb.Examples.lebesgue_as_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.two_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.two_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.accumulated_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ab29606bebcc7a66df06f829d2314a3e49e875e0cfc4f1290e00b1df71988784 LebReciprocalLemma.lean
+'Leb.reciprocal_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+37c90d39f02cf0280cfeaca269d473364f23aa8204ec129e66a34f860740d63a LebNearDerivative.lean
+'Leb.phase_derivative_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.phase_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+40ac5d481500954e503af4fb2a83aee2c4bee035183231fad002f8da2d1c030f LebNearDisk.lean
+'Leb.disk_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.disk_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+022860b2b6e5fa91eaefff112f2e71983b24fabbf71f24955e33e39dd07f53e7 LebInverse.lean
+'Leb.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+ed572930479605f1ca3f60f518a7f33247e40ae4a87b9603d5c6d1164eff7462 LebNear.lean
+'Leb.near_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+55a96e12923237d16defa64f3c6058744dc8b84a3c5d0a2c9d2b070808878957 LebFarFinal.lean
+'Leb.far_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+edca987fb6a94bf6bba983eeaa2cc1e41d18a88e5e839a03e06c98ece2f3b5aa LebIntegral.lean
+'Leb.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.comparison_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.minimum_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.minimum_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.minimum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.doubling_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leb.Examples.constant_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+df42383f26733a649592f593b74782a9a793202861297a8fa57968b7da043a5d LebPaper.lean
+'Leb.reciprocal_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT 163
+PASS LebRecipBound
+PASS LebFarGridSinReady
+PASS LebChebSingExchange
+PASS LebChebTranslate
+PASS LebNearMomRot
+PASS LebChebNode
+PASS LebReflectAlgebra
+PASS LebChebBound
+PASS LebChebRegMono
+PASS LebExamplesConstant
+PASS LebChebCombine
+PASS LebFarError
+PASS LebChebRegPrim
+PASS LebChebSingFourierInt
+PASS LebNearMomZero
+PASS LebAttain
+PASS LebReflectMassB
+PASS LebInverseSwap
+PASS LebChebSingTail
+PASS LebRecipFirstPolynomial
+PASS LebMain
+PASS LebInverseReal
+PASS LebInverseSymm
+PASS LebRecipFirstError
+PASS LebNearBase
+PASS LebInverseStepMode
+PASS LebFar
+PASS LebFarLossBound
+PASS LebNearOscWeight
+PASS LebFarWeight
+PASS LebNearOsc
+PASS LebInverseTranslateK
+PASS LebRecipFirstAnalytic
+PASS LebFarLoss
+PASS LebChebSingFourierCoeff
+PASS LebNearOscSum
+PASS LebExamplesLimit
+PASS LebFarGridSin
+PASS LebChebReg
+PASS LebNearPhaseRot
+PASS LebZeros
+PASS LebNearPhaseDisc
+PASS LebNearGridRatio
+PASS LebFarFinal
+PASS LebBase
+PASS LebNearFourier
+PASS LebClosed
+PASS LebReflectNodal
+PASS LebNearPhaseRaw
+PASS LebInverseCommute
+PASS LebFarGrid
+PASS LebFarRate
+PASS LebRecipSecondFracNorm
+PASS LebFarGridMass
+PASS LebRecipBasic
+PASS LebNearPhaseLip
+PASS LebNearMomGeom
+PASS LebExamplesIntegrals
+PASS LebInverseKernelLoss
+PASS LebReflectMassA
+PASS LebChebSing
+PASS LebInverseContour
+PASS LebNearOscCell
+PASS LebReciprocalLemma
+PASS LebInverseUnique
+PASS LebFarGridKernel
+PASS LebNearDisk
+PASS LebRecipFirstPhase
+PASS LebRecipFirstSquare
+PASS LebInverseComplex
+PASS LebReduction
+PASS LebSets
+PASS LebInverseOne
+PASS LebChebSingCombine
+PASS LebPaper
+PASS LebNear
+PASS LebReflectPoint
+PASS LebInversePoissonMode
+PASS LebExamplesOpt
+PASS LebNearPhaseLog
+PASS LebFarErrorGrid
+PASS LebInverseBounds
+PASS LebInverseTwo
+PASS LebNearMomPoly
+PASS LebReflectAngularSub
+PASS LebInverseKernelFormula
+PASS LebFarErrorBound
+PASS LebRecipSecondKernel
+PASS LebExamples
+PASS LebExamplesCorrection
+PASS LebNearPhaseDiscCore
+PASS LebNearPhaseBound
+PASS LebRecipSecondFracAux
+PASS LebReflectCircleDeriv
+PASS LebNearComparison
+PASS LebFarLossPoint
+PASS LebInverseComplexAlg
+PASS LebChebSingEulerHarmonic
+PASS LebNearJ
+PASS LebInverseShift
+PASS LebFarGridQuadReal
+PASS LebReflectMassUpper
+PASS LebAttainBound
+PASS LebNearIneq
+PASS LebChebSingEulerRem
+PASS LebExamplesAll
+PASS LebFarMassOne
+PASS LebExamplesDyadic
+PASS LebRecipAnalytic
+PASS LebFarTransport
+PASS LebNearMom
+PASS LebRecipSecond
+PASS LebInverse
+PASS LebFarCompare
+PASS LebFarGridProduct
+PASS LebInverseMoment
+PASS LebRecipProduct
+PASS LebExamplesBasis
+PASS LebFarGridError
+PASS LebNearWeight
+PASS LebReflectAngular
+PASS LebRecipSecondFrac
+PASS LebReflectShift
+PASS LebChebSingFourier
+PASS LebNearPhaseSingle
+PASS LebReflectCircle
+PASS LebRecipFirstKernel
+PASS LebChebRegBound
+PASS LebNearGrid
+PASS LebFarForm
+PASS LebInverseBase
+PASS LebRecipUpper
+PASS LebIntegral
+PASS LebRecipRadius
+PASS LebFarMass
+PASS LebRecipFirstResidue
+PASS LebFarMassRows
+PASS LebFarWeightFinal
+PASS LebFarGridQuad
+PASS LebInverseError
+PASS LebNearMomSeries
+PASS LebChebSingEuler
+PASS LebChebSingEulerGlue
+PASS LebCheb
+PASS LebChebSingFourierLift
+PASS LebChebTrig
+PASS LebInverseMomentBase
+PASS LebRecipFirst
+PASS LebInverseAux
+PASS LebRecipFirstFilter
+PASS LebChebSingEulerRL
+PASS LebChebNodeDer
+PASS LebInverseJoint
+PASS LebNearPhaseNum
+PASS LebChebNodePoly
+PASS LebNearPhaseWeight
+PASS LebInverseKernel
+PASS LebNearDerivative
+PASS LebRecipMom
+PASS LebInverseTranslate
+PASS LebReflect
+PASS LebFarPoint
+PASS LebChebRegLog
+REPLAYED 163

@@ -1,0 +1,587 @@
+c710ab94787e4321f2b075a464bfab6c9e7850cff2a490d583a5b2b66c033c3a SymMidpointInterface.lean
+4727639f0b7082afbb6d8732fed533d7cd94599085a8ccf82c09df6e6b56e6a8 SymAverageJoint.lean
+da55fef33f6ab42c0ca6edb2f565cd24fbe5eab4c8969d349a5a4af60116ebf3 SymAverageFactorSep.lean
+'Sym.Average.lp_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+b38f6f7e1de1fd60ec5db88def9acf79d590d2a498279370ab0f93a08f108d98 SymMidpointProjection.lean
+'Sym.Midpoint.open_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+10c712448d9d3c5182df9f983135036d7ff98306247f8fdbbaae1360c1cd5587 SymAverageWeakReverse.lean
+'Sym.Average.simple_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+e426c6085fa1366bc7833baabaa9eb82f4201b6cdcbe900a7d1b88450b692877 SymAverageWeights.lean
+'Sym.Average.projected_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+db0f543d07c57c67910ad2b06781c8f5285e9afd66dee9e17961b304961a0edc SymAverageProject.lean
+'Sym.Average.project_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Average.project_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+8c1e360beb19c706b4f20e731a56973c4c8acc1e8ec57135d9e618109655ce9e SymAverageRotation.lean
+'Sym.Average.rotation_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+8909362fef91207efcf2483811fe951f4e9080c39adfe504ca16aedde1beb3de SymAverageCorrelation.lean
+'Sym.Average.correlation_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+b6e7717da977c295f93535163e952553ac11b8d347ef8f226f6387e6b4ec00da SymAverageVdc.lean
+'Sym.Average.vdc' depends on axioms: [propext, Classical.choice, Quot.sound]
+355508c9be9af9bc92e42f134b3ab6a02bc21636717a1db9b1c84122c1dce485 SymAverageConditionalCore.lean
+'Sym.Average.proj_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ca12b34ea6dd32b07b436ae2c25c42530da942ef6f42dff946d3267f6399ede0 SymAverageWeakErgodic.lean
+'Sym.Average.mean_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+be115120bb2f012cc9f4e31ca62a49c96bf8a33c794d54e64219512ab6cd483f SymAverageWeakReduce.lean
+'Sym.Average.weak_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+0789bcec8ba64fac2fe91ed59cc2179bfef9d5d36453fc6b6cf2a81b63261828 SymAverageWeakIntegrate.lean
+'Sym.Average.weak_integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Average.weak_integrate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2417822fdea863faa2fdd0e9ca2bc18ceef453d6d6b3d42f195fd181d7570358 SymAverageWeakKoop.lean
+'Sym.Average.koop' depends on axioms: [propext, Classical.choice, Quot.sound]
+9d1f4b9de2d149e0c0d7a8ce829fdfc5af371936849e2b57cf21e1eb7c170781 SymAverageWeakSquare.lean
+'Sym.Average.square_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+cb10cd5b51adc7862b3f6ef150b6dd7cfd68ec8a84cd6178278d485765caf78d SymAverageWeakCorr.lean
+'Sym.Average.weak_corr' depends on axioms: [propext, Classical.choice, Quot.sound]
+07952e36ab709de9e4efbcbbb884448edba222638b8f6642e11e44289e4407f3 SymAverageWeakWeights.lean
+'Sym.Average.continuous_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Average.real_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+02f0ea7419c296abf698a7dc61197713508c4651f0d6d4957032f7279487d3d6 SymAverageFactorEigen.lean
+'Sym.Average.eigen_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Average.eigen_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+34bc35c035b22b3c719e49866f8266a55d6e5382613f58c4179abca2e616b40a SymAverageSpectralCompact.lean
+'Sym.Average.compact_of_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+4597062da946406c7996b066849bb16ecdccd541fc4fc66d18577e8e800273f2 SymAverageSpectralLimit.lean
+'Sym.Average.weak_operator_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+beebcd954e3ede2443bd7ca0bb16e230b81f6bc1a66e7cbac13c86955bed0e1b SymAverageSpectralCommute.lean
+'Sym.Average.weak_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+ab96ed426e3ccf414b1046bf40ccae268cdff04e666073679b25932c08dbe380 SymAverageSpectralEigen.lean
+'Sym.Average.compact_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+491a3fb91ea7bff996765274b5917a839a9c258b7f0c77efa8848df927e109c2 SymAverageSpectralSqrt.lean
+'Sym.Average.abs_of_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+1010de70b983ccfe03e70964b97fd3f2d15213b6494a6d43b6a183a442fe7a2a SymAverageFactorPowers.lean
+'Sym.Average.rotation_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+39b885ae5cf53a510ad421ba6b8e67323f5685a2d3b9dc821c90deeefaabd39d SymAverageSpectralBessel.lean
+'Sym.Average.weak_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+56b08dbe3b36b0adcd4c1efa7ccd1d8b967648bc5f3d693591f388eddb77d50c SymAverageFactorEmbed.lean
+'Sym.Average.countable_torus_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+b8bfbeada5dc61fff98435cd5aa05adce1a9034d543c94a6b80d41d3714f72f4 SymAverageFactorDense.lean
+'Sym.Average.dense_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+737abe1f59e3021c66c9409f88124ba2c9511bbde80bb4cb06b094bdf4dbf7d3 SymAverageFactorHaar.lean
+'Sym.Average.invariant_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Average.invariant_haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+006b5d95ea7891ef42eaf0e73a9bfc98ec4d43d78666c444f68525135888d4ff SymAverageFactorCount.lean
+'Sym.Average.countable_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+71fccbaf7e9339cdc7d7f31fbec1fd23875418b9c6d91d0eaebff2568bde384e SymAverageWeakScale.lean
+'Sym.Average.unscale_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+16c60b9f90451b56599b60cabb4342ee3a0dce273da83bae2d80ba06b1960fb7 SymSieveCollisionDef.lean
+627083854505e73339179b509dac27683d0d2c891e0688ad15d48fb36303bc3d SymBase.lean
+ab390d60415072c073a3e03925ed7f93d6775d9d90af9131d7c525367466f4c3 SymSieveEndpoints.lean
+'SymPrime.Sieve.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.Sieve.mem_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+bf1a948a80ebf5c60182d5e5eca126080c0ee18f39bbb4dc59094d68c82ec2c2 GapsOverlapTrunc.lean
+'Gaps.Overlap.trunc_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Overlap.trunc_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+7f4393ff4e14efd344a6c11b16233aa9e78a5c20b9af4fe957c0924ae84442b7 GapsOverlapCRT.lean
+'Gaps.Overlap.crt_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+184d2b0881188e4b8872a3cacedd31b239c39b41b422cc4360b8fd5cb1ea2edc GapsOverlapMertens.lean
+'Gaps.Overlap.logPrimeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Overlap.primeProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+41160254c5b139801d2ebdf79ada98d1df757a55ba6c122e978d8d14f013ebea SymSieveCheb.lean
+'SymSieve.nth_prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+b6daa8f10cb209741a0762891854d1ba454f0cb05e76cde975e5f71e971fcac3 SymStationaryShift.lean
+b3f5a4b00b38c2f03d23a0982f46964ca81bcd583c2fad3f597b46a03762b923 SymErgodicBirkBase.lean
+f1bdca215c0f50d82ed1e7499e8f78e71580742bd6ea95fda362fb2a8c744891 SymErgodicBirkGeneral.lean
+'SymPrime.birkGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+a0b0ea44a7e62b57e812f9f787c02f08e0b47a5de571a994e4f5fa3adb8186ae SymErgodicInvariant.lean
+'SymPrime.ae_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+dedbea47b22a9b2ff1503622ce702bffabed8308ff2447b1afa9f5f44e6515c2 SymErgodicApprox.lean
+'SymPrime.ergodic_of_pi_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+3ddbfffeafae916cd5ac46515483b609accfb4c6923dcad481f7f60b7e2da07f SymAvoidArith.lean
+7de1b5f7988fde0b978835d072db0f175995f6a187fe05544fba95dbaf536a6f SymMidpointGraph.lean
+'Sym.Midpoint.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Midpoint.graph_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+682a13c8021e7aa19ba2e7dfda783268cb78e379c9aa6c55ac10cd9b6ff6f9c0 SymMidpointLeft.lean
+'Sym.Midpoint.harmonic_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+5b08964098ae967a92eec1e0c9be336dde35e7422528efab3f48d61882a36e3b SymHolderProjection.lean
+'SymHolder.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymHolder.kernel_haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+0fd23d5c668e95afd61180a738cd50440eee41c69a987fc7d821f499258fdb96 SymHolderDescend.lean
+ca0c5988629f98ea5656bd41540213f1d436706c0b85c162521d83a286cc4aba SymHolderDoubling.lean
+'SymHolder.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymHolder.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+660e73f9bb586643bc44f0ec3363c21ca6f7f733a844cf7de396c477aa583a1c SymHolderPlateauBase.lean
+f375629e83035339fc4b48d9c68840e7149f999eabdf99c86921a251a8b73b05 SymReturnsSelect.lean
+'SymReturns.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+2f177b615f9bedf453f2cbd86e081ecb647047cb6f7d6159bcab5c8c8d538239 SymHolderPlateauFiber.lean
+'SymHolder.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+721048116f63479cef7c121c895c03f3c2ca542e8c9f39b7e15dadadf2a85ed6 SymHolderPointwise.lean
+'SymHolder.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+0569d0310af3d2ddc6cb9b208539f11759cb287bb4a3a4f848b3c95965e6777d SymHolderTwice.lean
+'SymHolder.twice_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+c47854e9fbb9d2e4332541974fcae119ac90502b5c793e59524eecad377c0307 SymHolderDensityUniform.lean
+'SymHolder.uniform_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+a38624bb79a00bb1ce1dd90841ccad0ab2cf81965764812210a100cd159ca8e3 SymHolderOsc.lean
+'SymHolder.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+7ca77d2d9766b39f31803aa90c2c5e033b944f7f00e7ab4234fb5a91f524277c SymReturnsNoDecay.lean
+'SymReturns.no_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+f5acc80be056be496eb04b487c6b50f81abf09400b9a223c26eccdecad4f9783 SymReturnsTorus.lean
+'SymReturns.torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+9ce1aa80819cacf95aa1defc8e99cd7d3e7a81d85de6781441359e519148cd3f SymReturnsVisits.lean
+'SymReturns.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+def4df4f806ffab269b54c070aed2c6c25ead57f3c5c654a83361ddd31f3d53e SymTransferMeas.lean
+'SymTransfer.transfer_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+3fa59d7737229dfdc38408ae766143da9d810940bd29cb072f733e6367cd078c SymTransferGrowth.lean
+'SymTransfer.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+db177b1cb277fba945fb458b26c4365a0fe1c527f58485d179dd14b56d77215f SymAverageConditional.lean
+'Sym.Average.integral_mul_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+83618b12c65f3ad35338384c25e0df6d5c9507a2b48a027e84fbde1208629a32 SymAverageWeakOrth.lean
+'Sym.Average.weak_orth_of_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Average.weak_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+a59faa364777a292b5db37255ebaa4d2a4b29c879d351be6bf19270dd8c5ee5e SymTransferMarks.lean
+'SymTransfer.marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+c3cafe145baa08ffeabe3a3d4334c65c3236d3476b037472ef4df9a41c29e831 SymAverageWindow.lean
+'Sym.Average.zero_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+905e2ac68fc56ecbf9a5b3afc8082c7de3946d4a04885c9b299cbf14fc56241a SymTransferCount.lean
+'SymTransfer.select_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymTransfer.combine_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+515c9d8b9b08f9212b9182c0bd4f32ee4f85ef7e40fdcd87b20b00e760ad1e0e SymTransferTail.lean
+'SymTransfer.freq_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+456476b0b595e82c13705394699a1fa52258c8fdc299f471debf3c22d4880271 SymAverageWeakSpan.lean
+'Sym.Average.square_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+dcf18ac4e3be831f65d413ae7aa8cb63a62494dfe4aa95ba1e4166e797dc430f SymAverageWeakSimple.lean
+'Sym.Average.square_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+6d4be9042baf32e263a64f7fe6916a61c29b87615120593001b14c3c3e346837 SymAverageSpectral.lean
+'Sym.Average.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+4b9a82e6ac1c089f5da0ea6c8b1c9bbd3530bfe35abf4edf486395efd27d53af SymAverageFactorCoset.lean
+'Sym.Average.coset_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+1d07be2521a76cc432c8709bc473e0ca9ef9575cf39593ab66cbf44210642cd7 SymSieveBoxDef.lean
+4a03448eb255c514ca8c2602c38a14f0bfdc000a14161301335346deab47cbfa SymAverageFactorPre.lean
+'Sym.Average.eigen_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+a0886809a0ef1b0944d9852a2dd4d6798e937d849cbd934042da83c47f60a72f SymSieveCollisionMoment.lean
+ae1002fd32a4bd76d405e6236e70352e3296ceb5f8b419587cca4db9ea05f1cd SymStationarySample.lean
+2519c01b8f7fddef539a6a4edb2f2ce2b9ef55d1745b2012aee5869817da80a0 SymAvoidDef.lean
+375e848590610da30eaffbf884ff81cac2225b233d37eeba8332980289c8576f SymStationaryTight.lean
+'SymPrime.stationary_subseq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.stationary_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+8b77d06e3076d9421121043c627559c662980864c0e3927b509d0a17d0ebe52d SymTransferFinite.lean
+'SymTransfer.bad_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+23f02d461c8e6081783b37e091e114f540d09836a8bb38acde3cbb9ed339b432 SymTransferBohr.lean
+'SymTransfer.syndetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymTransfer.harmonic_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+4c4ef1980904b1cd6a0653ea843428de4de61a6a9fa8d2f27704c1c5fd257eb5 SymAlternate.lean
+'SymPrime.alternating_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+3b3d5e740c12ae7d10a3411c8c55e2c7744dc4418211c58cd88f87c29d7a9413 SymErgodicBirkSetsBridge.lean
+714bf8a69b6d2128994963a0f19b57ba2fa372f09cf8b2ede556cd929b1c5136 GapsOverlapTensor.lean
+'Gaps.Overlap.crt_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ae9091bc8643fd5f5c9ae6322e3ae0be7a6968a273e409ced49f1445a8008331 SymStationaryGrid.lean
+'SymPrime.grid_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+53f30ffa0377a54273b4ccd049e2f487592d7429312d4b757e5c4e357e9cefeb SymSieveOccupied.lean
+'SymPrime.Sieve.log_occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+0b466fec273d8f6b9cc6de9584e76f942a3546a8bef2cbda6cfeb92bd46cd2b3 SymStationaryBounds.lean
+304200db24607148092f9342e473f2c9f7be46bd4f3b6201bd5c0285bc5c5e6c SymErgodicBirk.lean
+'SymPrime.birk' depends on axioms: [propext, Classical.choice, Quot.sound]
+5660ef237204b8dc65364a6606f236adaad96f6b97a3bbb2af6abc8013ac8a00 SymErgodicFiber.lean
+'SymPrime.ae_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+8b8d1015aea79ee529e0657f32c657cbf15416965fb906b19d4f2ff7fd5d2370 SymErgodicReduce.lean
+'SymPrime.ergodic_reduce_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+93dc8b0787cdebb67f27cdff38f3a26a4cf4e67e8128e85113f27561a3aab328 SymMidpointCore.lean
+'Sym.Midpoint.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+b35e61050f589a22f29116bd454f0e7b131a2a3feb93d1b042a7b88c2febab3b SymSieveScale.lean
+'SymPrime.Sieve.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+e5d266529989bc1fd03ca43a6cdbb15a28afe910bce8e396a8b9b877202bcdd9 SymMidpointLeftCorr.lean
+'Sym.Midpoint.corrZero_of_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+8a72e2cc77c85843f11a405d37de2c11782958343607df12ab3fd895ba971e03 SymAverageConditionalTransfer.lean
+'Sym.Average.integral_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+07213a99affe57da2559934aec3d97a3b0b6e5aa25edc03b79eff234d8f77506 SymHolderProjected.lean
+'SymHolder.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+f6218769adb30d69110958c63671cf0e5134c8d9bfcb4b5451d3c4528d6f84b9 SymHolderBack.lean
+'SymHolder.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+f431532292a00d085197454cc39de84d6268d8815b2a86992ffcf10d2929dc85 SymHolderPlateau.lean
+'SymHolder.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+e93348a251d6e6a83a2797fbc53e1c7c6a55901c582b7a57bddd7d3cd0ae8a26 SymHolderDensity.lean
+'SymHolder.density_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymHolder.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+e2fc6ec4866806b970b09f21bf0ce01a0ec7170d30af18c78698587408eaa003 SymReturns.lean
+'SymReturns.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ca3dd75e24157ed6b010fdb3944229666ce4ebfa68eca1cf2b4d38eecb0d99be SymAverageOrbit.lean
+'Sym.Average.orbit_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+61357d22068a857eb89bb84be3f51e735278e2700dd00719b4db0b4c0de6eb93 SymTransferLarge.lean
+'SymTransfer.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+b09a60e4d7ab6df9a6278a3c7c9d73cd19e727f384a71aed8c3cc4392c58e783 SymSieveBoxEndpoints.lean
+'SymPrime.Sieve.box_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+8e6e612690266cf7875b07c52f88cbdcde77918f9212196e6368513b3e85e361 SymTransferOrbit.lean
+'SymTransfer.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+9f687918a61155b7045e8c3d31e3afb7b112b9c76843ba9afbb1f806b7a359fd SymAverageWeakCore.lean
+'Sym.Average.weak_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+3c3facc2341f53e252b426bea4153376629800fc25dfa1ae555d9d2a79084252 SymSieveBoxPower.lean
+6c9bfe100c1fb5dd4eccfb4124b40a8231c54dd207a805ad823a7a1ef9108869 SymSieveLocal.lean
+'SymPrime.Sieve.local_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+1af4edd723155e9afd3b7ae74ed54e3199e315f3bc219658920cb673c8624d20 SymAverageFactor.lean
+'Sym.Average.kronecker' depends on axioms: [propext, Classical.choice, Quot.sound]
+0156c3fdb0859b525712b23462c790cba9c377413859b675155b5915f2db027b SymSieveCollision.lean
+'SymPrime.Sieve.collision_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+abc1af677c8cfd8da6d383eeaadcd3b72e7d845d0ec031163dec711577389aa8 SymSieveDef.lean
+0f65efd3f2ca19c60464ddab8210348736819f9f1ac39dc2625d0b1b3bd1b77e SymStationaryApply.lean
+94393881a020b26d1e63ed42cafd6cee79983539e6f2448771aeebe64733243c SymStationaryInvariant.lean
+'SymPrime.stationary_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.stationary_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+3c9934775394f042249e6bc06c3f964d1fac198c2a557bafac951af736715735 SymDefs.lean
+886590d1cfa29a85797626db2b39591553a5ab4445bb3b12fcb7c8456f00c2f3 SymStationarySupport.lean
+'SymPrime.support_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+80b786d8b6199bbd344cf63230d19636ec782021c304786fdc3d8cdf9e441aed SymAvoidPos.lean
+'SymPrime.Sieve.first_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+aaae4d61e6b5840809d7fe45be6f32e8d8490fdf0537f24b51b870151c815974 SymAvoid.lean
+'SymPrime.Sieve.near_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+7238ad4a4e6cfa4c939ea1ba06d336f81e5dece59e9fb57bb4ff4ca7f98189ac SymTransferShift.lean
+'SymTransfer.shift_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+32fba0a3eeb41c50ac51fa33a3eb8421286f0dc956ba6abe104f2c392ad6f55a SymStationaryBox.lean
+'SymPrime.box_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+c9c03d955df53b7bc5bb641ed1fc31cdce9ffc3a1c84a0498932bda8243b8189 GapsOverlapOrthog.lean
+'Gaps.Overlap.orthog' depends on axioms: [propext, Classical.choice, Quot.sound]
+2bd185055e95308624b3cc8457aca3747b5f69cd88de09edf6ffe25362ad2345 SymSieveLarge.lean
+'SymPrime.Sieve.large_prime_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+55fc12d7c0258f7c9d2e2b4c3211a9592063e41b081c80fe95f46dadcdc919d1 SymStationaryNth.lean
+'SymPrime.nth_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+8c433f5fe83cd29c03b969ea8f24954bfee7a08dd7d96a9bc4e15f0213962847 SymErgodicBirkSets.lean
+'SymPrime.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+fb3aca28bdc9832d9440b30f7d5afcf2fed14b5045d821541f60ff621f2a864f SymMidpointLeftBad.lean
+'Sym.Midpoint.harmonic_of_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+ae39c9f8c83a6b059eda91028b15d81ccc6e5ed091738a1b66daf68a784ca2b4 SymErgodic.lean
+'SymPrime.component_ergodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.ergodic_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+fccd794a536d623602279619cfd9f47631e696aca03c1adf346463e6fe9fb3fe SymHolderStep.lean
+'SymHolder.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+0957c87fcc4dab521b1c1ce008254fc5235f4fcb2280958a07aaa97f20d7ffa1 SymSieveInjection.lean
+'SymPrime.Sieve.sample_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+dcc08d5a28e696a3268042442e79daee56323eddbde303924b6aa2606ae3b6d1 SymSieveBoxPair.lean
+01434818fe7f486e94839f2e53785344d74288e0b991091f6f5354eccc1b8063 SymAverageWeak.lean
+'Sym.Average.weak_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Average.weak_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+3f803119e43e6fbd63754c713b7941c0f21fb556b78111f28be93ad141663999 SymDensity.lean
+'SymPrime.density_of_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.prime_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+d0f36032eebf1fb973221393ab4bc83ac9abcdcb3b72133d962d10826261bf2f SymCaptureBasic.lean
+'SymPrime.localEvent.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.p_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+eaef83306b8535cca0cfb95a27a4afdabe96f57a160830d3c5869127b07a5edd SymAvoidLocal.lean
+'SymPrime.local_proportion' depends on axioms: [propext, Classical.choice, Quot.sound]
+33ff052576fc9c94a75715ea445c608ce66632c52dc96be71bd9b758aec8d165 SymSieveTupleBound.lean
+'SymPrime.Sieve.tuple_sift_of_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+bcda70f035e3eae6925d4e031a3580e0dc285806b07f1e33d169b1a88302d3e8 GapsOverlapSieve.lean
+'Gaps.Overlap.sift_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+393cb3b2cc244698e40703e2f0779a36885816881468b1fc5c3e99f1f3b7e34b SymStationaryMoments.lean
+'SymPrime.sample_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ab008c506166e8aeed3703a465b51f3ece5607c9169cf3e6acb9120175db1316 SymTransferAE.lean
+'SymTransfer.ae_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+153be84182dcab8c3a7a00e85574b1c7ee8b0f82f13940039c5d404fb97b720f SymErgodicBirkSub.lean
+'SymPrime.sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+dc762c363ecbfe606af91a2a1364bd48b4b1d07f8a88770db129241390d47b9f SymHolderRegularity.lean
+'SymHolder.regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+515c527fc979f53527aee2ad26fc4fc095630a91c7b9e92371b1ee3f1ae46a0e SymSieveBox.lean
+'SymPrime.Sieve.box_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ab233b9741e8a4d84581b427ab235287cf9a67687741c89450456a0d1b3cfa91 SymMidpointLaws.lean
+'Sym.Midpoint.factor_of_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+8b702d577cd08c490c990c30ae1867c85dfb3b999cea2d012428e699e00e80fa SymAverageWeakDone.lean
+'Sym.Average.weak_left_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Average.weak_right_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+753a23f9c8f1ce6f6b861f694c678c175cbe4664d7d3c6a132f922ff91d42ed3 SymDensityPositive.lean
+'SymPrime.prime_density_zero_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+0032a7e8ceecfcbd264958bf7e1969131ec49e307747162c94960bfa531a809b SymAlternateCount.lean
+'SymPrime.changes_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.changes_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+88201db4a25424b6eeae68669e2bdc72fbee7f9b46d7b6363cc782b7472a729d SymCapture.lean
+ac5fcbf17046dca4ab0a4b4c914a1f56f83e92b67fa9cc00118a89c6e0fec8fd SymSieveAssemble.lean
+'SymPrime.Sieve.tuple_bound_of_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+93a32ee614430de9a04723a809f4c3bc0d1fc028fc7a1f34c7276deb0b9c4983 SymStationaryEmpirical.lean
+'SymPrime.empirical_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+16e895ea779c687b27bbc63a8007f89f7ffa16dfa4ea30bcf69e739e200628ed SymTransfer.lean
+'SymPrime.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ee49b98f815733f3eb34323c002e4577349260ed752a829b55e20331defe8ccc SymSieveBoxFinal.lean
+'SymPrime.Sieve.box_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+3e3941bfa526e8cc9d5630ed8d87cb8dc8a0bc9005f346596d46ff6376b832fc SymAverageReduced.lean
+'Sym.Average.reduced_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+5ff4540b3e0416cd3517155df36fe665058a399abedaa1979bdd8458b25a7eb1 SymHolderRange.lean
+'SymHolder.range_reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+1ee0460bf4030a094e52dfd9740789333eb2782a0945959c644b148d59f1c0f8 SymDensityInfinite.lean
+'SymPrime.good_primes_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.infinitely_many_no_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+9b5b3ae19abaa927ffada6db4682e195132c49f284cd816160cd5a489a46a216 SymAverageUnit.lean
+'Sym.Average.weak_left_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Average.weak_right_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+991d180ee9b857553a3a0c6a628b4e4cba322b68d2ef63c1802ae113a94b8b2c SymHarmonic.lean
+'SymPrime.both_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+c0d494a58b0297b7b02234cb15263981d17b9e957bee8d264317771cf9c9b572 SymAlternateLocal.lean
+'SymPrime.alternate_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+69e020d8528921df97205a77f06a85b7ef0d78b3459354cceb69eb3ffef6adc6 SymSieveScaledTuple.lean
+'SymPrime.Sieve.scaled_tuple_of_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+d1bb7d93342c85e700e07597b85918cd961adb804feaad02fe6ab3288c796006 SymStationary.lean
+'SymPrime.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+4b8f67f8007f3bd6fda4b707b5f444be949d7bc9568f54f5f2a56b064e5b222a SymAverageSep.lean
+'Sym.Average.detect_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+a8311a94ba10f0d8366e967445210af9f8cbc9befc564c6989a175d32b993bc8 SymHolder.lean
+'SymHolder.holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+508a00d3ec344bf27ee3038d18327915bbf06a5eeeb8900ceb95c2859fa997d0 SymAverageBounded.lean
+'Sym.Average.weak_left_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Average.weak_right_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+818f6591471e80e79763e86a129615cc7490ea52ca5b64c86f929e412578be96 SymSieveTuples.lean
+'SymPrime.Sieve.tuple_sift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.Sieve.tuple_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.Sieve.scaled_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+017811680ffe8f761017432a1e60afb26a6a4aed47687a7b4a14c677d856317d SymStationaryWeak.lean
+b01907cb780d2ae610f2bc5c8af54bc2bfc7c9b73f163355c66c27ba363cd38b SymStationaryPnt.lean
+ac66770f5e6992e174dd855097818f5f7a7d54fb021941beb41db53671e675b9 SymAverage.lean
+'Sym.Average.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+2215ae269be36ebf9eff2c1026db2718d39dddf7f7694ef0946c07063d9ae63d SymMidpointFactor.lean
+'Sym.Midpoint.factor_of_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+80d7ab4c4a796643207304d187b1f625259904759908519aa46dbc7dc92ca82a SymSieve.lean
+'SymPrime.finite_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+dc8805c20bf3fce722184d4da93f619a0d24e79768657549df052bd2962c377b SymAverageDifference.lean
+'Sym.Average.projected_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+7cdac9644a70fab5b64573454705115747eaa4720e964bfba461ea66e950b438 SymStationaryRectangle.lean
+'SymPrime.rectangle_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+990ef96a72a41ce48d21b29f62e258273f0d0a1d02b6a65e038ad9a4b1c180f6 SymStationaryMean.lean
+'SymPrime.empirical_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.stationary_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+c1b9072979cc62617613e4341125987fe4423169001749da3b33ea71072538e8 SymMidpointNoBad.lean
+'Sym.Midpoint.no_bad_of_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+20255b0ae264a51a3592b6e1dfe53c4781a5aec69145904f0b10fa8c4e9e86cc SymBoth.lean
+'SymPrime.both_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+cab87018ac7539cc1dc3aff9230198635f9dc22c5fd0d1a994ac99f3552a71b7 SymAverageFull.lean
+'Sym.Average.triple_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+c60c499c79f9dc383e9a25e775ac33c173526c341fc6230607c12699593def48 SymMidpoint.lean
+'Sym.Midpoint.average_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Midpoint.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Midpoint.no_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+f252ee7e5c260f121e8657a744ab7ad557d36db64e6831289b3d59e0c4a9858f SymPort.lean
+'SymPrime.lift_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+334a1cb0ee65075305dd6a39cf06e94a33ab1cae4727a63ecdf96b1155696c73 SymCesaro.lean
+'Sym.Average.one_based' depends on axioms: [propext, Classical.choice, Quot.sound]
+930344c2877816bd8e120fc8d8137cfbf3b10c02d923cd027970baa028ba3124 SymAverageLemma.lean
+'Sym.Average.average_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+15935dc2271de85f8f4c73ae4f1830159e3981144688ee8d918c3bf86a93746f SymDensityPrimes.lean
+'SymPrime.p84' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.logWindow84' depends on axioms: [propext, Classical.choice, Quot.sound]
+4ab3341f7dcd82e444f375425135e1468c83ebb5c85c9217ad97c55c9995b6cb SymDensityExample.lean
+'SymPrime.exclusions433' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.logWindow_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.table433' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.example433' depends on axioms: [propext, Classical.choice, Quot.sound]
+50c32b168791198f473f2c3754e204238d0ce805fbba0933ff879a4b321677fb SymSynthesis.lean
+'SymPrime.oscillation_of_noBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.density_of_noBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.many_changes_of_noBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+922765c7ca612ff4551b36f33b63a1fca6a9b4cfe194eeea68d86ba37f2ec02f SymMain.lean
+'SymPrime.stationary_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.alternation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.symmetric_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.many_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+df9955bfec2338273008b6027bc086718a6c3dac61d490ba0dddb8f6950027aa SymDivergence.lean
+'SymPrime.rectangle_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.divergent_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+86da88088921cbaef31bec939901c5fdf61b7059301c6fd1f7ed954a7124c458 SymComponents.lean
+'SymPrime.positive_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.avoid_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+ca1ba5414a679d1862a182370e6b59fe8faa525d091655fe911d3b2be0cf31a1 SymFull.lean
+'SymPrime.erdos_pomerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.alternation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.many_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.good_primes_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.infinitely_many_no_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.rectangle_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Average.average_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.avoid_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.divergent_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.example433' depends on axioms: [propext, Classical.choice, Quot.sound]
+be200897ec83effc5be9944347ce615c86ec52b9050b79e2d1ffe22238f39775 SymPaper.lean
+'SymPrime.empirical_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.stationary_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.finite_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.rectangle_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.positive_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.component_ergodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.avoid_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Average.average_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.Midpoint.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.divergent_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.example433' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.alternation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.erdos_pomerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.many_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.good_primes_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymPrime.infinitely_many_no_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT 179
+PASS SymAverageConditionalCore
+PASS SymStationaryEmpirical
+PASS SymComponents
+PASS SymSieveCheb
+PASS SymAverageFactorCoset
+PASS SymHolderTwice
+PASS SymAverageWeakSimple
+PASS GapsOverlapOrthog
+PASS SymAverageWeak
+PASS SymAverageVdc
+PASS SymReturnsSelect
+PASS SymSieveEndpoints
+PASS SymHolderRange
+PASS SymHolderPointwise
+PASS SymMidpointLeft
+PASS SymCaptureBasic
+PASS SymReturnsVisits
+PASS SymStationaryBox
+PASS SymTransferTail
+PASS SymMidpointNoBad
+PASS SymSieveBoxPower
+PASS SymStationary
+PASS SymAlternateLocal
+PASS SymSieveBoxEndpoints
+PASS SymHarmonic
+PASS SymStationarySample
+PASS SymAverageWeakSquare
+PASS SymSieveBoxDef
+PASS SymAverageFactorSep
+PASS SymMidpointInterface
+PASS SymAverageUnit
+PASS SymHolderPlateau
+PASS SymAverageSpectralSqrt
+PASS SymMidpointLeftBad
+PASS SymAverageWeakIntegrate
+PASS GapsOverlapTrunc
+PASS SymErgodicApprox
+PASS SymReturnsTorus
+PASS SymErgodicBirkSetsBridge
+PASS SymSieveInjection
+PASS SymAvoidLocal
+PASS SymAverageFactorCount
+PASS SymAverage
+PASS SymAverageFactorPowers
+PASS SymDefs
+PASS GapsOverlapSieve
+PASS SymAverageCorrelation
+PASS SymAverageFull
+PASS SymSieveCollisionMoment
+PASS SymHolder
+PASS SymStationarySupport
+PASS SymAverageConditional
+PASS SymBase
+PASS SymReturns
+PASS SymAverageWeakReduce
+PASS SymDensityPositive
+PASS SymAverageWeakCore
+PASS SymAverageSpectralBessel
+PASS SymAvoid
+PASS SymHolderRegularity
+PASS SymAverageWeakKoop
+PASS SymAverageFactorHaar
+PASS SymAverageWeights
+PASS SymAverageFactor
+PASS SymHolderBack
+PASS SymAverageSpectralEigen
+PASS SymFull
+PASS SymAlternateCount
+PASS SymAverageBounded
+PASS SymStationaryGrid
+PASS SymMidpointLaws
+PASS SymStationaryWeak
+PASS SymDensity
+PASS SymTransferLarge
+PASS SymTransferOrbit
+PASS SymSieve
+PASS SymAverageReduced
+PASS SymAverageWeakReverse
+PASS SymAverageConditionalTransfer
+PASS SymSieveCollision
+PASS SymPaper
+PASS SymDensityInfinite
+PASS SymTransferShift
+PASS SymHolderDoubling
+PASS SymSieveAssemble
+PASS SymAverageOrbit
+PASS SymAverageFactorPre
+PASS SymErgodicFiber
+PASS SymTransferAE
+PASS SymAverageWeakOrth
+PASS SymSynthesis
+PASS SymAvoidDef
+PASS SymCapture
+PASS SymAverageWeakSpan
+PASS SymMidpointLeftCorr
+PASS SymStationaryPnt
+PASS SymAverageSpectral
+PASS SymSieveDef
+PASS SymMidpoint
+PASS SymSieveBoxFinal
+PASS SymReturnsNoDecay
+PASS SymMidpointProjection
+PASS GapsOverlapMertens
+PASS SymStationaryRectangle
+PASS SymMain
+PASS SymErgodicBirkBase
+PASS SymStationaryBounds
+PASS SymDivergence
+PASS SymSieveScale
+PASS SymErgodic
+PASS SymTransferMarks
+PASS SymAverageSep
+PASS SymAverageWindow
+PASS SymHolderDensityUniform
+PASS SymMidpointFactor
+PASS SymTransferCount
+PASS SymAverageWeakScale
+PASS SymTransferBohr
+PASS SymErgodicBirkSets
+PASS SymHolderDescend
+PASS SymAverageSpectralLimit
+PASS SymSieveLocal
+PASS SymSieveLarge
+PASS SymErgodicBirk
+PASS SymTransferGrowth
+PASS SymAverageWeakWeights
+PASS SymStationaryShift
+PASS SymSieveTuples
+PASS SymAlternate
+PASS SymAverageSpectralCommute
+PASS SymErgodicBirkGeneral
+PASS SymHolderProjected
+PASS SymBoth
+PASS SymHolderStep
+PASS SymAverageWeakErgodic
+PASS SymStationaryTight
+PASS SymErgodicReduce
+PASS SymHolderOsc
+PASS SymMidpointCore
+PASS SymTransfer
+PASS SymAverageRotation
+PASS GapsOverlapCRT
+PASS SymDensityExample
+PASS SymMidpointGraph
+PASS SymSieveScaledTuple
+PASS SymAverageSpectralCompact
+PASS SymSieveOccupied
+PASS SymStationaryInvariant
+PASS SymErgodicBirkSub
+PASS SymAverageLemma
+PASS SymErgodicInvariant
+PASS SymAverageDifference
+PASS SymAverageJoint
+PASS SymStationaryMean
+PASS SymAverageWeakDone
+PASS SymHolderPlateauBase
+PASS SymTransferFinite
+PASS SymAvoidPos
+PASS SymStationaryMoments
+PASS SymSieveCollisionDef
+PASS SymStationaryNth
+PASS SymSieveBox
+PASS SymTransferMeas
+PASS SymPort
+PASS SymSieveTupleBound
+PASS SymSieveBoxPair
+PASS SymAverageProject
+PASS SymHolderProjection
+PASS GapsOverlapTensor
+PASS SymAverageFactorEigen
+PASS SymAverageFactorDense
+PASS SymStationaryApply
+PASS SymHolderPlateauFiber
+PASS SymAverageWeakCorr
+PASS SymAverageFactorEmbed
+PASS SymAvoidArith
+PASS SymCesaro
+PASS SymHolderDensity
+PASS SymDensityPrimes
+REPLAYED 179
