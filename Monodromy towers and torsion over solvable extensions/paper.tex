@@ -1,0 +1,2863 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amscd}
+\usepackage[colorlinks=true,allcolors=blue,pdftitle={Monodromy towers and torsion over solvable extensions},pdfauthor={Ziyu Neroli}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\LangStatement}{Let $X$ be a smooth projective geometrically integral variety of general type and positive dimension over a number field $k$. Then $X(k)$ is not Zariski dense in $X$.}
+\newcommand{\ColemanStatement}{For fixed positive integers $g$ and $d$, one can compute a finite list of integral multiplication tables covering every ring $\operatorname{End}_K(A)$ as $A$ ranges over the $g$-dimensional abelian varieties over number fields $K$ of degree at most $d$. The same holds for the geometric endomorphism rings.}
+\newcommand{\PrimeStatement}{Fix positive integers $g$ and $d$. One can compute a finite set of primes $\Sigma(g,d)$ such that for every number field $K$ of degree at most $d$ and every $g$-dimensional abelian variety $A/K$ with no geometric CM factor,
+\[
+ A(K^{\mathrm{sol}})[\ell]=0\qquad\text{for all primes }\ell\notin\Sigma(g,d).
+\]}
+\newcommand{\BoundStatement}{For positive integers $g,d$ and a non-negative integer $h$, one can compute a constant $B(g,d,h)$ such that every $g$-dimensional abelian variety $A$ with no geometric CM factor over a number field $K$ of degree at most $d$ satisfies
+\[
+ \#A(K^{(h)})_{\mathrm{tors}}\le B(g,d,h).
+\]}
+\title{Monodromy towers and torsion over solvable extensions}
+\author{Ziyu Neroli\\[4pt]
+\small Our Proof \& Imperial College London, United Kingdom}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed abelian variety without geometric CM factors over a number field we determine the eventual form of every invariant factor of torsion over the maximal extensions of derived length at most \(h\). At each prime its exponent is a rational multiple of \(2^h\) plus an eventually periodic function. Conversely, every nonconstant periodic binary word occurs in the logarithm of the full torsion cardinality of a geometrically simple abelian variety with geometric endomorphism ring \(\mathbb Z\), after subtraction of a constant and a multiple of \(2^h\). For a density-one family of monic integral sextics over the rationals, on each individual genus-two Jacobian, finite base change permits simultaneous prescription of periods, phases and amplitudes at distinct primes. The period divides two for non-CM elliptic curves and is unbounded under finite base change on a fixed surface with open \(5\)-adic image and principal polarization. In every dimension and bounded field degree only finitely many filtered torsion groups occur. We prove a geometric level theorem for integral variations of Hodge structure by estimating canonical volumes in nonnormal towers. Combined with the weak Bombieri--Lang theorem of Alp\"oge, Anonymous and Claude, this gives uniform open image and finiteness of integral specialisation images up to conjugacy for smooth projective cohomology on arbitrary smooth bases. The general law follows from an integral recurrence for compact linear groups. We also prove a uniform estimate for Lie lattices of bounded rank. Under the effective exceptional-set theorem of OpenAI we compute uniform bounds for endomorphism rings, isogenies and torsion, with optimal dependence on derived length.
+\end{abstract}
+\tableofcontents
+
+\section{Introduction}
+Let $E$ be an elliptic curve without complex multiplication over a number field $K$.
+If $E[2]$ is rational over $K$, the field $K(E[2^n])$ has degree a power of two over $K$ for every $n$.
+Indeed, the successive kernels of reduction modulo powers of two are elementary abelian $2$-groups.
+Thus every point of $2$-power order is rational over the maximal solvable extension.
+How many other primes can occur? How far up the tower can we go if we bound the derived length?
+
+\begin{definition}
+Inside a fixed algebraic closure $\overline K$, let $K^{(h)}$ be the compositum of the finite Galois extensions of $K$ whose groups have derived length at most $h$. We start the derived series with the group itself and take the closure of each commutator subgroup for profinite groups. In particular $K^{(0)}=K$ and $K^{\mathrm{sol}}=\bigcup_{h\ge0}K^{(h)}$.
+An abelian variety has \emph{no geometric CM factor} if none of the simple isogeny factors over $\overline K$ is of CM type.
+\end{definition}
+
+Our first result is unconditional. Write \(e_{\ell,j}(h)\) for the
+ordered exponents of the elementary cyclic factors of the \(\ell\)-primary
+torsion over \(K^{(h)}\), including zero exponents up to \(2\dim A\).
+\begin{theorem}\label{thm:first}
+Fix \(A/K\) without geometric CM factors. There is an integer \(q>0\)
+and there are rational numbers \(s_{\ell,j}\ge0\) such that
+\[
+ e_{\ell,j}(h+q)-e_{\ell,j}(h)
+ =(2^q-1)s_{\ell,j}2^h
+\]
+for all sufficiently large \(h\), simultaneously for all primes and all
+indices. The number of positive slopes at \(\ell\) equals the dimension
+of the largest prosolvable subrepresentation of the rational Tate module.
+\end{theorem}
+This is the arithmetic specialization of Theorem~\ref{thm:spectrum},
+proved in Section~\ref{sec:exact}. The qualitative criterion for infinite
+primary torsion follows already from Zarhin \cite[\S5]{Zarhin92}.
+For fixed simple Lie algebras, Salehi Golsefidy
+\cite[Remark~3.1 and Lemmas~3.5--3.6]{Salehi} discusses the logarithmic
+scale for derived lengths of power quotients and finiteness of normal
+lattice shapes. The integral relations between summands will be
+essential to the realization results here. For comparison, Bien, Tuyen and Vu \cite[Proposition~2.4]{Bien}
+compute the derived series of \(\mathfrak{gl}_2(\mathbb Z)\);
+their exponents already exhibit a parity correction.
+The recurrence determines all the successive elementary divisors up to
+finitely many initial data. Its proof uses a finite set of lattices
+obtained by scaling the simple Lie ideals separately. A second
+normalization on the representation recovers the integral torsion,
+even when the original lattice does not split.
+
+In the converse direction, for any prescribed nonconstant periodic
+binary word \(w_h\) and any prime \(p\), Theorem~\ref{thm:words}
+constructs a geometrically simple \(A\) with geometric endomorphism
+ring \(\mathbb Z\) for which
+\[
+ \log_p\#A(K^{(h)})_{\rm tors}=2r\,2^h-2\dim A+2+w_h
+ \qquad(h\ge0).
+\]
+Even the period of the total cardinality error is therefore unbounded
+as the dimension varies. An isogeny over the same field can erase it.
+
+For monic squarefree integral sextics ordered by coefficient height,
+the following property holds with density one.
+The dimension cost disappears for prescribed periods and phases.
+For any genus-two Jacobian of adelic index two \(X/\mathbb Q\) with geometric
+endomorphism ring \(\mathbb Z\), choose any finite list of periods
+\(q_i\ge2\), phases \(a_i\bmod q_i\), and amplitudes \(L_i\ge1\).
+Theorem~\ref{thm:onecurve} produces distinct primes \(p_i\) and
+a number field \(K\) such that for every \(h\ge0\)
+\[
+ \#X(K^{(h)})_{\rm tors}
+ =\prod_i p_i^{4r_i2^h-6L_i+L_i\mathbf1_{h\equiv a_i\bmod q_i}}
+\]
+for suitable integers \(r_i\). Thus on one fixed surface the normalized
+prime valuations can detect any finite list of congruence conditions
+on derived length. Already the list \(q=3,a=1,L=1\) gives a
+correction at precisely \(h=1,4,7,\ldots\). The freedom comes from
+the position of the Tate lattice relative to two summands of the
+symplectic Lie algebra, one linear and one semilinear over an
+unramified quadratic field.
+
+There is a sharp change from elliptic curves to surfaces.
+For non-CM elliptic curves the period divides two. For every fixed
+principally polarized surface with open \(5\)-adic image, the periods
+of the \(5\)-primary torsion order include \(4\cdot5^a\) for every
+\(a\ge0\) as the ground field varies. Such surfaces exist by the
+open image theorem of Serre for abelian surfaces with trivial geometric
+endomorphism ring. The period of the total logarithmic order is a
+multiple of the primary period: take a common period of the finitely
+many corrections and use linear independence over \(\mathbb Q\)
+of logarithms of distinct primes when comparing two phases.
+The mechanism is different from the cyclic filtration above. The unit
+multipliers on two rational factors are repeatedly squared. An integral
+congruence between the factors detects when these units agree. The
+depth of that congruence determines the period.
+
+The distinction between periods and growth rates is important.
+The construction varies the degree of the ground field. The uniform
+theorem below bounds the slopes for bounded degree, without requiring
+the derived series to have reached its periodic regime. Indeed,
+Theorem~\ref{thm:fast} gives \(s_{\ell,j}\le H(2g)n_\ell\) for
+every slope in Theorem~\ref{thm:first}, by division by \(2^h\)
+and passage to the limit.
+
+What if the degree of the ground field stays bounded?
+
+\begin{theorem}\label{thm:rigidity-intro}
+Fix $g,d$. For abelian varieties of dimension $g$ without geometric
+CM factors over number fields of degree at most $d$, only finitely
+many filtered groups
+\[
+ \big(A(K^{(h)})_{\rm tors}\big)_{h\ge0}
+\]
+occur up to isomorphism respecting every layer.
+\end{theorem}
+In particular the onset of periodicity, the least period and the
+denominators of all slopes are bounded in terms of $g,d$. This
+finiteness uses weak Bombieri--Lang, for which we give the precise
+external input in Section~\ref{sec:tower-bl}.
+
+The key is to recover entire integral images, even at the primes
+of bad reduction. For fixed $p,g,d$ there are only finitely many
+conjugacy classes of images on $T_pA$, now allowing CM factors
+(Corollary~\ref{thm:finiteimages}). The result comes from the
+following geometric theorem, independent of any arithmetic input.
+
+\begin{theorem}\label{thm:level-intro}
+Let $S$ be a smooth connected complex quasi-projective variety with
+a polarised integral variation of pure Hodge structure. In the
+$p$-adic closure of its monodromy, every open subgroup of sufficiently
+large index defines a cover of $S$ dominating a positive-dimensional
+variety of general type.
+\end{theorem}
+
+This is the case of integral variations of Cadoret's geometric
+conjecture \cite[Conjecture 17]{Cad}. Theorem~\ref{thm:cadgeo}
+also gives a linear lower bound for the canonical volumes of the
+targets along each infinite-index subgroup tower. The difficulty
+comes from nonnormal subgroups. A boundary loop can leave some
+sheets completely unramified at every level. We prove that the
+cost of imposing regularity on these sheets is negligible, after
+projecting to the simple factors detected by the tower.
+Theorem~\ref{thm:cad} gives the resulting uniform open image theorem
+for bounded-degree points on bases of arbitrary dimension, including
+smooth projective cohomology \cite[Conjecture 1]{Cad}. It uses
+weak Bombieri--Lang only for rational points. The passage to closed
+points keeps the permutation action on the conjugate stalks.
+  For fixed \(g,d\) our account of the slopes uses an external
+Diophantine input. The uniform algorithms below use Theorem~A of \cite{Vojta} as an external input.
+We isolate its precise use in Section~\ref{sec:count}. A computable
+bound means a terminating algorithm, without a complexity assertion.
+No field discriminant, conductor, polarisation degree or height enters
+the input of the following algorithm.
+
+\begin{theorem}\label{thm:main}
+Assume the effective non-density statement of Section~\ref{sec:count}
+over all number fields, as supplied by Theorem~A of \cite{Vojta}.
+Given positive integers $g,d$, one can compute finite lists of integral
+multiplication tables covering both the ground-field and geometric
+endomorphism rings of all abelian varieties of dimension at most $g$
+over number fields of degree at most $d$. One can also compute
+$C(g,d)$ bounding the degree of a $K$-isogeny $X\to Y$ whenever
+$X,Y$ in this range are isogenous over the same field $K$. No
+compatibility with a polarisation is imposed.
+For varieties of dimension $g$ without geometric CM factors one can
+compute a bound $P(g,d)$ for every prime dividing the order of any
+torsion point over $K^{\rm sol}$, and, given $h\ge0$, a bound
+$B(g,d,h)$ for the order of the torsion subgroup over $K^{(h)}$.
+Let \(M(g,d,h)\) denote the maximum of these cardinalities over
+all such fields and varieties of dimension \(g\). There is a
+computable integer \(\kappa(g,d)\) such that for every \(h\ge0\)
+\[
+ 2g\,2^h\le\log_2 M(g,d,h)\le\kappa(g,d)2^h .
+\]
+The lower bound holds unconditionally as an existence statement.
+\end{theorem}
+
+Goel \cite[Theorem~1.2 and Question~7.3]{Goel} deduced finiteness of
+endomorphism rings from weak Bombieri--Lang and asked about effective
+bounds for points on level varieties and for endomorphism discriminants.
+We address the effectivity part of that question. Our point count is
+uniform in the field of bounded degree, with the field held fixed
+inside each count. The proof makes the fibre power argument of
+\cite{AV,Bresciani} algorithmic by searching for a dominant map with
+a certificate of bigness and then descending through its projections.
+The fourth power converts this count into a bound on successive minima.
+Passing to corners also gives a bound for the discriminant itself.
+For the relation to the isogeny problem see \cite{Remond,OSZ}.
+
+Huryn \cite{Huryn} proved the two finiteness assertions for each fixed
+variety. The qualitative torsion result and the fourth-power construction
+appear in our earlier version \cite{Old}. Our quantitative argument
+has two independent parts. Theorem~\ref{thm:count} reduces uniform
+counting for families to finding a single exceptional set for each
+variety of general type. Theorem~\ref{thm:lie-growth}
+controls the growth of valuations in the derived series of any Lie
+lattice of bounded rank, uniformly in the prime. The principal issue
+is uniformity as the rational Lie algebra degenerates. We find an
+\(\mathfrak{sl}_2\)-triple with controlled denominators by correcting
+approximate triples on lower dimensional strata.
+
+Put \(m=2g,\ J(m)=m^2(m^2)!\),
+\(C_*=C(2g^2,dJ(m))\), and let \(D=D(g,d)\) bound the absolute
+geometric homology trace discriminant. We can take
+\[
+ P(g,d)=\max\{C_*,D,2g+1\},\qquad
+ B(g,d,h)=\prod_{\ell\le P(g,d)}\ell^{2g e_\ell},
+\]
+where the product runs over primes and
+\begin{align*}
+ C_\ell&=C(2g^2,d\ell^{2m^2}),\\
+ n_\ell&=2+\lfloor\log_\ell C_\ell\rfloor+\lfloor\log_\ell D\rfloor,
+ & e_\ell&=H(m)n_\ell 2^h.
+\end{align*}
+Theorem~\ref{thm:fast} computes \(H(m)\) independently of all arithmetic inputs.
+Thus one may take \(\kappa=2gH(m)\sum_{\ell\le P}n_\ell\lceil\log_2\ell\rceil\).
+The argument starts with an obstruction to an invariant line at
+level \(n_\ell\). Approximation detects this obstruction on a Lie
+bracket of bounded depth. A controlled triple propagates it to depth
+\(h\), doubling the denominator exponent at each step up to an
+additive constant.
+
+For comparison, Lombardo \cite[Lemma~3.3]{Lombardo} gives the same
+doubling law for principal congruence balls in \(\mathrm{SL}_2\).
+For a fixed Lie lattice the derived series also admits a short
+argument. Its term \(P_0\) at the rank of the lattice is rationally
+perfect. Thus \([P_0,P_0]\) contains \(\ell^aP_0\) for some \(a\),
+and its \(i\)-th derived term contains \(\ell^{a(2^i-1)}P_0\).
+The index governing \(a\) can be arbitrarily large on a summand
+invisible to the chosen functional. Our estimate depends only on
+the rank and the initial valuation seen by that functional.
+
+Goel's cubic construction \cite[Theorem~1.3 and Proposition~5.4]{Goel}
+already gives a numerical conversion from level counts to discriminants.
+R\'emond \cite[Lemma~2.10 and Proposition~2.13(2)]{Remond} gives
+a numerical conversion from discriminants to isogeny degrees. We give
+an independent construction producing integral module lists, including an algorithm for passing to corners.
+Zheng \cite[Theorems~1.1 and 1.2]{Zheng} shows that level counts in
+dimensions \(4g\) and \(3g\) suffice for the polarisation and
+discriminant steps, respectively, and obtains a comparison on squares
+under an extended Riemann hypothesis. We retain the elementary
+fourth-power argument to give a self-contained conversion from counts.
+
+A direct count would follow from the announced uniform statement
+of Alp\"oge and collaborators, as formulated in \cite[Input A(c)]{Announced},
+applied to affine charts. We use instead the algorithm for a proper
+exceptional set, without a quantitative bound on the complexity of
+that set. The ground-field bounds in \cite[Theorems A and C, \S9.2]{Team}
+are qualitative. The effective isogeny estimate of \cite[Theorem~1.3]{Shaf}
+involves the field and bad reduction data. The higher-dimensional
+Merel result of \cite[Theorem~1.1]{Merel} uses a uniform Szpiro input.
+Our estimates concern all the indicated solvable layers.
+
+\section{An exact law for a fixed representation}\label{sec:exact}
+We work on the dual lattice so that fixed points are measured by
+elementary divisors of a sum of images. This also keeps track of
+extensions between integral constituents.
+
+\begin{theorem}\label{thm:spectrum}
+Let \(G\) be a compact subgroup of \(\mathrm{GL}(T)\) for a finite
+free \(\mathbb Z_\ell\)-module \(T\). Suppose its rational
+representation is semisimple and that \(((T\otimes\mathbb Q_\ell)/T)^{G^{(h)}}\)
+is finite for every \(h\), where the quotient means
+\((T\otimes_{\mathbb Z_\ell}\mathbb Q_\ell)/T\).
+Write the invariant factors of this group as \(\ell^{e_j(h)}\)
+in increasing order, padding with ones up to the rank of \(T\).
+There are nonnegative rational numbers \(s_j\) and periodic
+rational-valued functions \(b_j\) such that
+\[
+ e_j(h)=s_j2^h+b_j(h)\qquad(h\gg0).
+\]
+The number of positive slopes is the dimension of the largest rational
+subrepresentation on which the image is prosolvable. Equivalently,
+sum the dimensions of those irreducible summands on which the image
+modulo \(\ell\) in a stable lattice is solvable.
+\end{theorem}
+
+\begin{proof}
+Use the contragredient action on \(\Lambda=T^\vee\), put
+\(V=\Lambda\otimes\mathbb Q_\ell\), \(G_h=G^{(h)}\) and
+\(R=\bigcap_hG_h\). By evaluation into \(\mathbb Q_\ell/\mathbb Z_\ell\)
+the required group is dual to \(\Lambda/N_h\), where
+\[
+ N_h=\sum_{x\in G_h}(x-1)\Lambda.
+\]
+Indeed, the annihilator of this sum consists exactly of the fixed
+characters. Every sum of submodules below is closed by finite generation.
+Decompose \(V=W\oplus D\) into \(W=V^R\) and a \(G\)-stable complement.
+For any continuous quotient of \(G\) the image of \(R\) is the
+intersection of the images of \(G_h\), by compactness. In a finite
+quotient this intersection is trivial precisely for a solvable quotient.
+The kernel of reduction on a lattice is pro-\(\ell\), so the last
+criterion in the theorem follows, also for duals.
+
+The module \(N_R=\sum_{x\in R}(x-1)\Lambda\) is a full lattice in
+\(D\). Indeed, on each irreducible summand of \(D\) the span of
+differences is nonzero and \(G\)-stable by normality. For sufficiently
+large \(h\) the projection of \(N_h\) to \(D\) lies in \(N_R\):
+the condition on \(x\) that the projected differences lie there is
+open and contains \(R\), hence contains \(G_h\) eventually by nested
+compactness. Since \(N_R\subseteq N_h\), we obtain an integral equality
+\[
+ N_h=N_R\oplus\sum_{x\in H_h}(x-1)L,\qquad
+ L=\operatorname{pr}_W\Lambda,\quad H_h=G_h|_W.
+\]
+The case \(W=0\) is finished. Otherwise \(H_h\) tends uniformly to
+the identity. For large \(h\) write \(M_h\) for the integral span of
+\(\log H_h\) in \(\operatorname{End}(L)\). Then the sum on \(W\)
+equals \(M_h L\), because for each \(x\equiv1\bmod\ell^2\),
+\(\log x=(x-1)u\) with \(u\) a lattice automorphism.
+
+\medskip\noindent\emph{The stable algebra.}
+The descending rational spans of \(M_h\) stabilize at a space
+\(\mathfrak s\). It is a Lie algebra since it is stable under
+conjugation by \(H_h\), hence under
+\(\log\operatorname{Ad}x=\operatorname{ad}\log x\) for \(x\in H_h\).
+It is perfect: the logarithm of each commutator and of every finite
+product of commutators belongs to \([\mathfrak s,\mathfrak s]\)
+by the convergent Baker--Campbell--Hausdorff series, and passage to the
+closure gives the assertion from the next rational span.
+Fix such a depth \(j\). The action of \(H_j\) is completely reducible.
+In each irreducible \(G\)-summand the conjugates of a minimal nonzero
+\(G_j\)-submodule span the summand by normality, and a sum of simple
+modules is semisimple. Invariance under \(H_j\) and under
+\(\mathfrak s\) are equivalent by logarithm and exponential.
+Thus \(\mathfrak s\) is semisimple by the characteristic-zero
+structure theorem for faithful completely reducible Lie algebras
+(the radical is central and the derived algebra semisimple).
+There are no trivial constituents since \(M_h L\) spans \(W\).
+
+\medskip\noindent\emph{A finite set of lattices.}
+Write \(\mathfrak s=\bigoplus_i\mathfrak s_i\) over \(\mathbb Q_\ell\)
+as a sum of simple ideals. Each is preserved by \(H_j\) by exponentiation.
+Choose lattices \(P_i\) in them and let \(d_i(h)\) be the largest
+integer such that \(\operatorname{pr}_i M_h\subseteq\ell^{d_i(h)}P_i\).
+All these depths tend to infinity. Divide the projections simultaneously
+by \(\ell^{d_i(h)}\), retaining the whole resulting lattice \(F_h\)
+inside \(P=\bigoplus_i P_i\).
+
+There is a fixed \(c\) with \(\ell^c P\subseteq F_h\).
+Indeed \(F_h\) is stable under \(H_j\) by normality and contains,
+for each \(i\), a vector primitive in projection to \(P_i\).
+For any tuple of such vectors the span of their conjugates under
+\(H_j\) is an ideal by the logarithm argument. It projects nontrivially
+to every simple ideal, hence is the whole algebra. Select a basis
+among the conjugates. Its determinant valuation is locally constant
+near the tuple. Compactness of the space of tuples and the adjugate
+formula give the common \(c\). In particular only finitely many
+\(F_h\) occur. Their bracket lattices also contain a fixed ball
+by perfectness. This argument retains all congruences between
+different simple projections.
+
+\medskip\noindent\emph{Exact recursion.}
+For large \(h\) we have
+\[
+ M_{h+1}=[M_h,M_h].
+\]
+Indeed the right side is obtained from \([F_h,F_h]\) by scaling
+component \(i\) by \(\ell^{2d_i(h)}\). In a commutator logarithm
+the leading term is the bracket and the remaining terms in component
+\(i\) lie in \(\ell^{3d_i(h)-C}P_i\) for a fixed \(C\).
+To see uniformity, in fixed bases the bracket loses at most a fixed
+number of digits per multiplication and the degree \(q\) Lie
+coefficients lose at most \(3q\) digits by the series estimate
+in Lemma~\ref{lem:logs}. Distinct ideals commute. The error thus
+belongs to \(\ell[M_h,M_h]\) for all large \(h\). Likewise the
+logarithm of a product of two exponentials from this bracket lattice
+agrees with addition modulo its \(\ell\)-multiple, the errors now
+having depth at least \(4d_i(h)-C'\). Closure gives one inclusion,
+and the leading brackets span modulo \(\ell\), giving the other
+by Nakayama's lemma.
+
+Consequently \(F_{h+1}\) is the componentwise normalization of
+\([F_h,F_h]\). This deterministic sequence in a finite set is
+eventually periodic. Thus \(d_i(h+1)=2d_i(h)+u_i(h)\) with eventually
+periodic integers \(u_i\). Summing the geometric series gives
+\(d_i(h)=\rho_i2^h+\beta_i(h)\) eventually, with \(\rho_i\) rational
+and \(\beta_i(h)=-\sum_{k\ge0}2^{-k-1}u_i(h+k)\) periodic there.
+Each \(\rho_i>0\) since the depths diverge.
+
+\medskip\noindent\emph{Return to the given lattice.}
+Decompose \(W=\bigoplus_a W_a\) into irreducible \(\mathfrak s\)-modules.
+Put \(t_a(h)=\min_{i:\mathfrak s_i W_a\ne0}d_i(h)\).
+Its slope is the minimum of the corresponding \(\rho_i\), with
+periodic remainder. Divide the \(W_a\)-coordinates of \(M_h L\)
+by \(\ell^{t_a(h)}\). The resulting lattices lie between two fixed
+full lattices. For the inner bound use \(\ell^cP\subseteq F_h\),
+a direct sum of full lattices inside \(L\), and
+\(\mathfrak s_i W_a=W_a\) for every active ideal. The outer bound
+follows from \(F_h\subseteq P\). Moreover the normalized lattice is
+eventually periodic. In each phase choose fixed generators of \(F_h\)
+and of \(L\). In their normalized products the coefficients
+\(\ell^{d_i(h)-t_a(h)}\) for active ideals are either constant on
+that phase or tend to zero. Reduction modulo the fixed inner lattice
+therefore stabilizes and determines the lattice.
+
+Finally, on each phase a basis matrix for \(N_h\) in the original
+basis of \(\Lambda\) has the form
+\[
+ A\,\operatorname{diag}(1,\ldots,1,\ell^{t_a(h)},\ldots)\,B,
+\]
+with fixed invertible rational matrices on that phase and each
+\(t_a\) repeated \(\dim W_a\) times. The minimum valuation of the
+minors of size \(k\) differs from the sum of the \(k\) smallest
+diagonal exponents by a bounded amount, by Cauchy--Binet in both
+directions. Each minor is a finite sum of powers with fixed coefficients.
+Combine terms of equal slope, whose exponent differences are constant
+integers on the phase. After cancellation the least remaining slope
+eventually dominates. The minimum therefore has the same slope as
+that sum of \(k\) exponents and a constant remainder on each phase.
+Successive differences prove the assertion about invariant factors.
+\end{proof}
+
+\begin{corollary}\label{cor:fixedlaw}
+For a fixed abelian variety without geometric CM factors over a number
+field, the preceding formula holds at every prime for the invariant
+factors of \(A(K^{(h)})[\ell^\infty]\), with only finitely many
+primes contributing. In particular the logarithm of the torsion
+cardinality is \(c2^h\) plus an eventually periodic function.
+The torsion tower stabilizes if and only if no irreducible rational
+Tate constituent at any prime has solvable residual image.
+\end{corollary}
+\begin{proof}
+Apply Faltings's semisimplicity theorem and Huryn's two finiteness
+statements \cite[Theorem~1.1]{Huryn}. The image of the closed derived
+series is the closed derived series of the image, and its fixed field
+upstairs is the indicated layer by passage to finite quotients.
+A bounded increasing sequence of finite subgroups stabilizes.
+\end{proof}
+
+\section{Prescribing the fluctuations}\label{sec:words}
+The periodic term survives summation over all elementary divisors and
+even over all primes. We will use the full adelic image theorem of
+Landesman, Swaminathan, Tao and Xu \cite[Corollary~1.7]{LSTX}:
+in every dimension \(n>2\) there exists a principally polarized
+abelian variety over \(\mathbb Q\) whose adelic image is the entire
+product \(\prod_\ell\mathrm{GSp}_{2n}(\mathbb Z_\ell)\).
+
+\begin{theorem}\label{thm:words}
+Fix a prime \(p\) and a nonconstant periodic binary sequence
+\((w_h)_{h\ge0}\). Write
+\[
+ 0.\overline{w_0 w_1\ldots w_{q-1}}_{\,2}
+ =u/n
+\]
+in lowest terms, where \(q\) is a period. For every sufficiently large
+\(r\equiv u\pmod n\) there exist a number field \(K\) and a geometrically
+simple abelian variety \(A/K\) of dimension \(n\), with
+\(\operatorname{End}_{\overline K} A=\mathbb Z\), such that for every
+\(h\ge0\)
+\[
+ \#A(K^{(h)})_{\rm tors}=p^{\,2r\,2^h-(2n-2)+w_h}.
+\]
+Over the same field a variety isogenous by an isogeny of \(p\)-power degree has torsion cardinality
+\(p^{2r\,2^h}\) at every layer.
+\end{theorem}
+
+\begin{proof}
+Here \(n\) is odd and at least three. In \(M_n(\mathbb Q_p)\) set
+\[
+ P_t=\{X:nv_p(X_{ij})+j-i\ge t\},\qquad
+ S_t=P_t\cap\mathfrak{sl}_n,\qquad 1\le i,j\le n.
+\]
+Weights add under matrix multiplication, so \(P_tP_v\subseteq P_{t+v}\).
+Whenever \((t,n)=1\) we claim
+\[
+ [S_t,S_t]=S_{2t}.
+\]
+For an off-diagonal position \(i,j\) take the smallest \(d\ge2t\)
+congruent to \(j-i\bmod n\). Choose \(k\equiv i+t\bmod n\).
+The matrix units in positions \(i,k\) and \(k,j\), scaled by powers
+of \(p\) to have weights \(t,d-t\), give the required generator by
+bracketing. If \(k=j\), use \(E_{jj}-E_{aa}\) for the second unit
+with \(a\ne i,j\). For diagonal differences take \(j=i\) and
+\(d=n\lceil 2t/n\rceil\). The edges from \(i\) to \(i+t\) form one
+cycle, so these differences span the required trace-zero lattice.
+
+For \(t\ge 30n\), \([S_t,S_t]\subseteq p^{12}S_t\).
+The commutator argument of Lemma~\ref{lem:logs} gives
+\[
+ (\exp S_t)'=\exp S_{2t}.
+\]
+Indeed all commutator logarithms belong to the bracket lattice, which
+is closed under the group law, and successive corrections give the
+opposite inclusion. Thus this identity iterates for \(t=r2^h\).
+
+Use the standard symplectic space on a free module and its dual,
+with lattice \(T_0=\mathbb Z_p^n\oplus(\mathbb Z_p^n)^*\) and bases
+\(e_i,f_i\). Embed \(\exp S_t\) as
+\(B_t=\{\operatorname{diag}(g,g^{-{\rm t}}):g\in\exp S_t\}\).
+Give the two sets of coordinates weights \(i,-i\), respectively.
+Let \(Q_v\) be the matrix lattice defined using the column weight
+minus the row weight as above. Then \(B_t-1\subset Q_t\) by the
+exponential series and \(Q_vQ_z\subseteq Q_{v+z}\).
+Take the open group
+\[
+ U=B_r\big((1+Q_{r+8n})\cap\mathrm{GSp}_{2n}(\mathbb Z_p)\big).
+\]
+The second factor is normalized by the first. At depth \(h\) one has
+\[
+ B_t\subseteq U^{(h)}\subseteq B_t(1+Q_{t+8n}),\qquad t=r2^h.
+\]
+In fact a commutator involving one error factor and one element
+of \(1+Q_t\) lies in \(1+Q_{2t+8n}\) by multiplication of weights
+and the geometric series for inverses. Modulo this latter subgroup
+the errors are central, proving the induction.
+
+We compute coinvariants on two lattices in this representation.
+Put \(k=(n+1)/2\) and
+\[
+ L=\mathbb Z_p(e_n+f_1)+\mathbb Z_p e_k+pT_0.
+\]
+Both lattices are stable since \(U\) acts trivially modulo \(p\).
+Write \(t=an+s\), \(1\le s<n\). On either lattice the sum of difference
+images of \(B_t\) equals the sum of the images of
+\(\operatorname{diag}(X,-X^{\rm t})\), \(X\in S_t\), by logarithms,
+since the matrices are deep even in a basis of \(L\).
+On \(T_0\) this is the coordinate lattice \(D_t\) of depths
+\[
+ m_j=\lceil(t+j-n)/n\rceil\quad\text{on }e_j,\qquad
+ m'_j=\lceil(t+1-j)/n\rceil\quad\text{on }f_j.
+\]
+These are the row and column minima. A diagonal entry may be
+compensated by another diagonal entry to make the trace zero.
+Each list sums to \(t\). On \(L\) the image sum contains \(pD_t\).
+The errors in \(Q_{t+8n}\) map \(T_0\) into \(p^{a+2}T_0\subseteq pD_t\),
+so neither image sum changes upon passing to \(U^{(h)}\).
+
+Modulo \(pD_t\) the vector \(e_n+f_1\) reads the last column and
+the negative first row, attaining all minima. The diagonal entries
+can be prescribed independently by using a third index for the trace.
+The only relation is between positions \(e_1,f_n\), coming from the
+common entry \(X_{1n}\) of minimum valuation \(a\). Acting on \(e_k\)
+removes the relation exactly when \(X_{1k}\) can have valuation \(a\),
+or \(s\le k-1\). Thus the codimension is the leading binary digit of
+\(s/n=\{2^h u/n\}\), namely \(w_h\). Since \([T_0:L]=p^{2n-2}\),
+the two coinvariant lengths are \(2t\) and \(2t-2n+2+w_h\).
+
+Choose a principally polarized \(n\)-fold over \(\mathbb Q\) with
+full adelic image by \cite[Corollary~1.7]{LSTX}. Its geometric
+endomorphism algebra is scalar since geometric endomorphisms commute
+with an open subgroup of the symplectic similitude group and thus
+with powers of every symplectic transvection. The dual Tate module
+has full image as well by inverse transpose. Take the finite extension
+cut out by the inverse image of \(U\) at \(p\). At every other prime
+the full image persists by the adelic product. Every derived group
+there contains the embedded \(\mathrm{SL}_n\) on the standard and
+dual modules: elementary matrices are commutators using a third index
+and generate over the local ring. They leave no nonzero vector fixed
+modulo that prime. Finally replace the original variety by its quotient
+by the Galois-stable subgroup of \(p\)-torsion corresponding to
+\(L^\vee/T_0^\vee\). Under the rational identification the new
+dual Tate lattice is \(L\), since quotienting enlarges the Tate lattice
+by precisely this subgroup. At other primes the lattices do not change.
+Duality as in Theorem~\ref{thm:spectrum} proves both formulas.
+\end{proof}
+\subsection{The elliptic boundary}\label{sec:elliptic}
+For a non-CM elliptic curve over any number field the eventual
+period of every elementary correction, and of their sum, divides two.
+Indeed the open image theorem gives an open subgroup of
+\(\mathrm{GL}_2(\mathbb Z_\ell)\) at each prime. Hence its rational
+representation is irreducible. In the notation of
+Theorem~\ref{thm:spectrum}, either \(W=0\) or \(W=V\).
+In the latter case the stable Lie algebra is \(\mathfrak{sl}_2\):
+the first commutator subgroup lies in \(\mathrm{SL}_2\) and contains
+the exponential of a full lattice in its algebra, by taking brackets
+of a sufficiently deep principal lattice as in Lemma~\ref{lem:logs}.
+The same argument applies at every finite depth.
+
+For any full lattice \(M\) in this three-dimensional algebra the
+bracket lattice is homothetic to its trace dual. Indeed the alternating
+form \(\operatorname{tr}([x,y]z)\) is a nonzero volume form.
+Evaluating it on a basis of \(M\) shows that the three cyclic brackets
+are the dual basis multiplied by the same scalar. Applying the operation
+twice returns a homothetic lattice. Thus the normalized lattice in the
+proof of Theorem~\ref{thm:spectrum} has period dividing two, and
+scaling the single simple factor shifts all elementary exponents equally.
+The finite prime support gives the assertion for the total order.
+
+\subsection{Unbounded periods for torsion orders on a fixed surface}
+\label{sec:surface-total}
+
+\begin{theorem}\label{thm:surface-total}
+Fix a prime \(p\ge5\) and a principally polarised abelian surface \(X\) over a number
+field with a polarization of degree prime to \(p\) and open \(p\)-adic image in the symplectic similitude group.
+For every integer \(L\ge2\) and every sufficiently large integer \(r\)
+there is a finite extension \(K\) of the ground field such that for
+all \(h\ge1\)
+\[
+ \log_p\# X(K^{(h)})[p^\infty]
+ =4r2^h-7L+1+
+   \min\{2L,L+1+v_p(2^h-1)\}.
+\]
+The least period of the correction to \(4r2^h\) is the order of
+\(2\) modulo \(p^{L-1}\). For \(p=5\) it is \(4\cdot5^{L-2}\).
+Only the field of definition varies.
+\end{theorem}
+
+\begin{proof}
+Let \(E=\mathbb Q_p(\omega)\), where \(\omega^2\) is a nonsquare
+unit in \(\mathbb Z_p\), let \(O=\mathbb Z_p[\omega]\), and write
+\(\sigma\) for conjugation. On \(E^2\) take the alternating form
+\(\langle x,y\rangle=\operatorname{Tr}_{E/\mathbb Q_p}\det(x,y)\).
+It is perfect on \(O^2\). Put
+\[
+ v=1-p\omega,\quad u=\sigma(v)/v,\quad m=2L,\quad
+ R=\mathbb Z_p+p^m O .
+\]
+The constant coefficient of \(u^j\) in the basis \(1,\omega\)
+is a unit, and its \(\omega\)-coefficient has valuation
+\(1+v_p(j)\) for every integer \(j\), with \(v_p(0)=+\infty\).
+Indeed \(v_p(u-1)=1\), and
+\(u^j-\sigma(u^j)=u^{-j}(u^{2j}-1)\), so the claim follows
+by the binomial theorem.
+
+For \(N=2^h\) consider the following lattices in the Lie algebra
+\[
+ F_N=u^N\mathfrak{sl}_2(R)\oplus
+ p^L\bigl(\mathfrak{sl}_2(\mathbb Z_p)\sigma
+             \oplus p\mathbb Z_p\omega I\sigma\bigr).
+\]
+Here \(B\sigma\) acts by \(x\mapsto B\sigma(x)\). Its adjoint is
+\(\sigma(\operatorname{adj}B)\sigma\), with \(\operatorname{adj}\)
+the two by two adjugate. Thus both summands are infinitesimally
+symplectic. They have zero intersection since the first is
+\(E\)-linear and the second is semilinear. Their ranks add to ten,
+the dimension of the symplectic Lie algebra.
+
+We claim that \([F_N,F_N]=F_{2N}\), taking integral spans.
+The first summand brackets onto \(u^{2N}\mathfrak{sl}_2(R)\),
+since \(2\) is a unit. Brackets within the second summand are
+\(E\)-linear and lie in \(p^{2L}\mathfrak{sl}_2(O)\), contained in
+the first target summand. For \(z=a+b\omega\in u^N R\) and
+\(A,B\in\mathfrak{sl}_2(\mathbb Z_p)\) we have
+\begin{align*}
+ [zA,B\sigma]&=a[A,B]\sigma+b\omega\operatorname{tr}(AB)I\sigma,\\
+ {}[zA,\omega I\sigma]&=2b\omega^2 A\sigma .
+\end{align*}
+Since \(b\in p\mathbb Z_p\), these formulas give inclusion.
+For generation take \(z=u^N\), so \(a\) is a unit and
+\(v_p(b)=1\). Write \(H=\operatorname{diag}(1,-1)\).
+The pair \((H,H)\) in the first formula gives \(2b\omega I\sigma\).
+The pairs \((H,E_{12})\) and \((H,E_{21})\) give the off-diagonal
+generators up to units. The pair \((E_{12},E_{21})\) gives
+\(aH\sigma+b\omega I\sigma\), from which we subtract half the
+first output. Restoring the common factor \(p^L\) gives the entire
+second target summand.
+
+Set \(w=(v,0)\) and take
+\[
+ P=\mathbb Z_p w+p^m(w^\perp\cap O^2)+p^{2m}O^2.
+\]
+Extend the primitive vector \(w\) to a symplectic basis of \(O^2\).
+The exponents of \(P\) on the two symplectic pairs are
+\((0,2m)\) and \((m,m)\). Hence \([O^2:P]=p^{4m}\) and
+\(p^{-2m}\langle\ ,\ \rangle\) is perfect on \(P\).
+For the following integral computation suppose that \(X\) has
+a polarization of degree prime to \(p\). Its dual Tate lattice thus
+admits a perfect alternating form, so it can be identified with \(P\)
+by choosing symplectic bases.
+
+For sufficiently large \(r\) the groups
+\(B_N=\exp(p^{rN}F_N)\) have closed commutator group \(B_{2N}\).
+Indeed the lattices \(F_N\) lie between a fixed lattice and its
+\(p^m\)-multiple, using
+\(\mathfrak{sl}_2(O)\oplus\mathfrak{sl}_2(\mathbb Z_p)\sigma
+\oplus\mathbb Z_p\omega I\sigma\) as the larger lattice.
+For \(r\ge2m+12\) the scaled lattices lie in
+\(p^2\operatorname{End}(P)\) and bracket into their own
+\(p^{12}\)-multiples. The commutator calculation in
+Lemma~\ref{lem:logs} gives the assertion. In detail, BCH places
+all commutator logarithms in the bracket lattice, and their leading
+brackets generate it modulo \(p\). Taking successive powers gives
+all subsequent corrections.
+Adjoining \(\exp(p^r\mathbb Z_p I)\) to \(B_1\) gives an open
+subgroup of the symplectic similitude group, since its logarithm
+contains a full lattice. It lies in the given open image for large
+\(r\). Take \(K\) to be the field cut out by its inverse image.
+The added scalars are central, so at depth \(h\ge1\) the closed
+derived image is \(B_N\).
+
+By duality the required length is that of \(P/p^{rN}F_N P\),
+where products denote additive spans. Indeed \(\exp Y-I\) factors
+as \(Y\) times a lattice automorphism for
+\(Y\in p^{rN}F_N\). The image \(F_N P\) contains \(p^m O^2\),
+since \(P\) contains \(p^m O(1,0)\) and the first summand acts
+there by \(u^N H\) and \(u^N E_{21}\). Modulo \(p^m O^2\)
+it suffices to act on \(w\). The first summand supplies the direction
+\(u^N v\) independently in both coordinates. The second supplies
+\(p^L\sigma(v)\) independently in both and the extra direction
+\(p^{L+1}\omega\sigma(v)\) in the first coordinate only.
+After division by \(u^N v\) the two lists of generators are
+\[
+ (1,p^L u^{1-N},p^{L+1}\omega u^{1-N}),\qquad
+ (1,p^L u^{1-N}).
+\]
+Their colengths in \(O\), including \(p^m O\), are respectively
+\(L+1\) and \(\min\{m,L+1+v_p(N-1)\}\), by the coefficient
+calculation above. Subtracting \(4m\) from their sum plus
+\(4rN\) proves the formula.
+
+The correction attains its maximum precisely when
+\(2^h\equiv1\pmod{p^{L-1}}\). The order of \(2\) modulo this
+modulus is a period of the whole correction, and preservation of
+the maxima forces every eventual period to be divisible by it.
+For \(p=5\) the stated value follows from \(v_5(2^4-1)=1\).
+\end{proof}
+
+
+
+\subsection{Prescribing periods on one genus-two Jacobian}
+\label{sec:onecurve}
+
+Fix a genus-two Jacobian \(X\) over \(\mathbb Q\) whose adelic
+image has index two in \(\mathrm{GSp}_4(\widehat{\mathbb Z})\).
+By Landesman, Swaminathan, Tao and Xu
+\cite[Theorem~1.2, \(K=\mathbb Q,\ g=i=2\)]{LSTXhyper},
+among monic squarefree sextics \(f\) with integer coefficients,
+ordered by the maximum absolute coefficient, a density-one set
+gives Jacobians of \(y^2=f(x)\) with adelic index two.
+Indeed the symmetric group in their definition is
+\(S_6=\mathrm{Sp}_4(\mathbb F_2)\), and the cyclotomic character over
+\(\mathbb Q\) is surjective.
+
+The same index holds on the dual Tate
+modules since inverse transpose is an automorphism in symplectic bases.
+In particular \(\operatorname{End}_{\overline{\mathbb Q}}X=\mathbb Z\).
+Every geometric endomorphism commutes with an open local subgroup
+after a finite extension. Commuting with suitable nonzero powers of
+all symplectic transvections forces it to preserve every rational
+line in the local Tate space, hence to act by a scalar. The injection
+of the geometric endomorphism ring tensored with \(\mathbb Z_\ell\)
+into the Tate endomorphisms then gives rank one.
+
+\begin{lemma}\label{lem:onecurve}
+For any finite set \(S\) of odd primes, prescribe at each \(p\in S\)
+an open pro-\(p\) subgroup of \(\mathrm{GSp}_4(\mathbb Z_p)\).
+There is a number field \(K\) with precisely these images on the
+dual Tate modules of \(X\), such that \(X(K^{(h)})_{\rm tors}\)
+is supported on \(S\) for every \(h\ge0\).
+\end{lemma}
+\begin{proof}
+Impose the prescribed subgroups at \(S\) and take the full groups
+elsewhere. Intersect this product with the adelic image and take
+the fixed field of the inverse image. The intersection is open.
+Each prescribed subgroup, embedded at a single prime, maps trivially
+to the quotient of order two, so the prescribed images are exact.
+
+For \(\ell\notin S\) the residual image contains the commutator
+subgroup of \(\mathrm{Sp}_4(\mathbb F_\ell)\). Indeed symplectic
+transvections lift integrally and generate the finite symplectic group,
+and commutators supported at \(\ell\) belong to the intersection.
+For odd \(\ell\) this finite group is perfect. To see this, conjugate
+the upper unipotent block matrix with symmetric block
+\(E_{12}+E_{21}\) by the block diagonal symplectic matrix with first
+block \(I+E_{12}\). Subtracting the original block gives \(2E_{11}\),
+so the derived group contains a transvection and hence, by powers
+and conjugation, all transvections. At \(\ell=2\) the derived group
+is the perfect group \(A_6\). It is transitive on the fifteen nonzero
+vectors, since the ambient group acts transitively and an index-two
+normal subgroup cannot split an odd orbit into two equal parts.
+Thus at every excluded prime a perfect subgroup without nonzero fixed
+vectors survives in every derived image. This excludes torsion of
+order \(\ell\), as required.
+\end{proof}
+
+\begin{theorem}\label{thm:onecurve}
+Fix any finite list of integers \(q_i\ge2\), residues
+\(a_i\bmod q_i\) and positive integers \(L_i\). There are distinct
+primes \(p_i\ge5\) such that, for all sufficiently large integers
+\(r_i\), there is a number field \(K\) for which the above fixed
+Jacobian satisfies, for every \(h\ge0\),
+\[
+ \#X(K^{(h)})_{\rm tors}
+ =\prod_i p_i^{\,4r_i2^h-6L_i+L_i\mathbf 1_{h\equiv a_i\bmod q_i}}.
+\]
+\end{theorem}
+\begin{proof}
+We modify the local construction in Theorem~\ref{thm:surface-total}.
+For each triple \(q,a,L\), take \(0\le a<q\), set \(d=2^q-1\)
+and choose a fresh prime \(p\ge5\) congruent to \(-1\) modulo \(d\)
+by Dirichlet's theorem. In the unramified quadratic extension used
+there, take a root of unity \(u\) of order \(d\) lifting an element
+of the same order in the residue field. Then \(\sigma(u)=u^{-1}\).
+The unit \(v=1+u^{-2^a}\) satisfies
+\(\sigma(v)/v=u^{2^a}\). Keep \(m=2L\),
+\(R=\mathbb Z_p+p^mO\) and the lattice \(P\) defined there using
+this \(v\).
+
+For \(N=2^h\), both coefficients of \(u^N\) in \(1,\omega\) are
+units. Otherwise its reduction would be fixed or negated by
+conjugation, forcing its fourth power to be one, whereas the
+reduction has odd order \(d>1\). Use the lattices
+\[
+ F_N=u^N\mathfrak{sl}_2(R)\oplus
+ p^L\bigl(\mathfrak{sl}_2(\mathbb Z_p)\sigma
+                    \oplus\mathbb Z_p\omega I\sigma\bigr).
+\]
+The bracket identities in Theorem~\ref{thm:surface-total} give
+\([F_N,F_N]=F_{2N}\). Indeed the mixed brackets with \(z=u^N\)
+now generate the full second summand since both coefficients
+are units, and brackets internal to that summand still land in
+\(p^{2L}\mathfrak{sl}_2(O)\). The same uniform lattice bounds apply,
+so the groups \(\exp(p^{rN}F_N)\) have the stated doubling law for
+large \(r\). At \(N=1\) adjoin the central scalars
+\(\exp(p^{r+m}\mathbb Z_p I)\) to obtain an open pro-\(p\) subgroup.
+They impose no additional relations on \(P\) since
+\(F_1P\supset p^m O^2\supset p^mP\).
+
+As before \(F_NP\) contains \(p^mO^2\). Modulo this sublattice, after
+division by \(u^Nv\) the two coordinates are generated separately by
+\[
+ (1,p^L u^{2^a-N},p^L\omega u^{2^a-N}),\qquad
+ (1,p^L u^{2^a-N}).
+\]
+The first has colength \(L\) in \(O\). The second has colength
+\(2L\) if \(d\mid 2^a-N\), and \(L\) otherwise, because every
+nontrivial power of \(u\) has nonzero \(\omega\)-coefficient modulo
+\(p\). The order of \(2\) modulo \(2^q-1\) is \(q\), so the first
+case occurs exactly when \(h\equiv a\bmod q\). Subtracting the
+colength \(4m\) of \(P\) from the colength of \(p^{rN}F_NP\)
+gives the claimed local exponent. Apply Lemma~\ref{lem:onecurve}
+to all the chosen subgroups simultaneously.
+\end{proof}
+
+\section{An algorithm for uniformity in families}
+Only the effective arithmetic bounds in Sections~4--9 use the
+effective non-density input below. The geometric tower theorem is
+unconditional. Section~11 uses qualitative weak Bombieri--Lang.
+
+\label{sec:count}
+A variety is of general type if its smooth projective model is of
+general type. All fields of definition in the algorithms below are
+number fields, specified by finite data. We use the following input.
+
+\begin{quote}
+Given a smooth geometrically integral projective variety of positive
+dimension and general type over a number field, compute a proper closed
+subset containing all its rational points.
+\end{quote}
+
+This follows from Theorem~A of the preprint \cite{Vojta}. Indeed take
+empty boundary, relative degree one and the canonical bundle for both
+height presentations, with tolerance $1/2$. Take $H$ from the supplied projective embedding and find a nonzero section of $aK-H$ by increasing $a$.
+Take $K+T=bH$, increasing $b$ until $T=bH-K$ is globally generated and
+\[
+ \operatorname{Sym}^a H^0(K+T)\longrightarrow H^0(a(K+T))
+\]
+is surjective. This can be tested by linear algebra and holds for
+$K+T$ a sufficiently high power of a very ample bundle. Use complete bases for both systems. Express all
+products of the section, a coordinate of $H$ and $a$ generators of $T$
+as degree $a$ forms in the coordinates of $K+T$. The elementary height
+bound for these forms gives $h_H+a h_T\le a h_{K+T}+c$ off the divisor:
+one can take $c$ to be the logarithmic projective height of the whole
+coefficient array plus the logarithm of the number of monomials.
+Thus $h_K\ge-c/a$. Prescribe in Theorem~A an integer strictly below
+$-c/(2a)-\log|\operatorname{disc} k|/[k:\mathbb Q]$ over the given
+field $k$, using rational upper estimates for the subtracted quantities. Use the constant equation $1$ for the empty boundary.
+The inequality would imply $h_K/2<-c/(2a)$. No rational point outside the two exceptional sets can
+satisfy the inequality. Their union is proper. This use of the
+effective exceptional set goes beyond qualitative non-density.
+
+\begin{theorem}\label{thm:count}
+Given an algorithm for the non-density problem displayed above over every finite extension of $k$,
+and given a quasi-projective morphism $U\to B$ of quasi-projective schemes
+over $k$ such that every positive-dimensional integral subvariety of
+each geometric fibre is of general type, one can compute an integer
+bounding $\#U_b(k)$ simultaneously for all $b\in B(k)$.
+\end{theorem}
+\begin{proof}
+The hypothesis is a promise on the input. We use elimination over
+algebraically closed fields to compute constructible images and test
+inclusions. Irreducible decomposition, smooth loci and dimensions are
+computable by polynomial ideal operations. Fibre dimension conditions
+can also be computed by stratifying the base according to the leading
+monomials of a fibre ideal: compute a basis over each generic field,
+clear the denominators of its identities and leading coefficients and
+repeat on the closed remainder. On a zero-dimensional affine fibre
+the number of standard monomials bounds its cardinality. Add over
+affine charts. This handles quasi-finite families, including empty ones.
+
+Recurse lexicographically on maximum fibre dimension and base dimension.
+Pass to reductions and sum bounds over irreducible pieces of the base.
+Over an integral base one may work on any computed dense open,
+recursing separately over the complement. Retain the smooth disjoint
+opens of the top-dimensional components of the generic fibre, away from
+their intersections. Their complement has smaller generic dimension.
+After shrinking, its contribution is bounded by recursion. If the
+generic dimension has dropped, recurse immediately.
+
+Separate the geometric components of this smooth open by factoring
+through the finite étale scheme of generic components, spread out over
+a dense open of the base. For clarity, decompose over an algebraic
+closure of the function field, adjoining the finitely many coefficients
+of defining ideals and taking a Galois closure. The permuted factors
+of the split component algebra descend by taking invariants. The map
+selecting the component is defined on disjoint opens. Its equations
+and those of the finite étale algebra spread by clearing denominators.
+A rational point selects a rational component, so a bound for each new
+family multiplied by the degree of the cover suffices, summed over
+pieces. The new bases have the same dimension. Subsequent shrinkings on
+them contribute lower-dimensional base problems there. Remove the
+closure of the image of the nonsmooth locus of the new morphism;
+generic smoothness of the given open makes this closure proper. Shrink to smooth bases.
+An integral smooth base which is not geometrically integral has no
+rational point, since its disjoint geometric components are conjugate.
+We have reduced to a smooth geometrically integral base with smooth
+geometrically integral generic fibre of positive dimension $r$.
+
+Here and below one can find a suitable shrinking with geometrically
+integral fibres by a certificate search. On a dense generic open use a
+birational hypersurface model from a separating transcendence basis
+and a primitive element. Absolute irreducibility of its polynomial
+at fixed degree is tested by the nonexistence of a factorisation of
+smaller degrees. Spread the isomorphism of opens and require in each
+fibre that the hypersurface open be nonempty, that the original fibre
+be smooth of pure dimension $r$ and that its omitted locus have dimension
+less than $r$. All these tests are constructible and hold generically.
+Thus they certify the assertion on a computable dense open.
+
+Write $U^n_B$ for the fibre power. We now compute some $n\ge1$ and
+a proper closed subset $Z_n$ containing $U^n_B(k)$. Search simultaneously
+over $n$, finite extensions $k'/k$, positive-dimensional smooth
+geometrically integral projective targets over $k'$, and dominant
+rational maps to them from $(U^n_B)_{k'}$. Require as certificate a
+nonzero section of $aK-H$ on the target for some positive $a$ and its
+hyperplane class $H$. These are finite tests: on smooth affine charts
+canonical forms are represented by top differentials, and a section
+can be supplied by regular local expressions with matching restrictions
+on a finite trivialising cover. Dominance is tested by elimination.
+All searches are dovetailed.
+
+To see termination, compactify and resolve the generic fibre, spreading
+the resulting smooth projective model and the dense open immersion
+after shrinking. Its fibres are of general type by the promise.
+Abramovich's fibre power theorem \cite[Theorem~0.1]{Abramovich}
+gives the required map over $\mathbb C$, up to birational replacement.
+All the displayed certificates exist over $\overline k$: fix the
+finite sizes and degrees in one complex witness and apply the
+Lefschetz principle to its polynomial tests, including smoothness,
+dominance and the section identities. Geometric integrality here can
+again be certified by the hypersurface test above. Thus a finite
+extension occurs in the search. Apply effective non-density over that
+extension and remove the inverse image of the exceptional locus from
+the domain of the map. The complement of this nonempty open contains
+all original rational tuples. Take the union of its conjugates and
+descend to $k$. The fibre power is smooth over a smooth base, so its geometric
+components are disjoint and dominate the base by openness. Its
+geometric generic fibre is integral. Thus geometric integrality ensures
+properness of this union.
+
+For $i=n,\ldots,1$ let $O_{i-1}$ be the projection of
+$U_B^i\setminus Z_i$ to $U_B^{i-1}$, with $U_B^0=B$.
+It is nonempty open by smoothness. Put $Z_{i-1}=U_B^{i-1}\setminus O_{i-1}$.
+Over $O_{i-1}$ every fibre of $Z_i$ is a proper closed subset of
+a geometrically integral $r$-fold. Recursion gives a bound $M_i$
+there, regardless of the dimension of this new base. If
+$\#U_b(k)>\max_i M_i$, downward induction places all rational
+$i$-tuples over $b$ in $Z_i$: each shorter tuple has too many
+extensions to lie in $O_{i-1}$. Consequently $b\in Z_0$.
+Recurse on this proper closed subset of the base and take the maximum
+with all $M_i$. This completes the algorithm.
+\end{proof}
+
+\begin{corollary}\label{cor:degree}
+Given a quasi-projective $Y/k$ whose positive-dimensional geometric
+subvarieties are of general type and an integer $D$, one can compute
+an upper bound for $\#Y(L)$ for each $[L:k]\le D$, independent of $L$.
+\end{corollary}
+\begin{proof}
+Use a finite affine cover, adding the answers. For $1\le e\le D$
+use the universal monic separable degree $e$ polynomial. Write each
+coordinate as a polynomial of degree less than $e$ in its root and
+equate to zero the coefficients of the remainders of all defining
+equations. The primitive element theorem gives every field in question
+and the geometric fibres are products of $e$ copies of the affine chart.
+
+Every positive-dimensional geometric subvariety of \(Y^e\) is of
+general type. Indeed, take a smooth projective model of each
+positive-dimensional projection image and a smooth projective model
+of the subvariety on which all the induced rational maps are
+morphisms. Each morphism is dominant and together they give a map
+generically finite onto its image. The tensor product of the pullbacks
+of the canonical bundles of the projection models is big. To see
+this, write each canonical divisor up to \(\mathbb Q\)-linear
+equivalence as the sum of an ample and an effective \(\mathbb Q\)-divisor.
+The ample parts give an ample divisor on the product, whose pullback
+is big by generic finiteness. Dominance makes the pullbacks of the
+effective parts effective. Taking the top exterior power of each
+differential and then their tensor product embeds this big line
+bundle in a tensor power of the cotangent bundle. The criterion of
+Campana and P\u{a}un \cite[Theorem~1]{Schnell} now applies.
+
+Apply Theorem~\ref{thm:count} and take the maximum over $e$.
+\end{proof}
+\subsection{Computing the level variety}\label{sec:effective-level}
+
+\begin{lemma}\label{lem:effective-level}
+Given \(a\geq1\) and odd \(N\geq3\), one can compute a locally closed
+projective-space presentation over \(k=\mathbb Q(\zeta_N)\) of the fine
+moduli variety of principally polarised abelian \(a\)-folds with a full
+symplectic level \(N\) structure relative to \(\zeta_N\).
+\end{lemma}
+
+\begin{proof}
+We use the classical existence of the smooth quasi-projective fine
+moduli scheme with its universal family (Mumford, Fogarty and Kirwan,
+\emph{Geometric Invariant Theory}, Chapter~7, and Faltings and Chai,
+\emph{Degeneration of Abelian Varieties}, Chapter~IV, \S6, and Fonseca, arXiv:1807.11044v2, \S10.3.1).
+We explain how to recognise a presentation by a terminating search.
+
+On a geometric fibre choose a symmetric theta divisor \(\Theta\)
+representing the principal polarisation \(\lambda\). The bundle
+\(\mathcal O(2N\Theta)\) is independent of the choice, since two
+symmetric representatives differ by a two-torsion element of
+\(\operatorname{Pic}^0\). In families it is supplied by
+\(((1,\lambda)^*\mathcal P)^{\otimes N}\), where \(\mathcal P\) is the
+rigidified Poincar\'e bundle. Indeed the theorem of the square gives
+\((1,\lambda)^*\mathcal P\simeq [2]^*\mathcal O(\Theta)
+\otimes\mathcal O(-2\Theta)\) on geometric fibres up to a constant
+factor. This very ample bundle gives a complete embedding in
+\(\mathbb P^{(2N)^a-1}\) locally on the base, by vanishing and base
+change. The embedded variety, theta divisor and graph of addition
+have respective Hilbert polynomials
+\[
+ (2Nt)^a,\qquad (2Nt)^a-(2Nt-1)^a,\qquad
+ 3^a(2Nt)^{2a},
+\]
+using the Segre embedding for the graph. The first two formulas follow
+from Riemann--Roch and the divisor sequence. For the third, the three
+factors restrict to the two projections and their sum. Relative to
+the product principal polarisation their tensor product has matrix
+\(2N\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\).
+Its degree as a polarisation is the \(2a\)-th power of the determinant,
+giving the formula by Riemann--Roch.
+
+Use the Hilbert schemes for these polynomials and mark the origin and
+\(2a\) points. Equations and universal ideals are computable by the
+Gotzmann construction (Haiman and Sturmfels, \emph{Multigraded Hilbert
+schemes}, arXiv:math/0201271v1, \S4, Lemma~4.1 and Proposition~4.2). The following tests define an effective constructible
+set over \(k\).
+Require a smooth connected nondegenerate variety of dimension \(a\).
+Require that the graph lie in its triple product, be smooth, and
+project bijectively on geometric points to the first two factors.
+This projection is an isomorphism. Indeed it is proper quasi-finite,
+hence finite, and the unique dominating component is birational by
+characteristic zero. Normality of the target gives the assertion on
+that component, leaving no points for any other component.
+Check the commutative group axioms, including existence of inverses,
+and that the marked points form a basis of the \(N\)-torsion.
+Require that the divisor be effective Cartier, invariant under inversion,
+and that its \(2N\)-fold multiple be a hyperplane section as a scheme.
+These tests suffice for a principal polarisation, since the divisor
+is then ample with Euler characteristic one. Nondegeneracy and
+Riemann--Roch ensure completeness of the embedding.
+
+For clarity, the scheme tests here use saturated ideals. On affine
+charts one can stratify by specialised Gr\"obner bases, computing first
+over the generic point of each irreducible component and removing the
+zero loci of the finitely many denominators and leading coefficients
+needed for the calculations, then recurring on the complement.
+This applies also to saturation by elimination, to the powers of the
+divisor ideal modulo the ambient ideal of the variety, and to the
+Jacobian and local generator tests. On a smooth connected variety a
+nonzero proper ideal locally generated by one element defines an
+effective Cartier divisor. Connectedness of a smooth projective fibre
+can be tested by \(h^0(\mathcal O)=1\), computed by the graded
+resolution algorithm on the same kind of stratification (spread out
+the resolution and its exactness by generic freeness, or use
+specialised syzygy bases). Inversion is a morphism, as also follows
+by projecting its reduced graph by the same finite birational argument.
+It acts projectively for the required symmetric embeddings. To test
+symmetry before knowing this, require a projective transformation
+inducing inversion and preserving the divisor ideal. All remaining
+pointwise tests use elimination of quantifiers over algebraically
+closed fields.
+
+Finally, translation by any marked basis point acts projectively
+since the embedding bundle induces \(2N\lambda\). Compute its lifts
+by imposing the translation identities on the variety. They are
+unique up to scalars by irreducibility and nondegeneracy. Their
+commutators give the theta-group pairing, using the action on the
+bundle rather than its dual. On \(N\)-torsion this is
+\((e_N^\lambda)^2\), by applying the commutator formula to
+\(\mathcal O(2\Theta)^{\otimes N}\)
+(Moonen, \emph{Polarizations and Weil pairings}, Propositions
+11.20--11.21 and the proof of Corollary 11.22).
+Thus one tests the squares of the prescribed pairing values, which
+suffice for odd \(N\). Fix the
+sign convention by taking the order of the two lifts as in equation
+(3) of that proof of Proposition 11.20. Forget the auxiliary divisor
+by projection. Two resulting presentations are isomorphic as marked
+polarised varieties exactly when they are projectively equivalent,
+by canonicity of the embedding and torsion-freeness of the homomorphism
+group of abelian varieties.
+
+Enumerate smooth geometrically integral locally closed schemes in
+projective spaces over \(k\), with finite open covers and morphisms
+on the charts to the Hilbert and marking spaces just described.
+Require their geometric images to pass the tests after forgetting
+the divisor. Require the embedded families on overlaps to be identified
+by regular projective changes of coordinates satisfying the cocycle
+condition and preserving the origin, group law graph and all ordered markings. Require every geometric presentation to be projectively
+equivalent to one over exactly one geometric base point. These are
+finite tests by polynomial ideal arithmetic, absolute decomposition
+and quantifier elimination. Morphisms and transition functions can
+be enumerated by regular formulas on finite affine refinements.
+The genuine fine moduli variety supplies such data, by local frames
+for the direct image of the canonical embedding bundle. Its geometric
+connectedness follows from the connected Siegel upper half space
+with the pairing fixed. Thus the search terminates.
+
+For any successful candidate the families glue to an abelian scheme.
+Indeed the universal Hilbert families are flat with smooth fibres,
+and the graph projection is an isomorphism by the same argument over
+the smooth base. The hyperplane bundle on each chart induces a
+homomorphism to the dual killing the full \(2N\)-torsion, as can be
+checked on geometric fibres since this torsion is finite \'etale over
+a reduced base. It factors uniquely through multiplication by \(2N\).
+The resulting principal polarisations agree on overlaps and the
+markings are symplectic. The classifying morphism to the true fine
+moduli scheme is bijective on geometric points. It is quasi-finite
+and birational in characteristic zero, hence an open immersion by
+Zariski's main theorem and normality of the target. Surjectivity
+finishes the proof.
+\end{proof}
+
+In applying the lemma to a principally polarised \(A/F\), the field
+\(F(A[N])\) already contains \(k\) by perfection of the Weil pairing.
+It has degree over \(k\) at most
+\([F:\mathbb Q]\,|\operatorname{GL}_{2a}(\mathbb Z/N)|/\varphi(N)\).
+Every principal polarisation defined over \(F\) admits a symplectic
+basis over this same field. No field of definition of a theta divisor
+enters the bound.
+
+\section{Endomorphism rings in bounded degree}\label{sec:coleman}
+
+For a principally polarised abelian variety \(X\), a large gap between
+successive minima of its endomorphism ring gives rise to many principal
+polarisations on a power of \(X\). Goel uses this observation on the cube
+to deduce Coleman's conjecture from weak Bombieri--Lang
+\cite[Theorem~1.2 and Sections~3--6]{Goel}. We give a proof using \(X^4\).
+Two hyperbolic planes allow us to use an arbitrary endomorphism in a
+skew-adjoint matrix. We distinguish the resulting polarisations by the
+prime divisors of certain lattice indices.
+
+\subsection{Counting points over fields of bounded degree}
+
+Fix a positive integer \(m\), a power \(N:=3^u>48m\) and a primitive
+\(N\)-th root of unity \(\zeta_N\). Let \(Y\) be the fine moduli space
+over \(k:=\mathbb Q(\zeta_N)\) of principally polarised abelian
+varieties of dimension \(4m\) with a full symplectic level \(N\)
+structure relative to \(\zeta_N\). By Brunebarbe's theorem
+\cite[Theorem~1.6]{Brunebarbe}, every positive-dimensional geometric subvariety
+of \(Y\) is of general type, since \(N>12\cdot 4m\). 
+By Lemma~\ref{lem:effective-level} and Corollary~\ref{cor:degree},
+we can compute an upper bound for $\#Y(L)$ in any prescribed range
+of degrees over $k$.
+\subsection{Principal polarisations on the fourth power}
+
+Let \(X/K\) be a principally polarised abelian variety of dimension
+\(m\) with \([K:\mathbb Q]\le d\). The Weil pairing gives
+\(\mathbb Q(\zeta_N)\subseteq K(X[N])\). Put \(L:=K(X[N])\). Then
+\[
+ [L:\mathbb Q]\le d\,|\operatorname{GL}_{2m}(\mathbb Z/N\mathbb Z)|.
+\]
+By Corollary~\ref{cor:degree} we can choose a positive integer
+\(C\), depending only on \(m,d\), such that \(\#Y(L)\le C\). Here
+we take the least such power of three and the first eligible primes. Choose \(C+1\) distinct primes
+\(p\equiv 1\pmod 4\), and let \(P\) be the largest of them.
+
+Write \(E:=\operatorname{End}_K(X)\) and denote the Rosati involution
+by \(*\), extended to matrices by conjugate transposition. Fix an
+embedding \(K\hookrightarrow\mathbb C\) and use the inner product
+\[
+ \langle x,y\rangle:=
+ \operatorname{Tr}_{H_1(X(\mathbb C),\mathbb Q)}(x^*y)
+\]
+on \(E\otimes_{\mathbb Z}\mathbb R\), extending the trace by
+linearity. The principal polarisation makes \(*\) integral on
+\(E\). On real homology it is the adjoint for the positive definite
+metric induced by the polarisation. Thus the inner product is
+integral on \(E\) and its norm is the Hilbert--Schmidt norm, with
+\(\|xy\|\le\|x\|\|y\|\) and \(\|1\|=\sqrt{2m}\).
+
+Let \(\lambda_j\) be the successive minima of this lattice.
+Suppose that for some \(1\le i<\operatorname{rank}_{\mathbb Z}E\)
+we have
+\begin{equation}\label{eq:coleman-gap}
+ \lambda_{i+1}>P^2\max\{\lambda_i,\sqrt{2m}\}.
+\end{equation}
+The rational span \(S\) of the elements of length at most
+\(\lambda_i\) has dimension \(i\). It contains \(1\), since otherwise
+adjoining \(1\) would contradict \eqref{eq:coleman-gap}. No multiplicative closure of $S$ is used. The lattice
+\(O:=E\cap S\) is saturated in \(E\). Choose \(z\in E\) whose class
+in the free abelian group \(E/O\) is primitive.
+
+For each selected prime \(p\), lift a square root of \(-1\) modulo
+\(p\) and choose integers \(a,c\) satisfying
+\[
+ a^2\equiv-1\pmod{p^2},\qquad 2ac\equiv-1\pmod{p^2}.
+\]
+Define
+\[
+ Z:=\begin{pmatrix}0&z\\-z^*&0\end{pmatrix},\qquad
+ T_p:=
+ \left(\begin{pmatrix}1&c\\a&1+ac\end{pmatrix}\otimes I_2\right)
+ \begin{pmatrix}I_2&0\\ Z&I_2\end{pmatrix}
+ \begin{pmatrix}p^{-1}I_2&0\\0&pI_2\end{pmatrix}.
+\]
+Both \(pT_p\) and \(pT_p^{-1}\) belong to \(M_4(E)\).
+The two columns of the scalar matrix in the first factor have
+squared lengths \(1+a^2\) and \(1+2ac+(1+a^2)c^2\), and their
+inner product is \(a+c(1+a^2)\). Thus the Gram matrix of the first
+factor is congruent modulo \(p^2\) to
+\[
+ \begin{pmatrix}0&aI_2\\aI_2&0\end{pmatrix}.
+\]
+The middle factor preserves this form because \(Z^*=-Z\).
+Multiplication on both sides by the last factor divides the upper
+left block by \(p^2\) and introduces no other denominators. Thus
+\(T_p^*T_p\in M_4(E)\).
+Each factor of \(T_p\) has determinant one on rational homology.
+Consequently, if \(\mu\) is the product polarisation, the integral
+homomorphism \(\mu T_p^*T_p\) is a principal polarisation over \(K\).
+Indeed, its Riemann form is the pullback by \(T_p\) of the form
+of \(\mu\), hence is positive and unimodular.
+
+Fix a symplectic level \(N\) marking \(\alpha\) for \(\mu\) over
+\(L\). Since \(p\nmid N\), both \(T_p\) and its inverse act on
+\(X^4[N]\) over \(K\). The Weil pairing for \(\mu T_p^*T_p\) is the
+pullback of the original pairing by \(T_p\), so \(T_p^{-1}\alpha\)
+is a symplectic marking for the new polarisation. These \(C+1\)
+marked varieties give points of \(Y(L)\). Two of them, indexed by
+distinct primes \(p,q\), must represent the same point.
+
+Let \(f\) be a geometric isomorphism from the marked variety for
+\(p\) to that for \(q\). On \(X^4[N]\) it acts as \(T_q^{-1}T_p\),
+which is defined over \(K\). For each \(\sigma\in
+\operatorname{Gal}(\overline K/K)\), the automorphism \(f^{-1}f^\sigma\)
+therefore fixes \(X^4[3]\) pointwise and preserves the source
+polarisation. The group of automorphisms preserving a polarisation
+is finite, since it acts faithfully on real homology preserving both
+the integral lattice and a positive definite metric. The principal congruence
+subgroup of level \(3\) in an integral general linear group is
+torsion-free. Indeed, for a nonidentity element of prime order
+\(s\) write it as \(I+3^j V\) with \(j\ge 1\) and \(V\) nonzero
+modulo \(3\). In its \(s\)-th power the linear term has strictly
+smaller \(3\)-adic valuation than every higher term, also when
+\(s=3\). Thus \(f^\sigma=f\), and \(f\in\operatorname{GL}_4(E)\).
+
+\subsection{Covolumes of the intersection lattices}
+
+The matrix \(G:=T_q f T_p^{-1}\) satisfies \(G^*G=I_4\), and
+\(pqG\) is integral. On \((E\otimes_{\mathbb Z}\mathbb R)^4\)
+the matrix \(G\) preserves the sum of the four squared norms.
+Place any \(x\in E\) with \(\|x\|\le\lambda_i\) in one coordinate
+of a column and put zeros in the others. Every coordinate of the
+image under \(pqG\) belongs to \(E\) and has norm at most
+\(pq\lambda_i<\lambda_{i+1}\). All these coordinates lie in \(S\),
+since any one outside \(S\) would give an additional independent
+vector of length less than \(\lambda_{i+1}\). Hence \(G(S^4)=S^4\).
+As \(f(E^4)=E^4\), the map \(G\) induces an isometry
+\[
+ T_pE^4\cap S^4 \longrightarrow T_qE^4\cap S^4.
+\]
+
+We compute the covolume of the first lattice relative to \(O^4\).
+It lies between \(pO^4\) and \(p^{-1}O^4\) by the integrality of
+\(pT_p\) and \(pT_p^{-1}\). The first factor of \(T_p\) preserves
+\(S^4\) and \(O^4\), so removing it leaves the covolume unchanged.
+Multiplying the resulting intersection lattice by \(p\) gives
+\[
+ \{(x,y)\in O^2\oplus O^2\mid y-Zx\in p^2E^2\}.
+\]
+Indeed, after removing the first factor and multiplying by \(p\),
+the resulting matrix sends \((x,v)\in E^2\oplus E^2\) to
+\((x,Zx+p^2v)\). The index of the displayed lattice in \(O^4\)
+is the order of the image of
+\[
+ O^2\oplus O^2\longrightarrow E^2/p^2E^2,\qquad
+ (x,y)\longmapsto y-Zx\bmod p^2E^2.
+\]
+Modulo \(p\), the image contains \(O^2/pO^2\) by saturation and
+also the vector \((z,0)\), obtained from \(x=(0,-1)\) and \(y=0\).
+Primitivity of the class of \(z\) makes this vector independent of
+\(O^2/pO^2\). A minor of size \(2i+1\) is therefore a unit modulo
+\(p^2\), so the image has order at least \(p^{4i+2}\). Its order
+is a power of \(p\). Scaling back divides the covolume by
+\(p^{4i}\), since \(O^4\) has rank \(4i\). Thus the relative
+covolume is a strictly positive power of \(p\). The corresponding
+power of \(q\) is different, contradicting the isometry.
+
+This rules out \eqref{eq:coleman-gap}. Since
+\(\lambda_1\le\sqrt{2m}\) and
+\(\operatorname{rank}_{\mathbb Z}E\le 4m^2\), induction bounds the
+last successive minimum in terms of \(m,d\) alone.
+
+In particular the last minimum is at most
+$\sqrt{2m}P^{2(4m^2-1)}$. Hadamard's inequality bounds the
+absolute determinant of the homology trace pairing by
+\[
+ \Delta(m,d)=\big(2mP^{4(4m^2-1)}\big)^{4m^2}.
+\]
+Indeed the Rosati involution is unimodular and the independent short
+vectors span a sublattice of index at least one.
+
+For every $g$-fold $A/K$ take $X=(A\times A^\vee)^4$ with its
+principal polarisation over $K$ \cite[Theorem~1.1]{Zarhin}. For the
+projection $e$ onto $A$ the map $x\mapsto exe$ on $\operatorname{End}_K X$
+is an integral idempotent self-adjoint for the form
+$(x,y)\mapsto\operatorname{Tr}(xy)$ by cyclicity. Its image and
+kernel give an orthogonal integral direct sum. The form on the image
+is the trace form for $A$, since the complementary summand of homology
+is killed. Thus the absolute trace discriminant for $A$ divides that
+for $X$ and is at most $\Delta(8g,d)$.
+Finally, the geometric endomorphisms are all defined over an
+extension of uniformly bounded degree. Indeed, Galois acts through
+a finite group on their free abelian group, since a finite basis
+is defined over some finite extension. This group of matrices
+injects under reduction modulo \(3\) by the congruence argument
+above, and the rank is at most \(4(\dim A)^2\). 
+Consequently
+\[
+ D(g,d)=\Delta(8g,d\,3^{16g^4})
+\]
+bounds the geometric homology trace discriminant.
+\subsection{Recovering the ring and removing the polarisation}
+
+\begin{theorem}\label{thm:coleman}
+For principally polarised varieties of fixed dimension and bounded field degree one can compute a finite list of ground-field endomorphism rings covering all possibilities.
+\end{theorem}
+
+\begin{proof}
+First take \(X/K\) as above and choose a rational basis of
+\(E\otimes_{\mathbb Z}\mathbb Q\) consisting of elements of \(E\)
+of uniformly bounded norm. Its Gram matrix has bounded integral
+entries and positive determinant. The square of the index of the
+lattice generated by this basis in \(E\) is at most that determinant,
+since the Gram determinant of \(E\) is a positive integer. The
+inner products of a product of two basis elements with a third
+are bounded integers, by submultiplicativity and Cauchy--Schwarz.
+Multiplying by the inverse Gram matrix recovers the coordinates of
+each product. Thus only finitely many rational multiplication tables
+occur. For each table there are only finitely many possible lattices
+\(E\), since an overlattice of index \(j\) lies in \(1/j\) times
+the lattice generated by the basis. This proves finiteness for
+principally polarised varieties.
+
+Enumerate the Gram matrices, triple products and intermediate lattices
+within these bounds. Keep only associative integral unital rings
+with nondegenerate regular trace pairing. This last test keeps all
+actual orders by complete reducibility and excludes nonsemisimple
+rational algebras, whose radical pairs to zero.
+\end{proof}
+\section{Isogenies and endomorphisms of rank one}\label{sec:rank}
+\begin{lemma}\label{lem:models}
+Fix positive integers \(g,d\). Let \(K\) range over number fields of
+degree at most \(d\) and \(A/K\) over abelian varieties of dimension
+at most \(g\).
+\begin{enumerate}
+\item For all embeddings \(K\hookrightarrow\mathbb C\), the pairs
+\[
+ \bigl(\operatorname{End}_K(A),H_1(A(\mathbb C),\mathbb Z)\bigr)
+\]
+fall into finitely many isomorphism classes, where the second entry
+is a left module over the first.
+\item There is an integer \(C(g,d)\geq 1\) such that whenever \(X,Y\)
+in this range are isogenous over \(K\), there is a \(K\)-isogeny
+\(X\to Y\) of degree at most \(C(g,d)\).
+\end{enumerate}
+\end{lemma}
+
+Include the zero ring and zero module separately for dimension zero;
+the identity has degree one in that case. Filter all input tables for
+associativity, integral unit and nondegenerate regular trace before use.
+We prove both assertions in the following effective form.
+\subsection{Effective integral models and isogenies over the ground field}
+
+We give the lattice algorithm used below. A list may contain repetitions and
+objects which do not arise geometrically. In particular no step requires
+deciding whether a given order occurs as an endomorphism ring.
+
+\begin{lemma}\label{lem:effective-lattices}
+Given the integral multiplication table of an order \(R\) in a semisimple
+rational algebra and an integer \(n\), one can compute a finite list
+containing a representative of every left \(R\)-lattice of rank at most
+\(n\) over \(\mathbb Z\). The same holds for right lattices.
+\end{lemma}
+
+\begin{proof}
+Use the Euclidean norm in the given basis of the real regular module.
+Choose an integer \(M\ge 2\) bounding the operator norms of left
+multiplication by all basis elements, for instance by summing the absolute
+values of their matrix entries and adding two. Every real module of finite
+dimension is a quotient of a finite direct sum of regular modules. The
+quotient Euclidean norm gives the same operator bound \(M\), independently
+of the number of summands.
+
+Proceed by induction on the rank \(r\) of a lattice \(L\), starting with
+the zero module. Choose independent vectors \(v_i\) attaining its successive
+minima \(\lambda_i\) in such a norm. Minkowski's second theorem and the
+cube of side \(2/\sqrt r\) inside the unit ball give
+\[
+ \prod_{i=1}^r\lambda_i\le r^{r/2}\operatorname{covol}(L).
+\]
+If every successive ratio is at most \(M\), the lattice spanned by the
+\(v_i\) has index at most \(r^r\). In their basis the coefficient at
+\(v_i\) of the image of \(v_j\) under a basis element of \(R\) has absolute
+value at most
+\[
+ \frac{M\lambda_j\prod_{k\ne i}\lambda_k}
+      {\operatorname{covol}(L)}
+ \le r^r M^r
+\]
+by Cramer's rule. For each index \(a\le r^r\) enumerate matrices in this
+box with entries in \(a^{-1}\mathbb Z\), and the intermediate lattices
+between \(\mathbb Z^r\) and \(a^{-1}\mathbb Z^r\). Retain unital actions
+satisfying the multiplication table and preserving the lattice. Express
+each in an integral basis.
+
+If \(\lambda_{i+1}>M\lambda_i\), the intersection \(U\) of \(L\) with
+the real span of the first \(i\) vectors is a saturated submodule.
+Indeed each basis operator sends those vectors to vectors shorter than
+\(\lambda_{i+1}\), hence into that span. Both \(U\) and \(V=L/U\)
+occur in the smaller lists. We bound the gluing needed to recover \(L\).
+
+Let \(b_j\) be the given basis and \(b_j^*\) its dual for the regular
+trace pairing \((x,y)\mapsto\operatorname{Tr}(L_{xy})\), where \(L_z\)
+denotes left multiplication by \(z\). Write \(\Delta\) for the absolute
+determinant of this pairing. Over an algebraic closure the algebra is a
+product of matrix algebras. On a block of size \(s\) the tensor
+\(\sum_j b_j\otimes b_j^*\) has component
+\(s^{-1}\sum_{a,b} E_{ab}\otimes E_{ba}\), with zero mixed components.
+Thus the pairing is nondegenerate, the tensor intertwines multiplication
+on the outside two factors, and its product is \(1\).
+For any additive section \(t\colon V\to L\), the map
+\[
+ v\longmapsto \sum_j b_j\,t(\Delta b_j^*v)
+\]
+is integral and \(R\)-linear, and projects to \(\Delta v\). Here
+\(\Delta b_j^*\in R\) by the adjugate formula. The sum of \(U\) and the
+image of this map is a direct sum isomorphic to \(U\oplus V\) and contains
+\(\Delta L\). It suffices to enumerate the stable intermediate lattices
+between \(U\oplus V\) and \(\Delta^{-1}(U\oplus V)\) for all pairs of
+smaller ranks adding to \(r\). These are computed by enumerating subgroups
+of a finite abelian group. This completes the induction. Applying it to
+the opposite order gives the right module assertion.
+\end{proof}
+
+\begin{theorem}\label{thm:effective-models}
+Suppose one can compute a finite list covering the endomorphism rings over
+\(K\) of principally polarised abelian varieties over \(K\) of dimension
+at most \(16g\), for \([K:\mathbb Q]\le d\). Then one can compute both
+a list covering the integral models in Lemma~\ref{lem:models}(1) and a
+degree bound \(C(g,d)\) in Lemma~\ref{lem:models}(2). The input may
+equivalently be an upper bound for the absolute regular trace discriminants
+of these principally polarised endomorphism rings.
+\end{theorem}
+
+\begin{proof}
+To see the discriminant assertion, use the integral Rosati involution
+\(\dagger\) associated to a principal polarisation over \(K\). On the
+regular representation, left multiplication by \(x^\dagger\) is adjoint
+to left multiplication by \(x\) for the positive Rosati metric induced
+by homology. Hence \(\operatorname{Tr}(L_{x^\dagger x})\) is the squared
+Hilbert--Schmidt norm of \(L_x\). The resulting norm is submultiplicative
+and its Gram determinant is the absolute regular trace discriminant,
+since the involution acts unimodularly. Every nonzero lattice vector has
+norm at least one. In rank \(r\le 4(16g)^2\) the preceding minima bound
+therefore bounds the last minimum by \(r^r\) times the square root of
+the discriminant bound. Enumerate the integral Gram matrices, triple
+inner products of the form \(\langle v_i v_j,v_k\rangle\), and finite
+overlattices as in the proof of Theorem~\ref{thm:coleman}. These entries
+are bounded by the square and cube of the last minimum bound, respectively.
+Check associativity, an integral unit and nondegeneracy of the regular
+trace pairing. The last check ensures semisimplicity since the radical
+pairs to zero with the entire algebra. Conversely a list gives the
+discriminant bound by taking the maximum.
+
+For \(A/K\) take \(R\) to be the endomorphism ring over \(K\) of
+\((A\times A^\vee)^4\), principally polarised by Zarhin's trick.
+For the projector \(e\) onto the first copy of \(A\) one has
+\[
+ \operatorname{End}_K(A)=eRe\simeq\operatorname{End}_R(eR).
+\]
+Enumerate right lattices up to the rank of \(R\) by
+Lemma~\ref{lem:effective-lattices}. Their endomorphism rings are computed
+by integral linear equations and composition in a kernel basis. For
+each nonzero lattice these are orders in semisimple algebras by
+semisimplicity of the rational module. Apply the lemma again to each
+ring for left lattices of rank at most \(2g\). This includes the desired
+homology modules.
+
+For \(K\)-isogenous \(X,Y\), apply the same construction to \(A=X\times Y\)
+and let \(e,f\) project onto the two indicated factors. The auxiliary
+variety has dimension at most \(16g\). The right modules \(eR,fR\) are
+rationally isomorphic, since
+\[
+ \operatorname{Hom}_R(eR,fR)=fRe=\operatorname{Hom}_K(X,Y)
+\]
+by evaluation at \(e\), compatibly with composition and rationalisation.
+For each pair of equal positive rank \(r\) in the computed right module
+list, compute an integral basis \(T_1,\ldots,T_m\) of the homomorphisms
+between them. Evaluate
+\[
+ \det\Bigl(\sum_{j=1}^m u_j T_j\Bigr)
+ \qquad (u_j\in\{0,\ldots,r\}).
+\]
+A polynomial of degree at most \(r\) in each variable vanishing on this
+grid is identically zero by successive univariate interpolation. Thus
+every rationally isomorphic pair yields a nonzero value. Let \(D\) be
+the maximum of one and the absolute values over all these grids and all
+input orders.
+
+Transport a successful map to \(eR\to fR\). Its absolute determinant
+\(a\le D\) is unchanged by integral changes of bases. Its rational inverse
+multiplied by \(a\) is integral by the adjugate formula and is still
+\(R\)-linear. Evaluation gives \(K\)-homomorphisms \(x\colon X\to Y\)
+and \(y\colon Y\to X\) with \(yx=[a]_X\) and \(xy=[a]_Y\).
+Thus \(x\) is surjective with kernel contained in \(X[a]\), giving
+\(C(g,d)=D^{2g}\). The construction uses the original field \(K\)
+throughout and imposes no polarisation condition on \(x\).
+\end{proof}
+
+
+In particular the right-module enumeration in this proof computes
+the required list of unpolarised rings. Apply it also with $d$
+replaced by $d\,3^{16g^4}$ for the geometric list.
+\begin{lemma}\label{lem:rank}
+Suppose that \(A/K\) has no geometric CM factor. For every field \(k\)
+of characteristic zero the image of
+\[
+ \operatorname{End}_K(A)\otimes_{\mathbb Z} k
+ \longrightarrow
+ \operatorname{End}_k\bigl(H_1(A(\mathbb C),\mathbb Z)
+                    \otimes_{\mathbb Z} k\bigr)
+\]
+contains no matrix of rank one.
+\end{lemma}
+
+\begin{proof}
+In characteristic zero we may extend \(k\) to its algebraic closure
+and consider all geometric endomorphisms. Up to isogeny over
+\(\overline K\), the variety is a product of powers \(X^m\) of pairwise
+non-isogenous simple varieties. The corresponding endomorphism algebras
+act on distinct summands of rational homology. For one such \(X\), let
+\(D=\operatorname{End}_{\overline K}(X)\otimes_{\mathbb Z}\mathbb Q\),
+a division algebra with centre \(F\), and write \([D:F]=s^2\).
+The left \(D\)-vector space \(H_1(X(\mathbb C),\mathbb Q)\) has some
+dimension \(t\geq 1\). For each embedding of \(F\) into the algebraically
+closed field, the corresponding factor of \(M_m(D)\) becomes
+\(M_{ms}(k)\). On that summand of the homology of \(X^m\) the standard
+module occurs \(ts\) times. Indeed, each of the \(t\) copies of \(D^m\)
+becomes the space of \(ms\)-by-\(s\) matrices with the action by left
+multiplication on its \(s\) columns.
+
+A matrix of rank one would therefore force \(ts=1\) for some \(X\).
+Then \(D=F\) and \([F:\mathbb Q]=2\dim X\), so \(X\) has CM.
+This contradicts the hypothesis.
+
+\end{proof}
+For every prime $\ell$ we identify integral homology tensored with
+$\mathbb Z_\ell$ with $T_\ell A$, compatibly with all geometric
+endomorphisms. Indeed complex uniformisation identifies the torsion of
+order dividing $\ell^j$ with the period lattice modulo $\ell^j$,
+functorially, and all these points are algebraic.
+\begin{lemma}\label{lem:trace-swap}
+Let \(E\subseteq\operatorname{End}(V)\) be a unital algebra over a field
+with nondegenerate pairing \((x,y)\mapsto\operatorname{tr}_V(xy)\).
+For dual bases \(e_i,e_i^*\) of this pairing put
+\[
+ S=\sum_i e_i\otimes e_i^*,\qquad
+ F(X)=X\prod_{m=2}^{2g}(m^2X^2-1).
+\]
+For the geometric endomorphism algebra on rational homology of an
+abelian variety as in Theorem~\ref{thm:prime}, one has \(F(S)=0\)
+on \(V\otimes V\). Conversely, over any field where \(F(1)\ne0\),
+this identity excludes rank-one elements of \(E\) after every field
+extension.
+\end{lemma}
+\begin{proof}
+The tensor represents the identity under the trace identification of
+\(E\) with its dual. In characteristic zero, split the geometric
+endomorphism algebra as in Lemma~\ref{lem:rank}. On a block of size
+\(s\) with multiplicity \(m\), the dual of the matrix unit \(e_{ij}\)
+is \(e_{ji}/m\). Thus on two copies of the corresponding summand,
+\(S\) exchanges the two standard factors and leaves the multiplicity
+factors fixed, with coefficient \(1/m\). On distinct summands it is zero.
+Each multiplicity lies between \(2\) and \(2g\), proving the identity.
+
+For the converse extend scalars and suppose \(x\) has rank one.
+Choose \(y\in E\) with \(\operatorname{tr}(xy)=1\). Then \(p=xy\)
+is a rank-one idempotent. Trace duality gives
+\((a\otimes 1)S=S(1\otimes a)\) and
+\((1\otimes a)S=S(a\otimes 1)\) for \(a\in E\), by cyclicity of trace.
+Consequently \(S\) commutes with \(p\otimes p\). On its one-dimensional
+image the scalar of \(S\) is
+\[
+ \operatorname{tr}((p\otimes p)S)
+ =\sum_i\operatorname{tr}(pe_i)\operatorname{tr}(pe_i^*)
+ =\operatorname{tr}(p^2)=1.
+\]
+This contradicts \(F(S)=0\).
+\end{proof}
+
+\begin{lemma}\label{lem:lattice}
+Let \(X/K\) be an abelian variety, \(n\geq 1\), and let
+\(W\subseteq X[\ell^n](\overline K)\) be a Galois-stable subgroup.
+Write \(\Lambda\) for its inverse image in \(T_\ell X\).
+If there is a \(K\)-isogeny \(\alpha\colon X\to X/W\) of degree at
+most \(C\), then with \(b=\lfloor\log_\ell C\rfloor\) some
+\(f\in\operatorname{End}_K(X)\) satisfies
+\[
+ \ell^b\Lambda\subseteq f(T_\ell X)\subseteq\Lambda,\qquad
+ \ell^b W\subseteq f(X[\ell^n])\subseteq W.
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(q\colon X\to X/W\) be the quotient. Since \([\ell^n]\) kills
+\(W\), it factors through \(q\), giving a \(K\)-isogeny
+\(q'\colon X/W\to X\) with \(q'q=[\ell^n]\) and \(qq'=[\ell^n]\).
+Thus
+\[
+ q'(T_\ell(X/W))
+ =\{v\in T_\ell X\mid qv\in\ell^n T_\ell(X/W)\}=\Lambda.
+\]
+Indeed, if \(qv=\ell^n w\), then \(\ell^n v=\ell^n q'w\), so \(v=q'w\).
+The last equality follows by reducing \(q\) modulo \(\ell^n\).
+The cokernel of \(T_\ell\alpha\) has order
+\(\ell^{v_\ell(\deg\alpha)}\) and is killed by \(\ell^b\).
+Taking \(f=q'\alpha\) gives the first pair of inclusions.
+Reduction modulo \(\ell^n\) gives the second.
+\end{proof}
+
+\begin{lemma}\label{lem:column}
+Let \(V\) be a finite-dimensional vector space over a field \(k\)
+and let \(L/k\) be a finite extension with basis
+\(\beta_1,\ldots,\beta_r\). Identify \(V^r\) with the underlying
+\(k\)-space of \(V\otimes_k L\) by sending \((v_i)_i\) to
+\(\sum_i v_i\otimes\beta_i\). Suppose that under this identification
+the image of a block matrix \((f_{ij})\in M_r(\operatorname{End}_k(V))\)
+is an \(L\)-line. Then for some \(j\) the endomorphism
+\(\sum_i\beta_i f_{ij}\) of \(V\otimes_k L\) has rank one over \(L\).
+\end{lemma}
+
+\begin{proof}
+On \(V\otimes 1\) the indicated endomorphism gives the image of the
+\(j\)-th copy of \(V\) under the block matrix. This image lies in the
+line, so its \(L\)-span does as well. At least one column is non-zero,
+and its image after extension of scalars is the whole line.
+\end{proof}
+
+\section{Prime divisors over the maximal solvable extension}\label{sec:primes}
+
+We first find an invariant line after passing to a subgroup of bounded
+index. For finite groups this follows from Larsen--Pink \cite[Theorem~0.2]{LP}.
+We give an elementary argument that works in every characteristic and also applies to infinite groups.
+
+\begin{lemma}\label{lem:line}
+For every positive integer \(n\) the integer \(J(n):=n^2(n^2)!\) has
+the following property. If a solvable group acts linearly on a
+non-zero vector space of dimension at most \(n\) over an algebraically
+closed field, a subgroup of index at most \(J(n)\) preserves a line.
+\end{lemma}
+
+\begin{proof}
+We may replace the group by its image \(G\) on the vector space \(V\),
+since taking inverse images preserves indices. We argue by induction
+on \(n\), starting with \(J(1)=1\).
+
+Suppose first that \(G\) has an abelian normal subgroup containing a
+non-scalar element. Its elements commute, so they have a non-zero
+common eigenspace for some character. Indeed, among the non-zero simultaneous eigenspaces for finite subsets choose one of smallest dimension. Each remaining element preserves this space and hence has an eigenvector in it. Minimality forces it to act by a scalar there. Take the full eigenspace for
+this character. It is proper, as the subgroup does not act by scalars.
+Normality implies that \(G\) permutes these eigenspaces. Eigenspaces
+for distinct characters form a direct sum, so the chosen eigenspace
+has at most \(n\) conjugates. Its stabiliser has index at most \(n\).
+Applying induction to the action of the stabiliser on this eigenspace
+gives a line with stabiliser in \(G\) of index at most \(nJ(n-1)\).
+
+Now suppose that every abelian normal subgroup of \(G\) consists of
+scalars. The centre \(Z\) of \(G\) is then precisely the scalar subgroup.
+Choose a normal subgroup \(N\) maximal by inclusion subject to
+\(Z\subseteq N\) and \([N,N]\subseteq Z\). Such a subgroup exists by Zorn's lemma, since the union of a chain satisfies both conditions. Its centre is characteristic
+in \(N\), hence abelian and normal in \(G\), so it equals \(Z\).
+
+We claim that \(C_G(N)=Z\). Otherwise, take in \(C_G(N)\) the inverse
+image of the last non-trivial term of the derived series of
+\(C_G(N)/Z\). The resulting subgroup is normal in \(G\), strictly
+contains \(Z\), and has commutator subgroup contained in \(Z\).
+It centralises \(N\) and meets \(N\) in its centre \(Z\).
+Its product with \(N\) therefore contradicts the maximality of \(N\).
+
+Choose one representative of each coset in \(N/Z\). Under conjugation
+by \(N\) each representative \(x\), regarded as an element of
+\(\operatorname{End}(V)\), is an eigenvector with character
+\(u\mapsto uxu^{-1}x^{-1}\) taking values in \(Z\). Equal characters
+would give representatives differing by an element of the centre
+of \(N\). The representatives are therefore linearly independent,
+and \(|N/Z|\leq n^2\).
+
+Let \(H\) be the kernel of the conjugation action of \(G\) on \(N/Z\).
+Then \([G:H]\leq (n^2)!\). The map
+\[
+ H\longrightarrow\operatorname{Hom}(N/Z,Z),\qquad
+ h\longmapsto\bigl(xZ\longmapsto hxh^{-1}x^{-1}\bigr)
+\]
+is a homomorphism since the commutators in the formula are central.
+Its kernel is \(C_G(N)=Z\). The scalar group \(Z\) lies in the multiplicative group of a field,
+so a cyclic group of order \(m\) has at most \(m\) homomorphisms to
+\(Z\), one for each possible image of a generator among the roots of \(x^m=1\). Decomposing the abelian group \(N/Z\) into cyclic factors
+gives \([H:Z]\leq |N/Z|\leq n^2\).
+As \(Z\) preserves every line, it remains to compare the two bounds. For \(n\ge 2\), we have \(n\le (n-1)^2+1\le n^2\), so
+\[
+ nJ(n-1) \le (n-1)^2\bigl((n-1)^2+1\bigr)! \le n^2(n^2)!=J(n). \qedhere
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:prime}
+\PrimeStatement
+\end{theorem}
+\begin{proof}
+Suppose that \(A(K^{\mathrm{sol}})[\ell]\) contains a non-zero point.
+The point is defined over a finite solvable Galois extension of \(K\),
+since a finite compositum of such extensions is again solvable and
+Galois. All conjugates of the point are defined over the same extension.
+Thus the Galois action on the \(\mathbb F_\ell\)-span of its orbit
+has finite solvable image. Extend scalars to \(\overline{\mathbb F}_\ell\)
+and apply Lemma~\ref{lem:line}. Taking the fixed field of the inverse
+image of the subgroup in that lemma gives an extension \(K'/K\) of
+degree at most \(J(2g)\) such that
+\(\operatorname{Gal}(\overline K/K')\) preserves a line in
+\(A[\ell]\otimes_{\mathbb F_\ell}\overline{\mathbb F}_\ell\).
+
+Let \(\chi\) be the character on this line and let
+\(L=\mathbb F_{\ell^r}\) be the field generated over \(\mathbb F_\ell\)
+by its values. This field is finite since the action has finite image.
+The matrices of the action are defined over \(\mathbb F_\ell\), so
+applying Frobenius to a common eigenvector gives common eigenvectors
+for all the conjugate characters. There are \(r\) distinct characters,
+since their values generate \(L\). Their eigenspaces form a direct sum,
+whence \(r\leq 2g\). The equations for a common eigenvector with
+character \(\chi\) are linear over \(L\). They have a non-zero solution
+over \(L\), as they do over its algebraic closure.
+
+Choose an \(\mathbb F_\ell\)-basis of \(L\). By restriction of scalars
+the \(L\)-line generated by this solution gives a Galois-stable
+subgroup \(W\subseteq A^r[\ell]\) over \(K'\), since the identification
+in Lemma~\ref{lem:column} intertwines the Galois actions. We have
+\[
+ \dim A^r\leq 2g^2,\qquad [K':\mathbb Q]\leq dJ(2g).
+\]
+Lemma~\ref{lem:models}(2) supplies a \(K'\)-isogeny
+\(A^r\to A^r/W\) of degree at most \(C(2g^2,dJ(2g))\).
+For \(\ell\) larger than this bound, Lemma~\ref{lem:lattice} with
+\(n=1\) and \(b=0\) gives an endomorphism of \(A^r\) over \(K'\)
+whose image on \(A^r[\ell]\) is exactly \(W\). Its blocks belong
+to \(\operatorname{End}_{K'}(A)\). Lemma~\ref{lem:column} now gives
+an element of \(\operatorname{End}_{K'}(A)\otimes_{\mathbb Z} L\)
+acting with rank one on \(A[\ell]\otimes_{\mathbb F_\ell} L\).
+
+Take $D=D(g,d)$ and $C_*=C(2g^2,dJ(2g))$ as in the introduction.
+For $\ell>D$ the homology trace matrix of a geometric integral basis
+remains nonsingular. Its dual tensor and the identity of
+Lemma~\ref{lem:trace-swap} reduce modulo $\ell$. If $\ell>2g+1$,
+$F(1)$ is nonzero modulo $\ell$. The resulting geometric algebra
+therefore has no rank-one element even after extending scalars,
+contradicting the preceding construction for $\ell>C_*$. This gives
+the stated prime bound, since a point of order divisible by $\ell$
+has a multiple of order $\ell$.
+\end{proof}
+
+\section{Derived length and congruence depth}\label{sec:lift}
+We first give an effective form of Greenberg approximation
+\cite{Greenberg} uniform in the prime.
+\begin{lemma}\label{lem:approx}
+For a finite list of integral polynomials one can compute an integer
+$A\ge1$ such that, for every prime $\ell$ and every $n\ge1$, any
+common zero modulo $\ell^{An}$ lifts, after reduction modulo $\ell^n$,
+to a common zero over $\mathbb Z_\ell$.
+\end{lemma}
+\begin{proof}
+For an integral point in affine space write the order of a list for
+the minimum of the valuations of its values, with the empty minimum
+infinite. Polynomial ideal calculations in this proof are over
+$\mathbb Q$ and all generators are cleared of denominators. If $f$
+is in the ideal of a list of order $k$, a representation after
+multiplying $f$ by a nonzero integer $u$ gives order at least
+$k-\lceil\log_2|u|\rceil$ for $f$. All losses below are of this form.
+
+Use induction on the dimension of the rational zero scheme.
+The unit ideal is immediate by representing $1$. Decompose the radical
+as an intersection of primes by rational primary decomposition.
+For every product choosing one generator from each prime, compute a
+positive power lying in the original ideal, together with a representation.
+For $s$ primes, maximum power $e$ and maximum loss $c$, an input of
+order at least $es t+c$ has order at least $t$ on one prime list:
+otherwise choose in each a generator of order less than $t$.
+The zero ideal needs no approximation. Thus it suffices to treat
+a prime ideal of the same or lower dimension. These affine thresholds
+can always be replaced by multiplicative ones since $n\ge1$.
+
+For a nonzero prime of codimension $r$ choose $r$ generators
+$f_1,\ldots,f_r$ whose Jacobian has an $r$-rowed minor $J$ nonzero
+at the generic point. Such a choice exists in characteristic zero.
+They generate the ideal in the ambient local ring there, by regularity
+and Nakayama's lemma. Find an integral polynomial $q$ outside the
+prime such that $q$ times each generator belongs to $(f_1,\ldots,f_r)$
+by ideal quotients and clearing denominators, absorbing all integer
+factors into $q$. Adjoin $qJ$ to the prime list. This decreases dimension,
+so let $A'$ be the constant for the enlarged list.
+
+Take initial order at least $(2A'+2)n$. If $qJ$ has order at least
+$A'n$, use induction. Otherwise both $q$ and $J$ have order less
+than $A'n$. Holding the other variables fixed, multivariate Hensel
+lifting on the chosen columns solves the $r$ equations with displacement
+of order at least $(2A'+2)n-v_\ell(J)$. Indeed the adjugate Newton
+step has at least this order, preserves the determinant valuation and
+leaves errors of at least twice the step order. Iteration converges.
+The value of $q$ remains nonzero, so every original equation vanishes.
+\end{proof}
+
+\subsection{The derived series of a Lie lattice}\label{sec:lie-growth}
+
+For a finite free Lie algebra \(\mathfrak l\) over \(\mathbb Z_\ell\)
+write \(\mathfrak l^{(0)}=\mathfrak l\) and let
+\(\mathfrak l^{(i+1)}\) be the span of brackets of pairs of elements
+of \(\mathfrak l^{(i)}\). The valuation of a list is the minimum
+valuation of its entries, with \(v_\ell(0)=+\infty\). Over every finite
+extension we use \(v_\ell(\ell)=1\).
+
+\begin{theorem}\label{thm:lie-growth}
+For every \(N\ge1\) one can compute \(B(N)\) with the following property.
+Let \(\mathfrak l\) have rank at most \(N\) and let
+\(\lambda:\mathfrak l\to\mathbb Z_\ell\) be linear. If
+\(v_\ell(\lambda(\mathfrak l^{(N)}))\le t\) for an integer \(t\ge0\),
+then for all \(h\ge0\)
+\[
+ v_\ell(\lambda(\mathfrak l^{(h)}))\le B(N)2^h(t+1).
+\]
+\end{theorem}
+
+\begin{proof}
+We work in an abstract basis of the lattice. In particular all the
+structure constants are integral regardless of the elementary divisors
+of any given embedding into a matrix algebra.
+
+First consider a Lie algebra of dimension at most \(N\) over an
+algebraically closed field of characteristic zero. Its \(N\)-th derived
+algebra is the linear span of the images of all homomorphisms from
+\(\mathfrak{sl}_2\). Indeed, over \(\mathbb C\) this span is invariant
+under every automorphism. Differentiating \(\exp(s\operatorname{ad}x)\)
+at \(s=0\) shows that it is an ideal. It contains a Levi subalgebra
+by the root space decomposition and the root triples. Its quotient is
+therefore solvable, and every image is perfect. This proves the claim
+over \(\mathbb C\), hence over every algebraically closed field of
+characteristic zero by the Lefschetz principle, since in each fixed
+dimension spanning requires at most \(N\) images.
+
+Fix a rank at most \(N\). Use the standard integral basis of
+\(\mathfrak{sl}_2\), with brackets \([e,f]=H,\ [H,e]=2e,\ [H,f]=-2f\).
+For a linear map \(u:\mathfrak{sl}_2\to\mathfrak l\) over a field
+extension write
+\[
+ R(u)(x,y)=[u(x),u(y)]-u([x,y]).
+\]
+Let \(D_u\) and \(E_u\) be the usual Chevalley--Eilenberg operators
+from degree one to two and from degree two to three, respectively,
+using the action \(x\mapsto\operatorname{ad}u(x)\) even when \(u\)
+is not a homomorphism. In particular \(D_u\) is the differential of
+\(R\). Direct expansion gives \(E_uR(u)=0\): the cyclic sum of
+\([u(x),[u(y),u(z)]]\) vanishes, the terms containing one bracket in
+each Lie algebra cancel, and the remaining terms vanish by Jacobi in
+the source. For an exact homomorphism, Whitehead's second lemma \cite{Jacobson} gives
+\(\ker E_u=\operatorname{im}D_u\). Splitting these vector spaces
+therefore gives matrices \(P,Q\) with
+\[
+ D_uP+QE_u=I
+\]
+on two-cochains.
+
+We show that for some computable \(c\), over a finite extension of
+\(\mathbb Q_\ell\) one can find \(u,P,Q\) and an integer
+\(1\le s\le c(t+1)\) with
+\begin{align*}
+ v_\ell(u,P,Q)&\ge-s,\qquad v_\ell(\lambda u)\le s,\\
+ v_\ell(R(u))&\ge 10s,\qquad
+ v_\ell(D_uP+QE_u-I)\ge4s .
+\end{align*}
+For clarity, take as parameters the integral structure constants and
+the coordinates of \(\lambda\). Fix an entry \(f\) of the list
+obtained by evaluating \(\lambda\) on all balanced brackets of depth
+\(N\) in basis elements, with \(v_\ell(f)\le t\). We prove the assertion
+on each rational closed subvariety of this parameter space satisfying
+Jacobi, by induction on dimension. Rational irreducible components
+can be treated separately, and a component where \(f\) vanishes
+identically has no inputs.
+
+On an irreducible component with coordinate ring \(A\), over an
+algebraic closure of its fraction field there is an exact \(u\)
+with some coordinate of \(\lambda u\) nonzero, by the spanning
+assertion. Adjoin \(P,Q\) as above and the inverse of that coordinate.
+These finitely many elements generate a finite algebraic extension of
+the fraction field. After inverting a nonzero \(q\in A\) they are
+integral over \(A[1/q]\), and generate a finite integral algebra
+containing \(A[1/q]\). All these choices are effective. For example,
+enumerate a monic polynomial for a primitive element over the fraction
+field and expressions for the desired entries in its power basis.
+Verify the equations by reduction modulo that polynomial, and clear
+all coefficient denominators in \(q\), including rational integer
+denominators. The monic quotient is then free of positive rank over
+\(A[1/q]\), which also suffices for specialisation.
+
+Apply induction to the proper closed subset \(q=0\), taking its
+constant \(c'\ge1\), and let \(A'\) be the approximation constant
+of Lemma~\ref{lem:approx} for its defining equations, using integral
+equations of the component together with an integral representative
+of \(q\). If \(v_\ell(q)\ge 20 A'c'(t+1)\), approximate the point by
+an exact point on that subset congruent modulo
+\(\ell^{20c'(t+1)}\). The valuation of \(f\) is unchanged. Use the
+inductive witnesses there, with the same \(s\). On returning to the
+original point each displayed polynomial expression changes by an
+amount of valuation at least \(20c'(t+1)-2s\), since its degree in
+the witnesses is at most two. Thus the inequalities persist.
+Otherwise specialise the monic quotient at the given point and
+choose a root in a finite extension. All witnesses, including the
+specified inverse, have valuation at least \(-c''(t+1)\) for an
+effectively computable \(c''\): the coefficients are integral
+polynomials divided by bounded powers of \(q\), and a root of a
+monic polynomial has valuation at least the minimum of zero and the
+valuations of its coefficients. Evaluating the finitely many power
+basis expressions gives the asserted bound. The equations in this
+case hold exactly. Taking maxima over the finitely many components,
+entries and ranks proves the assertion.
+
+Keep \(P,Q\) fixed and replace \(u\) successively by \(u-PR(u)\).
+If the current residual has valuation \(r\ge10s\), the correction has
+valuation at least \(r-s\). Thus at every step the homotopy identity
+still holds modulo \(\ell^{4s}\), as the two operators depend linearly
+on the varying entries and \(P,Q\) have valuation at least \(-s\).
+Since \(E_uR(u)=0\), the new residual has valuation at least
+\(\min(r+4s,2r-2s)\), by the exact quadratic expansion of \(R\).
+The sequence converges to a homomorphism over the same finite extension,
+still with \(v_\ell(u)\ge-s\) and \(v_\ell(\lambda u)\le s\).
+
+Let \(\mathcal O\) be the valuation ring of this extension.
+The three images of the standard basis belong to
+\(\ell^{-s}\mathfrak l\otimes\mathcal O\). If they belong to
+\(\ell^{-j}\mathfrak l^{(i)}\otimes\mathcal O\), the three bracket
+relations place them in
+\(\ell^{-2j-1}\mathfrak l^{(i+1)}\otimes\mathcal O\), including at
+\(\ell=2\). At depth \(h\) the denominator exponent is therefore at
+most \(2^h(s+1)-1\). Evaluating \(\lambda\) on the three images
+bounds the valuation of \(\lambda(\mathfrak l^{(h)})\) by
+\(2^h(s+1)-1+s\), since extending scalars preserves valuations of
+ideals. Taking \(B(N)=2c+1\) proves the theorem.
+\end{proof}
+
+\subsection{From congruence groups to Lie lattices}
+
+\begin{lemma}\label{lem:logs}
+Let \(U\) be a closed subgroup of \(1+\ell^2 M_m(\mathbb Z_\ell)\).
+Put \(N=m^2,\ c=2N+12\) and
+\[
+ \mathfrak l=\ell^c\operatorname{span}_{\mathbb Z_\ell}\log U .
+\]
+Then \([\mathfrak l,\mathfrak l]\subseteq\ell^{12}\mathfrak l\)
+and \(\exp(\mathfrak l^{(i)})\subseteq U^{(i)}\) for all \(i\).
+\end{lemma}
+\begin{proof}
+Write \(M\) for the unscaled span, of rank \(r\le N\). The zero case
+is immediate. For \(x\in U\), conjugation preserves \(M\), and
+\(T=\operatorname{Ad}(x)-1\) has all eigenvalues of valuation at
+least two on the ambient space, hence also on the rational span of
+\(M\). Cayley--Hamilton gives \(T^rM\subseteq\ell^2M\).
+Thus \(\log(1+T)\) maps \(M\) into \(\ell^{-2N}M\), since
+\(2\lfloor j/r\rfloor-v_\ell(j)\ge-2N\) and tends to infinity.
+This logarithm equals \(\operatorname{ad}(\log x)\), by writing
+conjugation as commuting left and right multiplications. This proves
+the bracket assertion.
+
+Here are details of passage back to the group. For a lattice \(L\)
+with \([L,L]\subseteq\ell^{12}L\) put \(D=[L,L]\).
+Jacobi gives \([L,D]\subseteq\ell^{12}D\), and
+\([D,D]\subseteq\ell^{12}D\). A bracket of length \(j\ge2\)
+therefore lies in \(\ell^{12(j-2)}D\), by rewriting as nested
+brackets. In the logarithm of a product of exponentials the degree
+\(j\) Lie coefficients can be taken of valuation at least \(-3j\).
+Indeed expansion in associative words costs at most \(j\) for the
+factorials and \(j\) for the logarithm. Applying the Dynkin projection \cite{Reutenauer}
+to this homogeneous Lie polynomial replaces words by nested brackets
+and divides by \(j\). These estimates give convergence in the indicated
+lattices. They show that products in exponential coordinates reduce
+to addition modulo \(\ell L\), and that
+\[
+ \log[\exp(\ell^a X),\exp Y]\equiv
+ \ell^a[X,Y]\pmod{\ell^{a+1}D}\qquad(X,Y\in L,\ a\ge0),
+\]
+since the quadratic term is exact and every higher word involves \(X\).
+Here \([x,y]=xyx^{-1}y^{-1}\).
+
+A basis of \(\mathfrak l\) can be selected among the scaled logarithms
+by reduction modulo \(\ell\). Its exponentials belong to \(U\) by
+powering. At each depth \(a\) their \(\ell^a\)-th powers generate
+\(\exp(\ell^a\mathfrak l)\) modulo \(\exp(\ell^{a+1}\mathfrak l)\).
+Successive corrections and closedness give \(\exp\mathfrak l\subseteq U\).
+The commutator congruence gives the same generation at every depth
+for \(D\) inside the closed commutator subgroup of \(\exp L\).
+Iteration proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{thm:fast}
+For each \(m\ge1\) one can compute an integer \(H(m)\) with the
+following property. Let \(U\) be a closed subgroup of
+\(1+\ell^2 M_m(\mathbb Z_\ell)\) and let \(n\ge2,\ h\ge0,\ k\ge1\)
+be integers. Suppose no subgroup of
+\(1+\ell^2 M_m(\mathbb Z_\ell)\) with the same reduction as \(U\)
+modulo \(\ell^n\), \(n\ge2\), preserves a line over
+\(\overline{\mathbb Q}_\ell\). If \(U^{(h)}\) fixes a primitive
+vector modulo \(\ell^k\), then \(k\le H(m)n2^h\).
+\end{theorem}
+\begin{proof}
+Put \(N=m^2,\ c=2N+12\). Lift the vector to \(v\) and use the lattice of Lemma~\ref{lem:logs}.
+In a basis of rank \(r\le N\) take as variables the structure
+constants, the representing matrices and the vector. Impose the Lie
+algebra and representation equations and require all balanced brackets
+of depth \(N\) in basis elements to annihilate the vector. Let \(A\)
+be the maximum of the constants in Lemma~\ref{lem:approx} for these
+finite systems over the possible ranks.
+
+If all bracket values on \(v\) vanish modulo \(\ell^{A(n+c)}\),
+there are exact data congruent to the given data modulo \(\ell^{n+c}\).
+The new vector is nonzero. Its cyclic module is annihilated by the
+\(N\)-th derived algebra, since this is an ideal. Lie's theorem
+therefore gives a common eigenline on that module over a finite
+extension. Express each \(\ell^c\log x\), \(x\in U\), in the old
+basis and use the same coefficients on the new matrices. After
+division by \(\ell^c\) the result agrees with \(\log x\) modulo
+\(\ell^n\). Its exponential preserves the common line and agrees
+with \(x\) modulo \(\ell^n\), by the exponential series on matrices
+divisible by \(\ell^2\). These exponentials generate a forbidden group.
+
+Thus some coordinate functional \(X\mapsto(Xv)_j\) satisfies the
+hypothesis of Theorem~\ref{thm:lie-growth} with \(t=A(n+c)-1\).
+On the other hand \(\exp X\) fixes \(v\) modulo \(\ell^k\) for
+\(X\in\mathfrak l^{(h)}\), so \(Xv\) vanishes modulo \(\ell^k\)
+by the logarithm series. We can take \(H(m)=B(N)A(1+c)\).
+\end{proof}
+
+The dependence on both \(n\) and \(h\) is optimal up to a factor
+depending on \(m\). For \(m\ge2\) take \(U=1+\ell^rM_m(\mathbb Z_\ell)\)
+with \(r\ge2,\ n=r+1\). A comparison group preserving a line would
+provide lifts of all \(1+\ell^r E_{ij}\). Subtract the identity and
+divide by \(\ell^r\). Reducing a primitive generator over the valuation
+ring of a finite extension would give a common invariant line for all
+matrix units, which is impossible. Yet commutators double congruence
+depth, so \(U^{(h)}\) fixes every vector modulo \(\ell^{r2^h}\).
+
+\section{From approximate lines to torsion bounds}
+Fix nonnegative integers \(a,b\). Let \(T=\mathbb Z_\ell^{2g}\) and \(R\subseteq\operatorname{End}(T)\)
+be a unital \(\mathbb Z_\ell\)-subalgebra with trace determinant
+of valuation at most \(a\). Assume \(F(S)=0\) as in
+Lemma~\ref{lem:trace-swap}. Take
+\(n>a+b\). We normalise valuations by \(v_\ell(\ell)=1\).
+\begin{lemma}\label{lem:approx-rank}
+Let \(L/\mathbb Q_\ell\) be finite, with valuation ring \(\mathcal O\).
+Let \(E=R\otimes_{\mathbb Z_\ell} L\). There is no integral
+matrix \(x\in E\) with a unit entry satisfying
+\[
+ x\equiv wu\pmod{\ell^{n-b}\mathcal O}
+\]
+for an integral column \(w\) and an integral row \(u\).
+\end{lemma}
+\begin{proof}
+Pass to a finite splitting extension with valuation ring \(\mathcal O'\).
+The algebra is semisimple, since its radical pairs to zero under the
+trace. In each standard module choose a lattice stable under
+\(R_{\mathcal O'}\) by applying this order to a full lattice.
+Let \(M\) be the product of the full matrix orders on these lattices.
+The representation trace is integral on \(M\), being the sum of
+standard traces with multiplicities. Each multiplicity is at least two
+by Lemma~\ref{lem:trace-swap}, since otherwise a matrix unit has rank one.
+
+Let \(\delta\) be an inclusion determinant for \(R_{\mathcal O'}\subseteq M\).
+Then \(2v_\ell(\delta)\le a\) by change of trace determinant and
+\(\delta M\subseteq R_{\mathcal O'}\) by the adjugate. Thus
+\(V=M T_{\mathcal O'}\) satisfies
+\(\delta V\subseteq T_{\mathcal O'}\subseteq V\).
+In a basis of \(V\) some entry of \(x\) has valuation at most
+\(v_\ell(\delta)\), since otherwise \(xT_{\mathcal O'}\) lies in the
+maximal ideal times \(T_{\mathcal O'}\). The error \(x-wu\) maps
+\(V\) into \(\ell^{n-b}\delta^{-1}V\). Divide both matrices \(x,wu\)
+by a least-valuation entry of \(x\) on \(V\). They have the same
+nonzero reduction there, of rank one. Yet on \(V\) the central
+idempotents split the factors and the matrix units identify the
+diagonal summands in each factor. Hence each block acts by a matrix
+repeated with its full multiplicity, even after normalisation and
+reduction. This contradicts rank one.
+\end{proof}
+
+\begin{proposition}\label{prop:nearby-group}
+Suppose \(U\le\operatorname{GL}(T)\) and for every \(1\le r\le 2g\)
+and every \(U\)-stable subgroup \(W\subseteq(T/\ell^nT)^r\)
+some \(f\in M_r(R)\) satisfies
+\[
+ \ell^bW\subseteq\operatorname{im}(f\bmod\ell^n)\subseteq W.
+\]
+Then no group with the same reduction as \(U\) modulo \(\ell^n\)
+preserves a line over \(\overline{\mathbb Q}_\ell\).
+\end{proposition}
+\begin{proof}
+Suppose such a group preserves a line.
+The character values lie in the finite extension generated by the
+coordinates of one vector on the line. Let $L$ be the field generated
+by the values themselves. Its distinct embeddings give distinct
+characters with independent eigenspaces, so $r=[L:\mathbb Q_\ell]\le2g$.
+The simultaneous eigenvector equations have a nonzero solution over
+$L$, since their rows have a finite basis and a common nonzero kernel
+over its algebraic closure. Choose a generator \(w\) of that line with
+coordinates in \(\mathcal O_L\), one of which is a unit.
+The intersection of the line with \(\mathcal O_L^{2g}\) is
+\(\mathcal O_Lw\). Identify \(\mathcal O_L^{2g}\) with \(T^r\)
+using an integral basis \(\beta_1,\ldots,\beta_r\) of \(\mathcal O_L\).
+The reduction of \(\mathcal O_L w\) modulo \(\ell^n\) is stable
+under the entire common finite image, since the comparison group preserves the line.
+The hypothesis gives a block matrix
+$(f_{ij})$ over $R$ whose image modulo \(\ell^n\) lies in
+the reduction of \(\mathcal O_L w\) and contains the reduction of
+\(\ell^b\mathcal O_L w\).
+
+For each \(j\), every column of \(x_j=\sum_i\beta_i f_{ij}\)
+is a multiple of \(w\) modulo \(\ell^n\) over \(\mathcal O_L\).
+Some \(x_j\) has an entry of valuation at most \(b\), since their
+columns together generate a module containing \(\ell^b w\)
+modulo \(\ell^n\) and \(n>b\). Divide this matrix by an entry of
+least valuation. The resulting matrix is integral with a unit entry,
+and each column is congruent to a multiple of \(w\) modulo
+\(\ell^{n-b}\mathcal O_L\). The multipliers are integral by reading
+the unit coordinate of \(w\). This contradicts
+Lemma~\ref{lem:approx-rank}.
+\end{proof}
+
+\begin{proposition}\label{prop:fixed}
+For \(A/K\) as in Theorem~\ref{thm:main} without geometric CM factors,
+\(\ell^{e_\ell}\) kills the primary torsion over \(K^{(h)}\).
+\end{proposition}
+\begin{proof}
+Take the image \(U\) on \(T_\ell A\) of the absolute Galois group
+of \(K(A[\ell^2])\), a field of degree at most \(d\ell^{2m^2}\)
+over \(\mathbb Q\). Take for \(R\) the geometric endomorphism order
+tensored with \(\mathbb Z_\ell\). Use Lemma~\ref{lem:trace-swap},
+\(a=\lfloor\log_\ell D\rfloor,\ b=\lfloor\log_\ell C_\ell\rfloor\)
+and \(n=n_\ell\). Each stable subgroup defines a quotient of \(A^r\)
+over that field, with \(rg\le2g^2\). Lemmas~\ref{lem:models}(2)
+and~\ref{lem:lattice} give the image condition in
+Proposition~\ref{prop:nearby-group}. A point of order \(\ell^k\)
+over \(K^{(h)}\) gives a primitive vector modulo \(\ell^k\) fixed
+by \(U^{(h)}\), so Theorem~\ref{thm:fast} gives \(k\le e_\ell\).
+\end{proof}
+
+\begin{theorem}\label{thm:bound}
+\BoundStatement
+\end{theorem}
+\begin{proof}
+Since \(K^{(h)}\subseteq K^{\mathrm{sol}}\), Theorem~\ref{thm:prime}
+restricts the prime divisors of the orders of torsion points to
+the primes at most \(P(g,d)\). For each prime \(\ell\) in this finite set,
+Proposition~\ref{prop:fixed} places the \(\ell\)-primary subgroup
+inside \(A[\ell^{e_\ell}]\). Thus we may take
+\[
+ B(g,d,h):=\prod_{\ell\le P(g,d)}\ell^{2g e_\ell}.
+ \qedhere
+\]
+\end{proof}
+
+For the lower bound take \(E:y^2=x(x-1)(x-3)\) over \(\mathbb Q\).
+Its \(j\)-invariant \(256\cdot7^3/36\) is not integral, so it has
+no CM. Its full two-torsion is rational. The commutator of two
+matrices congruent to the identity modulo \(2^s\) is congruent to
+the identity modulo \(2^{2s}\). Thus the \(h\)-th derived group fixes
+\(E[2^{2^h}]\), and \(E^g\) gives the claimed lower bound.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\par\smallskip\noindent\textit{Formalization.}\enspace
+The accompanying \href{https://github.com/Nero-17/Some-conjectures/tree/main/Monodromy\%20towers\%20and\%20torsion\%20over\%20solvable\%20extensions/Lean}{Lean sources} include the earlier formalization of the
+qualitative torsion bounds and the ongoing development for this paper.
+The earlier development uses a different set of external hypotheses.
+Formal verification of the algorithms and their termination is in progress.
+\section{Canonical volume in towers of finite covers}
+\label{sec:tower-volume}
+
+The following criterion allows the covers to be non-Galois. It measures
+ramification by the proportion of sheets on which a local loop has a
+short orbit. The variation used to test the loops can differ from the
+representation defining the tower.
+
+\begin{theorem}\label{thm:tower-volume}
+Let $U$ be a smooth connected complex quasi-projective variety of
+dimension $r>0$, carrying a polarised integral variation of pure Hodge
+structure with period map immersive at one point. Let $U_n\to U$ be
+connected finite \'etale covers of degrees $d_n$. For every loop
+$\gamma$ around a boundary divisor on a smooth compactification, and
+every $a\geq1$ such that $\gamma^a$ acts nontrivially on the variation,
+assume that the proportion of sheets fixed by $\gamma^a$ tends to zero.
+It suffices to test the divisors of a fixed simple normal crossings
+compactification and positive integral combinations of the commuting
+local loops at its strata. Then for smooth projective models $Y_n$ of
+$U_n$ one has
+\[
+ \liminf_{n\to\infty}
+ \frac{\operatorname{vol}(K_{Y_n})}{d_n}>0 .
+\]
+In particular all sufficiently high covers are of general type.
+\end{theorem}
+
+For instance, let the fundamental group have dense image in a
+profinite group $\Gamma$, with the sheets given by $\Gamma/H_n$ for
+decreasing open subgroups with intersection $H$. The hypothesis holds
+if each indicated power fixes a set of invariant probability zero on
+$\Gamma/H$. Indeed the inverse images of the finite fixed sets
+decrease to this fixed set, and each finite quotient carries uniform
+probability.
+
+\begin{proof}
+\emph{Boundary coordinates.}
+Write $X$ for a smooth projective compactification with reduced simple
+normal crossings boundary $D$. At each connected stratum a primitive
+nonnegative integral vector $v$ in the corresponding coordinate cone
+defines a ray. Its loop is the product of the commuting local loops
+with exponents $v_i$. Write $T_v$ for the resulting monodromy of the
+variation. Call a ray finite if $T_v$ has finite order.
+
+We use the toroidal subdivision and resolution theorem of Kempf,
+Knudsen, Mumford and Saint-Donat, \emph{Toroidal Embeddings I},
+Lecture Notes in Mathematics 339, Chapter II. We recall the local
+description needed here. On a polydisc with coordinate boundary,
+each connected local cover of the complement comes from a sublattice
+of finite index in the lattice of winding numbers. It is dominated
+by taking a common root of all boundary coordinates. Its normalisation
+is the quotient of this root polydisc by a finite diagonal group.
+The cones are unchanged and the lattices replaced by the corresponding
+sublattices. Thus a primitive ray upstairs maps to $ev$ for an
+integer $e\geq1$. Along a base divisor this integer is the length
+of the corresponding cycle of its loop. On any smooth toroidal
+resolution the logarithmic canonical bundle is the pullback of
+$K_X+D$, by the determinant formula for logarithmic differentials
+of monomials. We take projective subdivisions throughout.
+
+We may first arrange that the finite directions in each cone form a
+face. Indeed the local monodromies $T_i$ are quasi-unipotent by the
+monodromy theorem. For a common positive power $b$ with $T_i^b$
+unipotent, finiteness means
+\[
+                    \sum_i v_i\log(T_i^b)=0 .
+\]
+These logarithms are rational matrices since the logarithm series
+terminates. Cut by the rational hyperplanes given by their matrix
+entries in this equation. For compatibility, regard each local cone
+as a coordinate cone with one global coordinate for each irreducible
+component of $D$. Extend every cutting form by zero on the other
+coordinates and use all these finitely many hyperplanes on every
+cone. The cuts are coherent, as witnessed by the sum of the absolute
+values of the forms. After a regular refinement the vanishing locus
+on each cone is a face, since every form has constant weak sign there.
+Replace $(X,D)$ by this smooth modification. In its coordinates put
+$|v|=\sum_i v_i$, the order of the new reduced boundary on the ray.
+
+\emph{A fixed normal cover.}
+Take the connected normal cover of $U$ defined by the kernel of the
+monodromy of the integral variation modulo $3$. It need not occur in
+the given sequence. On a finite ray its ramification index is exactly
+$s_v=\operatorname{ord}(T_v)$, since the principal congruence
+subgroup of level three is torsion-free. Take a smooth projective
+toroidal resolution $f:Y\to X$ of the normalisation in this cover.
+Let $D_\infty$ be the reduced union of boundary divisors of $Y$
+lying on infinite rays. The variation extends over $Y-D_\infty$.
+Indeed at an intersection of the remaining boundary divisors all
+local monodromies upstairs are trivial. Schmid's nilpotent orbit
+theorem (\emph{Variation of Hodge structure: the singularities of the
+period mapping}, Theorem 4.12) then extends the period map into the
+period domain, since all nilpotent logarithms vanish. The local
+system extends and horizontality holds by continuity.
+By Brunebarbe and Cadorel, \emph{Hyperbolicity of varieties supporting
+a variation of Hodge structure}, Theorem 1.1(1),
+$K_Y+D_\infty$ is big. Fix a rational $\varepsilon>0$ so small that
+\[
+                 K_Y+D_\infty-\varepsilon f^*D
+                 \quad\text{is big}.
+\]
+Here $f^*D$ includes the full multiplicities of all boundary
+components, including the exceptional divisors of the resolution.
+
+\emph{A big divisor downstairs.}
+Call a ray short if $\varepsilon |v|<1$. There are only finitely
+many short rays, with their strata understood. Take a smooth toroidal
+modification $\pi:X'\to X$ extracting all of them and write $E_v$
+for the corresponding prime divisors. We claim that
+\[
+ L=\pi^*(K_X+D-\varepsilon D)
+        -\sum_{\substack{v\ {\rm short}\\v\ {\rm finite}}}
+             \frac{1}{s_v} E_v
+\]
+is big. Let $f':Y'\to X'$ be the finite normalisation in the fixed
+normal cover. For sufficiently divisible $m$ there is an injection
+\[
+ H^0\bigl(Y,m(K_Y+D_\infty-\varepsilon f^*D)\bigr)
+        \lhook\joinrel\longrightarrow H^0(Y',m(f')^*L).
+\]
+To check this, use a common smooth toroidal refinement and work at
+the generic points of the divisors of $Y'$. Locally divide out the
+pullback of a defining equation of $m\varepsilon D$ from the given
+form. The residual form is logarithmic on $Y$, hence remains
+logarithmic on the refinement. Above a short finite ray it is even
+regular. Indeed its centre on $Y$ lies outside $D_\infty$, since
+the smallest cone containing that ray in the subdivision for $Y$
+has only finite generators by the face property. Regular forms pull
+back regularly. Relative to a logarithmic generator this gives $m$
+additional zeros, exactly the required order since $(f')^*E_v$ has
+multiplicity $s_v$ there. This verifies the inclusion by normality.
+It proves the claim by finite descent of bigness.
+
+We recall also the volume calculation used below. If $g:V\to X'$
+is finite surjective of degree $d$ with $V$ integral, the torsion-free
+sheaf $g_*\mathcal O_V$ has rank $d$. A generic basis gives injections
+from $\mathcal O_{X'}(-A)^{\oplus d}$ into this sheaf and from it
+into $\mathcal O_{X'}(A)^{\oplus d}$ for some sufficiently ample $A$.
+Twisting by $\pm A$ changes $h^0(mL)$ by $O(m^{r-1})$, by restriction
+to a fixed general member of $|A|$ and comparison there with a large
+ample multiple. Hence
+$\operatorname{vol}(g^*L)=d\operatorname{vol}(L)$, including the
+bigness implication just used.
+
+\emph{Exceptional sheets.}
+Let $g_n:V_n\to X'$ be the normalisation in $U_n$. For a component
+$C$ over a short $E_v$ with ramification index $e_C$, mark it if
+\[
+ \begin{cases}
+ e_C<s_v &\text{when $v$ is finite},\\
+ \varepsilon e_C|v|<1 &\text{when $v$ is infinite}.
+ \end{cases}
+\]
+In either case its sheets are fixed by a power of the loop which
+acts nontrivially on the variation, from a finite list independent
+of $n$. Each cycle over a general transverse disc has length $e_C$,
+and the number of these cycles for $C$ is $\deg(C/E_v)$. Thus
+\[
+    \sum_{C\ {\rm marked\ over}\ E_v}
+            e_C\deg(C/E_v)=o(d_n).
+\]
+Put $B_{n,v}=\sum_{C\ {\rm marked\ over}\ E_v} e_C C$.
+Distinct components over the same $E_v$ are disjoint. Indeed each
+local connected Kummer quotient described above has a single
+irreducible divisor over a specified coordinate hyperplane, even
+at a crossing. Hence $B_{n,v}$ is an open and closed part of the
+scheme-theoretic pullback of $E_v$. In particular it is Cartier and
+$\mathcal O(-B_{n,v})$ restricts there to $g_n^*\mathcal O(-E_v)$.
+
+\emph{Cost of vanishing.}
+In $H^0(V_n,mg_n^*L)$ impose vanishing along $mB_{n,v}$ for every
+short ray. The codimension is bounded by the sum of the separate
+codimensions. Successive restriction sequences bound the contribution
+of $v$ by
+\[
+ \sum_{j=0}^{m-1}
+ h^0\bigl(B_{n,v},g_n^*\mathcal O_{X'}(mL-jE_v)\bigr).
+\]
+Fix $q$ clearing the denominators of $L$ and an ample integral $A$
+such that $qA-qL+tE_v$ is globally generated for every integer
+$0\le t\le q$ and every short ray. For $q\mid m$,
+$mA-mL+jE_v$ is globally generated by writing $j$ as a sum of
+$m/q$ such integers. A section avoiding all associated points of
+$B_{n,v}$ after pullback bounds each summand by
+$h^0(B_{n,v},mg_n^*A)$. The Hilbert polynomial of this last sheaf
+as a function of $m$ has coefficient of $m^{r-1}$ equal to
+\[
+ \frac{A^{r-1}\cdot E_v}{(r-1)!}
+       \sum_{C\ {\rm marked\ over}\ E_v} e_C\deg(C/E_v).
+\]
+This follows by pushing the structure sheaf forward to $E_v$,
+where its generic rank is the displayed sum. For $r=1$ this is
+the length. First let $m$ tend to infinity through divisible
+integers at fixed $n$. Then let $n$ tend to infinity. The loss in
+volume is $o(d_n)$, with no uniformity required for the lower
+coefficients of the Hilbert polynomials.
+
+\emph{Extension.}
+Take a smooth projective toroidal resolution of $V_n$. At a ray
+mapping to $ev$ over $X$, the pullback of $m\varepsilon D$ supplies
+$m\varepsilon e|v|$ zeros relative to a logarithmic generator.
+This suffices on every long ray. Each short ray is already present
+on $X'$, so a ray above it is the strict transform of a component
+over $E_v$. For an unmarked finite component the term $E_v/s_v$
+supplies at least $m$ zeros. For an unmarked infinite component
+the first estimate suffices. On marked components the imposed
+vanishing supplies at least $m$ zeros. The surviving sections
+therefore give regular pluricanonical forms. Birational invariance
+of plurigenera gives
+\[
+       \operatorname{vol}(K_{Y_n})
+       \ge d_n\operatorname{vol}(L)-o(d_n).
+\]
+This proves the theorem.
+\end{proof}
+
+  \section{Geometric towers and uniform specialisation}\label{sec:finiteimages}
+
+We use the following geometric form of the level problem of
+Cadoret \cite[Conjecture 17]{Cad}. All fundamental groups in the
+next theorem are geometric. A cover dominates a variety if it
+admits a dominant rational map to it.
+
+\begin{theorem}\label{thm:cadgeo}
+Let $S$ be a smooth connected complex quasi-projective variety
+with a polarised integral variation of pure Hodge structure. Fix
+a prime $p$ and let $\Delta$ be the closure of its monodromy on the
+$p$-adic lattice. There is a constant $C$ such that for every open
+subgroup $J$ of index greater than $C$ in $\Delta$, the connected
+cover $S_J$ dominates a positive-dimensional variety of general type.
+In fact there is a finite list of such targets independent of $J$.
+
+More precisely, for a closed subgroup $H$ of infinite index and
+decreasing open normal subgroups $U_j$ with trivial intersection,
+the covers for $HU_j$ eventually dominate smooth projective varieties
+of a common positive dimension with canonical volumes at least
+$c_H[\Delta:HU_j]$ for some $c_H>0$.
+\end{theorem}
+
+\begin{proof}
+Write $M$ for the identity component of the rational Zariski closure
+of monodromy and $\mathfrak m$ for its Lie algebra. By the theorem
+of the fixed part and the connected monodromy theorem of
+Andr\'e \cite{Andre}, $M$ is normal in the derived generic
+Mumford--Tate group and semisimple. We have
+$\operatorname{Lie}\Delta=\mathfrak m\otimes\mathbb Q_p$.
+Indeed, after passing to the identity component the monodromy is
+Zariski dense over $\mathbb Q_p$ by extension of scalars.
+The Lie algebra of the compact group is therefore an ideal.
+A missing simple ideal would give a compact image of dimension
+zero, hence finite, on its adjoint factor, contradicting density.
+
+Let $\mathfrak n$ be the largest ideal of $\operatorname{Lie}\Delta$
+contained in $\operatorname{Lie}H$. It is proper and stable under $H$.
+Its stabiliser in $\Delta$ is open since there are finitely many
+simple ideals. Write $\mathfrak a$ for the sum of the rational
+simple ideals of $\mathfrak m$ whose scalar extensions to $\mathbb Q_p$
+are not contained in $\mathfrak n$. This sum is nonzero. Betti loops
+in the stabiliser permute the rational simple ideals and preserve
+$\mathfrak a$, so by density the stabiliser preserves
+$\mathfrak a\otimes\mathbb Q_p$. Let $N$ be the kernel on this space
+in the stabiliser. Its Lie algebra lies in $\mathfrak n$, since
+$\mathfrak a$ has zero centre. Thus $N\cap H$ is open in $N$ by
+the local exponential map. Compactness and $\bigcap_j HU_j=H$
+give a fixed $b$ with
+\[
+ \Delta_b=HU_b\ \text{in the stabiliser},\qquad
+ N\cap\Delta_b=N\cap H .
+\]
+Indeed the compact set $N\setminus H$ eventually misses $HU_j$.
+Replace $S$ by $S_{\Delta_b}$ and $\Delta$ by $\Delta_b$ for the
+rest of the tower argument. This costs a fixed factor in the degrees.
+Now the kernel on $\mathfrak a\otimes\mathbb Q_p$ acts trivially
+on every sheet at every subsequent level, by normality.
+
+\emph{Fixed sheets.}
+If a Betti loop $\gamma$ acts nontrivially on $\mathfrak a$, then
+\[
+ \lim_j\frac{\#\operatorname{Fix}(\gamma,\Delta/HU_j)}
+                    {[\Delta:HU_j]}=0 .
+\]
+Here and below $j\ge b$. The limit is the Haar probability of
+$g^{-1}\gamma g\in H$. If positive, this condition holds on a
+nonempty open set. Indeed closed subgroups of $p$-adic Lie groups
+are embedded analytic submanifolds. In charts about the inverse
+image of $H$ we have finitely many analytic equations on balls.
+A nonzero convergent power series on a ball has zero set of measure
+zero, by induction using Fubini and the one-variable zero theorem.
+Thus for some conjugate $\delta$ of $\gamma$ all its conjugates
+by an open subgroup of $\Delta$ belong to $H$. The closed group
+they generate is normalised by that open subgroup, so its Lie
+algebra is an ideal contained in $\mathfrak n$. Differentiating
+the commutators with $\delta$ gives
+\[
+ (1-\operatorname{Ad}\delta)\operatorname{Lie}\Delta
+       \subseteq\mathfrak n .
+\]
+The same holds for $\gamma$ by stability. The rational ideal
+generated by $(1-\operatorname{Ad}\gamma)\mathfrak m$ has scalar
+extension contained in $\mathfrak n$. It therefore has zero
+projection on every retained rational simple ideal. This contradicts
+the prescribed action.
+
+\emph{The period quotient.}
+Inside the endomorphism variation take the local system with fibre
+\(\mathfrak a\), with lattice its intersection with integral
+endomorphisms. It is a Hodge subvariation: at a Hodge generic point
+the connected generic Mumford--Tate group preserves every simple
+ideal of the normal semisimple Lie algebra \(\mathfrak m\).
+In flat coordinates this gives a Hodge substructure at every very
+general point. Equivalently the projector along the polarisation
+orthogonal complement is a flat Hodge tensor there. Its Hodge
+condition extends everywhere by closedness. Restriction of the
+polarisation gives a polarisation, and the bracket is a flat Hodge
+tensor. The connected geometric algebraic monodromy on this variation
+is \(\operatorname{Inn}(\mathfrak a)\).
+
+Over \(\mathbb C\) use the algebraicity of the period image
+of Bakker--Brunebarbe--Tsimerman \cite{BBT} to factor the period map through a
+dominant algebraic map with quasi-finite period map on the image.
+Take the relative algebraic closure of the image function field
+in \(\mathbb C(S)\) and shrink. This gives a smooth map with
+geometrically connected fibres to a smooth base \(V\), generically
+finite over the period image. The base has positive dimension since
+constant period would put the integral monodromy in a compact
+stabiliser, contradicting the positive-dimensional adjoint image.
+
+
+After shrinking $V$ and taking the inverse image in the domain of
+the algebraic map, we have a topologically locally trivial fibration.
+This follows by resolving a relative compactification and applying
+the isotopy lemma to the resulting relative normal crossings pair
+over a smooth open set. The new open of $S$ still surjects on its
+original fundamental group. The homotopy sequence gives
+\[
+ \pi_1(S_v)\longrightarrow\pi_1(S)\longrightarrow\pi_1(V)
+ \longrightarrow 1
+\]
+in the complex topology, using the shrunk spaces.
+On the adjoint variation the fibre monodromy is finite by constancy
+and normal by exactness. It is therefore centralised by the connected
+algebraic monodromy \(\operatorname{Inn}(\mathfrak a)\).
+Its elements act by Lie automorphisms. An automorphism centralising
+the inner group fixes every adjoint operator under conjugation,
+hence is the identity because \(\mathfrak a\) has zero centre.
+Thus the integral local system descends to \(V\). Its filtration
+descends as well: with trivial fibre monodromy the lifted filtration
+is constant on connected fibres, and local analytic sections give
+holomorphic descent and Griffiths transversality. Shrinking makes
+its period map quasi-finite.
+
+
+In particular the fibre group acts trivially on every sheet, by
+the choice of $b$. By the exact sequence and Riemann existence,
+all the restricted covers are pullbacks of connected finite
+\'etale covers of $V$ of the same degrees. Every loop downstairs
+lifts to a loop upstairs. The fixed-sheet assertion thus holds
+on $V$ for every loop nontrivial on its descended variation.
+The period map has full rank somewhere by quasi-finiteness.
+Theorem~\ref{thm:tower-volume} proves the asserted lower bound.
+
+Finally the space of closed subgroups is compact, by taking the
+inverse limit of subgroup sets of the finite congruence quotients.
+Each open subgroup is an isolated point: agreement modulo a small
+normal subgroup inside its Frattini subgroup forces equality.
+Indeed a compact $p$-adic Lie group has an open normal finitely
+generated pro-$p$ subgroup, and agreement modulo the Frattini
+subgroup of the latter already suffices by intersecting with it.
+Each infinite-index $H$ has a neighbourhood consisting of groups
+contained in one fixed $HU_j$ with a general type target.
+A finite subcover proves the remaining assertions.
+\end{proof}
+
+\subsection{The arithmetic input}\label{sec:tower-bl}
+
+We use the following consequence of the theorem of Alp\"oge,
+Anonymous and Claude. If \(X\) is a smooth projective geometrically
+integral variety of general type and positive dimension over a number
+field \(k\), then \(X(k)\) is not Zariski dense.
+
+Here is the precise link with the formal statement. In the
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-05/index.html}%
+{verification record for project 05} of A.~Sutherland, the target
+\texttt{BombieriLangConjectureProvedA} is the proof
+\texttt{w453711.w765667} of \texttt{BombieriLangBound}.
+The record of 13 December 2026 reports a successful comparison with
+the published statement and full dependency replays by the Lean kernel
+and by \texttt{lean4lean}. We use only the first conjunct,
+\texttt{BombieriLang}, in the
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-05/logs/BombieriLangConjecture.lean}%
+{published definitions} (lines 31--109 and 217--218).
+The following translation into geometric language is a separate
+mathematical argument.
+
+Embed \(X\) in projective space over \(k\). Its homogeneous prime
+ideal gives a \texttt{ProjVariety}. The field generated by the ratios
+of its homogeneous coordinates is \(k(X)\), as one sees on any
+nonempty standard chart. Put \(n=\dim X\), the transcendence degree
+of this field over \(k\). Since the canonical bundle is big, some
+pluricanonical map has image of dimension \(n\). This holds over
+\(k\), since global sections commute with field extension and the
+dimension of the image is unchanged. Choose a basis of this linear
+system over \(k\) and a nonzero member \(\omega_0\) of the basis.
+The ratios of the other members to \(\omega_0\) generate the function
+field of the image. Select \(n\) algebraically independent ratios.
+The corresponding sections together with \(\omega_0\), viewed at
+the generic point, satisfy \texttt{IndependentRatios}.
+
+Every valuation ring of \(k(X)\) containing \(k\) has a centre on
+\(X\) by properness. In the local ring at that centre each chosen
+section is a finite sum of products of the form
+\[
+ c\,\bigotimes_{j=1}^{m}
+      (dz_{j1}\wedge\cdots\wedge dz_{jn}),
+\]
+where \(m\) is the pluricanonical degree and all the entries
+\(c,z_{ji}\) belong to the local ring. Indeed the module of
+differentials is generated by differentials of local functions.
+Passing to the function field gives precisely the expression required
+by \texttt{IsRegularOn}, since the valuation ring contains that local
+ring. This applies in particular to every ring tested by
+\texttt{IsDivisorial}. Thus \texttt{IsGeneralType} holds.
+Taking \(F=k\) in \texttt{BombieriLang} gives
+\texttt{PointsNotDense}, namely a homogeneous polynomial outside the
+ideal of \(X\) vanishing on every nonzero coordinate vector of a
+\(k\)-point. Its zero locus in \(X\) is the required proper closed
+subset.
+  \subsection{Bounded-degree points}
+
+\begin{theorem}\label{thm:cad}
+Let $S$ be smooth and geometrically
+connected over a number field $k$, and let $\Gamma$ be the image
+of a continuous representation of its arithmetic fundamental group
+on a finite free $\mathbb Z_p$-module. Suppose that for one embedding
+in $\mathbb C$ the restriction to the topological fundamental group
+is the scalar extension of the monodromy of a polarised integral
+variation of pure Hodge structure. Fix $d$. Among closed points $x$
+of degree at most $d$,
+\begin{enumerate}
+\item the images $\Gamma_x$ of the absolute Galois groups of the
+residue fields form finitely many conjugacy classes in $\Gamma$,
+\item the points where $\Gamma_x$ is not open lie in a proper closed
+subset of $S$.
+\end{enumerate}
+Thus the indices at all open specialisations are uniformly bounded.
+\end{theorem}
+
+This gives Conjecture~1 of \cite{Cad} for smooth projective
+cohomology, including primitive cohomology. Indeed comparison
+gives the required variation on the lattice modulo torsion. To see
+that the two definitions of exception agree, let $\Delta$ be the
+geometric image. The image of $\Gamma_x$ in $\Gamma/\Delta$ has
+index at most $[k(x):k]$. If $\Gamma_x$ has full connected Zariski
+closure, its Lie algebra is an ideal of the Lie algebra of that
+closure. The connected closure acts trivially on the quotient by
+this ideal: an open subgroup of $\Gamma_x$ acts trivially by the
+exponential map and is Zariski dense there after intersecting with
+the identity component. Hence the ideal contains the derived Lie
+algebra, in particular the semisimple $\operatorname{Lie}\Delta$.
+This proves openness. The converse follows by finite index.
+
+\begin{proof}
+First take rational points. We claim that on a dense open their
+indices are bounded. Otherwise choose a sequence avoiding eventually
+every proper closed subset and with indices tending to infinity,
+allowing infinite values. This is possible by enumerating the proper
+closed subsets over $\bar k$ and avoiding successively their finite
+unions. We may work on an affine open since restriction surjects
+on fundamental groups. Choose paths and pass to a subsequence so
+that the images converge to $H$ in the space of closed subgroups.
+It has infinite index by isolation of open subgroups. Each image
+surjects onto $\Gamma/\Delta$ by the section at a rational point,
+so $\Gamma=H\Delta$ by passage to finite quotients. For every
+congruence kernel $U_j$ the cover attached to $HU_j$ is therefore
+geometrically connected. A tail lifts rationally since the images
+eventually lie in $HU_j$. These lifts are dense by finiteness.
+
+Over $\mathbb C$ the same cover is attached to
+$\Delta\cap HU_j$, of index $[\Gamma:HU_j]$ in $\Delta$, tending
+to infinity. Theorem~\ref{thm:cadgeo} gives a dominant rational
+map to a positive-dimensional variety of general type at high level.
+This contradicts weak Bombieri--Lang. Indeed take a smooth projective
+model of the target and spread the map and target over an integral
+finitely generated $k$-algebra. After shrinking, the fibres are
+smooth projective and geometrically integral, and the maps dominant
+by constructibility of the image on the domain of definition.
+Bigness persists here by spreading a nonzero section of a multiple
+of the canonical bundle minus a very ample divisor, retaining
+nonvanishing on an open set of the parameter space. At a closed
+parameter the map is defined over a number field and the dense
+rational lifts give dense points there.
+
+A compact $p$-adic Lie group is topologically finitely generated,
+so has finitely many open subgroups of bounded index. Stratifying
+the complement into smooth locally closed pieces and repeating the
+argument with their own images proves finiteness on all rational
+points by dimension induction. Smooth connected pieces with rational
+points are geometrically connected. In fact this gives a finite
+stratification on each piece of which rational specialisations have
+bounded index in the image of that piece.
+
+Now fix a degree $e\le d$. On the open configuration space of
+unordered $e$-tuples of distinct geometric points of an affine open
+of $S$, take the direct sum of the $e$ stalks, with permutation
+action. This is the direct image from the finite \'etale incidence
+cover of the pullback by evaluation. It again satisfies the comparison
+hypothesis, by taking the orthogonal sum on the ordered cover and
+descending with the permutations. For positive rank its image lies
+faithfully in block form in $\Gamma^e\rtimes\mathfrak S_e$, using
+paths from the individual coordinates to the original base point.
+Rank zero is immediate. A degree-$e$ point gives a rational
+configuration with transitive permutation action. In its image,
+the stabiliser of a chosen block projects on that block to precisely
+$\Gamma_x$, since the stabiliser upstairs is the absolute Galois
+group of the chosen residue field. Changing the block or conjugating
+the configuration image changes this projection only by conjugacy
+in $\Gamma$. Rational finiteness on configurations proves the first
+assertion, using a finite affine cover.
+
+For the second assertion suppose exceptional points of degree $e$
+are dense. Restrict to an affine open and take an irreducible
+component of the closure of their rational configurations on which
+they are dense and whose incidence dominates $S$. Such a component
+exists by finiteness of the number of components and density of
+the union of the evaluated points. Pass to its smooth locus.
+The incidence cover there is connected since one of these rational
+fibres is transitive. Its evaluation remains dominant. The image
+of its fundamental group in $\Gamma$ is open: a dominant map in
+characteristic zero admits a generically finite multisection,
+finite \'etale over a dense open after shrinking. This image is
+exactly the projection of the block stabiliser in the generic
+configuration image on this component. By the rational case, on
+a dense open the specialised configuration image has finite index
+in this generic image. Intersecting with the block stabiliser and
+projecting gives open $\Gamma_x$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{thm:finiteimages}
+For fixed $g,d,p$, the images on
+$T_pA$ of all abelian varieties of dimension $g$ over number fields
+of degree at most $d$ form finitely many conjugacy classes in
+$\operatorname{GL}_{2g}(\mathbb Z_p)$.
+\end{corollary}
+\begin{proof}
+For principally polarised varieties we use a parameter space with frames. Over $\mathbb Q$ use all
+isomorphisms of the constant level module with the three-torsion,
+allowing the Weil form to vary, and put $F=$
+$\operatorname{GL}_{2g}(\mathbb F_3)$. This scheme is a finite
+union of copies of symplectic level schemes over $\overline{\mathbb Q}$
+and has the universal family with its change-of-marking descent
+data. Take its product with the free locus of the regular
+representation of $F$ and divide diagonally by $F$. The quotient
+is a smooth quasi-projective scheme and the family descends by
+finite \'etale descent (the polarisation provides the canonical
+relatively ample bundle for twice the polarisation via Poincar\'e).
+Every principally polarised variety over $K$ occurs over a
+$K$-point: its torsor of markings admits an equivariant map to the
+free locus, since the twist is a nonempty open in a vector space
+over the infinite field $K$. The marking and this map give the
+desired point with the original descent datum. Apply
+Theorem~\ref{thm:cad} on each connected component over its field
+of constants. A further extension from the residue field to $K$
+has degree at most $d$, so only finitely many subgroups occur.
+
+For general $A$ apply this to $(A\times A^\vee)^4$ by Zarhin's
+trick \cite{Zarhin}. For each fixed image on this larger lattice
+there are only finitely many isomorphism types of invariant direct
+summands with invariant complement. Indeed the commuting endomorphism
+ring is finite over $\mathbb Z_p$, hence semiperfect by completeness
+and idempotent lifting modulo $p$. Krull--Schmidt therefore applies,
+and each summand is a sum from the finite multiset of indecomposables.
+Taking the image on the summand $T_pA$ proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidity-intro}]
+By Goel \cite[Theorem 1.2]{Goel} weak Bombieri--Lang supplies
+Coleman finiteness. The qualitative prime bound in
+Section~\ref{sec:primes} thus leaves a finite set of primes.
+At each such prime one integral image determines simultaneously
+the fixed subgroups on $T_pA\otimes\mathbb Q_p/\mathbb Z_p$
+of all its closed derived subgroups, with their inclusions.
+Corollary~\ref{thm:finiteimages} and the finite product over these
+primes prove the theorem.
+\end{proof}
+  \begin{thebibliography}{99}  \bibitem{Cad} A.~Cadoret, \href{https://webusers.imj-prg.fr/~anna.cadoret/Bas.pdf}{Degeneration locus of $\mathbb Q_p$-local systems: conjectures}, Conjectures 1 and 17.
+\bibitem{Andre} Y.~Andr\'e, Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part, Compositio Math. 82 (1992), 1--24, \S5, Theorem 1.
+\bibitem{BBT} B.~Bakker, Y.~Brunebarbe and J.~Tsimerman, \href{https://arxiv.org/abs/1811.12230v3}{O-minimal GAGA and a conjecture of Griffiths}, Theorem 1.1.
+
+
+\bibitem{Zarhin92} Yu.~G.~Zarhin, \href{https://doi.org/10.1070/IM1992v038n03ABEH002219}{Math. USSR-Izv. 38 (1992), 647--657}.
+\bibitem{LSTX} A.~Landesman, A.~Swaminathan, J.~Tao and Y.~Xu, \href{https://msp.org/ant/2019/13-5/ant-v13-n5-p01-s.pdf}{Algebra Number Theory 13 (2019), Corollary 1.7}.
+\bibitem{Salehi} A.~Salehi Golsefidy, Character degrees of \(p\)-groups and pro-\(p\) groups, J. Algebra 286 (2005), 476--491.
+\bibitem{Bien} Bien, Tuyen and Vu, \href{https://arxiv.org/abs/2611.38612}{Jordan products and Lie solvability of matrix rings}.
+
+\bibitem{LSTXhyper}
+A. Landesman, A. A. Swaminathan, J. Tao and Y. Xu,
+\emph{Hyperelliptic curves with maximal Galois action on the torsion points of their Jacobians},
+Indiana Univ. Math. J. \textbf{69} (2020), no.~7, 2461--2492,
+\href{https://arxiv.org/abs/1705.08777v3}{arXiv:1705.08777v3}.
+\bibitem{DPS} G.~Dospinescu, V.~Pa\v{s}k\=unas and B.~Schraen,
+\href{https://doi.org/10.1007/s00029-025-01045-6}{Infinitesimal characters in arithmetic families}, Selecta Math. (2025).
+\bibitem{Jacobson} N.~Jacobson, \emph{Lie Algebras}, Interscience, 1962.
+\bibitem{Reutenauer} C.~Reutenauer, \emph{Free Lie Algebras}, Oxford University Press, 1993.
+\bibitem{Lombardo} D.~Lombardo, \href{https://arxiv.org/abs/1403.3813v5}{Bounds for Serre's open image theorem for elliptic curves over number fields}.
+\bibitem{Greenberg} M.~Greenberg, Rational points in Henselian discrete valuation rings, Publ. Math. IHES 31 (1966), 59--64.
+\bibitem{Zheng} H.~Zheng, \href{https://hexagonmath.org/pdf/2612.01955v1}{Principal polarizations on squares and small powers of abelian varieties}, December 2026.
+\bibitem{Old} Z.~Neroli, \href{https://github.com/Nero-17/Some-conjectures/blob/4123c761bcbdae88b339aa7805fda39115cb1d5d/Uniform\%20torsion\%20over\%20solvable\%20extensions/paper.pdf}{Uniform torsion over solvable extensions}, earlier version.
+\bibitem{Announced} D.~Goel, \href{https://hexagonmath.org/pdf/2612.00905v2}{Hexagon 2612.00905v2}.
+\bibitem{Team} \href{https://github.com/OurGoldbachProofs/abelian-surface-uniform-torsion/blob/da052b7058374b24e0e6ef602182a219bf7ba74e/paper/main.pdf}{Uniform torsion and endomorphism orders}, manuscript, revision da052b7.
+\bibitem{Shaf} D.~Goel, \href{https://hexagonmath.org/pdf/2612.01092v1}{Effective Shafarevich, isogeny, and unfixed-conductor Northcott bounds for abelian varieties}.
+\bibitem{Merel} D.~Goel, \href{https://hexagonmath.org/pdf/2612.01616v1}{Higher-dimensional Merel torsion bounds and the uniform Lang--Silverman conjecture}.
+\bibitem{Vojta} OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{preprint, December 11, 2026}.
+\small
+\bibitem{Abramovich} D.~Abramovich, \emph{A high fibered power of a family of varieties of general type dominates a variety of general type}, \href{https://arxiv.org/abs/alg-geom/9604024}{arXiv:alg-geom/9604024}.
+
+\bibitem{AV} D.~Abramovich and J.~F.~Voloch, \emph{Lang's conjectures, fibered powers, and uniformity}, \href{https://nyjm.albany.edu/j/1996/Abramovich-Voloch.pdf}{New York J. Math. \textbf{2} (1996), 20--34}.
+
+\bibitem{Bresciani} G.~Bresciani, \emph{On the Bombieri--Lang conjecture over finitely generated fields}, \href{https://arxiv.org/abs/2012.15765}{arXiv:2012.15765}.
+
+\bibitem{Brunebarbe} Y.~Brunebarbe, \emph{A strong hyperbolicity property of locally symmetric varieties}, \href{https://arxiv.org/abs/1606.03972}{arXiv:1606.03972}.
+
+\bibitem{Goel} D.~Goel, \emph{Weak Bombieri--Lang implies Coleman's endomorphism conjecture in every dimension}, \href{https://hexagonmath.org/pdf/2612.01578v1}{Hexagon 2612.01578v1 (2026)}.
+
+\bibitem{Huryn} J.~Huryn, \emph{Torsion of abelian varieties over solvable extensions of number fields}, \href{https://doi.org/10.1090/proc/17774}{Proc. Amer. Math. Soc. \textbf{154} (2026), 4213--4217}.
+
+\bibitem{LP} M.~J.~Larsen and R.~Pink, \emph{Finite subgroups of algebraic groups}, \href{https://people.math.ethz.ch/~pink/ftp/LP5.pdf}{J. Amer. Math. Soc. \textbf{24} (2011), 1105--1158}.
+
+
+
+
+\bibitem{OSZ} M.~Orr, A.~N.~Skorobogatov and Y.~G.~Zarhin, \emph{On uniformity conjectures for abelian varieties and K3 surfaces}, \href{https://arxiv.org/abs/1809.01440}{arXiv:1809.01440}.
+
+
+
+\bibitem{Remond} G.~R\'emond, \emph{Conjectures uniformes sur les vari\'et\'es ab\'eliennes}, \href{https://www-fourier.univ-grenoble-alpes.fr/~remond/8573.pdf}{Q. J. Math. \textbf{69} (2018), 459--486}.
+
+\bibitem{Schnell} C.~Schnell, \emph{On a theorem of Campana and P\u{a}un}, \href{https://arxiv.org/abs/1704.03034}{arXiv:1704.03034}.
+
+
+\bibitem{Zarhin} Y.~G.~Zarhin, \emph{Abelian varieties, quaternion trick and endomorphisms}, \href{https://arxiv.org/abs/2010.07995}{arXiv:2010.07995}.
+\end{thebibliography}
+\end{document}
+

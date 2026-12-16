@@ -1,0 +1,47 @@
+import Q484.CrystalFull.TransportReferenceDet
+import Q484.CrystalFull.TransportCurve
+namespace Q484.Crystal
+open MvPowerSeries
+universe u
+variable {R K σ : Type u} [CommRing R] [IsDomain R] [CharZero R] [NormedField K] [CompleteSpace K] [CharZero K]
+    [IsUltrametricDist K] [Fintype σ]
+    {p r : ℕ} [Fact p.Prime] [Algebra ℤ_[p] R] [Algebra ℤ_[p] (traceTransportBall K)]
+    [IsAdicComplete (Ideal.span {(p:R)}) R]
+    [IsAdicComplete (Ideal.span {(p:MvPowerSeries σ R)}) (MvPowerSeries σ R)]
+    [IsAdicComplete (Ideal.span {(p:traceTransportBall K)}) (traceTransportBall K)]
+set_option maxHeartbeats 9500000
+
+theorem transport_open_disk
+    (A : WeierstrassCurve.Affine (MvPowerSeries σ R)) [A.IsElliptic]
+    (hq : 1 < p^r) (hc : ∀ x : R, x^(p^r)-x ∈ Ideal.span {(p:R)})
+    (hx : ¬ IsUnit (p:R))
+    (hu : ¬ IsUnit (p:MvPowerSeries σ R)) (hv : ¬ IsUnit (p:traceTransportBall K))
+    (f : R →+* K) (hf : ∀ x, ‖f x‖ ≤ 1) (inj : Function.Injective f)
+    (hp : 1 < (p:ℝ)) (hπ : ‖(p:K)‖ = 1/(p:ℝ)) :
+    let h := trace_transport_power_related A r hq hc
+    let D := (h.matrix hu).map constantCoeff
+    let q := p^r
+    let M := fun i : σ => (traceCompleteConnection A hu
+      ((pderiv i : Derivation R (MvPowerSeries σ R) (MvPowerSeries σ R)).restrictScalars ℤ_[p])).map
+        (MvPowerSeries.map f)
+
+    ∃ V : Matrix (Fin 2) (Fin 2) K, (∀ i j, ‖V i j‖ ≤ 1) ∧
+      V * D.map f = (q:K) • 1 ∧
+    ∃ P B : Matrix (Fin 2) (Fin 2) (MvPowerSeries σ K),
+      P.map constantCoeff = 1 ∧ B.map constantCoeff = 1 ∧ P * B = 1 ∧ B * P = 1 ∧
+      (∀ i, P.map (pderiv i) = M i * P) ∧ (∀ i, B.map (pderiv i) = -(B * M i)) ∧
+      (∀ i j d, ‖coeff d (P i j)‖ ≤ max 1 ((q : ℝ) * d.degree) ∧
+        ‖coeff d (B i j)‖ ≤ max 1 ((q : ℝ) * d.degree)) ∧
+      ∀ (t : σ → K) (ht : ∀ i, ‖t i‖ < 1),
+      (P.map (traceTransportValue t)).det = 1 ∧
+      P.map (traceTransportValue t) * B.map (traceTransportValue t) = 1 ∧
+      B.map (traceTransportValue t) * P.map (traceTransportValue t) = 1 ∧
+      ∃ N : ℕ, ∃ l : TraceFrobRelated p (r*N) (A.map (traceIntegralEval f hf t ht))
+        (A.map (traceIntegralConstant f hf)),
+        ((q:K)⁻¹ • V)^N * (l.matrix hv).map (traceTransportBall K).subtype =
+          B.map (traceTransportValue t) := by
+  exact transport_curve_open_disk A hq hc hu hv f hf inj hp hπ
+    (dvd_of_eq (transport_reference_det A hq hc hu hx))
+
+end Q484.Crystal
+

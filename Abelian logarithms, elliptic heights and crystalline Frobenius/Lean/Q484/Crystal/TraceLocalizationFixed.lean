@@ -1,0 +1,68 @@
+import Q484.Crystal.TraceModelFixed
+import Q484.Crystal.TraceLocalizationFormula
+
+namespace Q484.Crystal
+open WeierstrassCurve IsLocalRing PowerSeries Filter
+
+universe u
+variable {A F K : Type*} [CommRing A] [IsLocalRing A]
+set_option maxHeartbeats 1800000 in
+theorem slice_integral_of_localization [IsAdicComplete (maximalIdeal A) A]
+
+    [NontriviallyNormedField F] [CompleteSpace F] [NormedField K] [NormedAlgebra F K] [IsUltrametricDist K] [CompleteSpace K] [IsAlgClosed K]
+    (i : A →+* F)
+    (hb : ∀ a, ‖algebraMap F K (i a)‖ ≤ 1)
+    (hr : ∀ a, residue A a = 0 → ‖algebraMap F K (i a)‖ < 1)
+
+    (W : WeierstrassCurve (PowerSeries A)) (T : WeierstrassCurve A) (l : Fin 5)
+    (he : W.map (residue _) = (T.map C).map (residue _))
+    (ht : ∀ w : Fin 4 → ResidueField A,
+      (∀ j : Fin 5, j ≠ l → sliceTangent (T.map (residue A)) w j = 0) → w = 0)
+    {L : Type u} [Field L] [Algebra (ResidueField A) L] [DecidableEq L] [IsAlgClosed L] [Infinite L]
+    (p : ℕ) [Fact p.Prime] [CharP (ResidueField A) p] [CharP L p] [PerfectRing L p]
+    (D : WeierstrassCurve (ResidueField A)) [D.IsElliptic] (hD : T.map (residue A) = D)
+    (h : (sliceLine D l).c₄ ^ 3 ≠ Polynomial.C D.j * (sliceLine D l).Δ)
+    (B : ValuationSubring L) [DecidableEq (ResidueField B)]
+
+    (a : PowerSeries (ResidueField A) →+* B) [IsLocalHom a]
+    (f : PowerSeries (ResidueField A) →ₐ[ResidueField A] L) (hf : Function.Injective f)
+    (fa : ∀ x, f x = B.toSubring.subtype (a x))
+    (E : WeierstrassCurve L) [E.IsElliptic]
+    (hE : E = ((sliceShift (D.map C) l X).map a).map B.toSubring.subtype)
+    (bad : ∃ B : Set L, B.Finite ∧ ∀ (W : WeierstrassCurve L) [W.IsElliptic],
+      Nat.card {x : W.toAffine.Point // p • x = 0} ≠ p → W.j ∈ B)
+    (count : TraceTorsionCount.{u} p)
+    (degree : ∀ (S : WeierstrassCurve.Affine L) [S.IsElliptic] [DecidableEq S.FunctionField]
+      (A : TraceAtlas S) (d : ℕ), 0 < d → ∀ (m : S.Point →+ S.Point), (∀ P, m P = d • P) →
+      ∀ (f : S.FunctionField →ₐ[L] S.FunctionField), tracePullEval A m f →
+      @Module.finrank S.FunctionField S.FunctionField _ _ f.toRingHom.toAlgebra.toModule = d^2)
+    (genericFiber : TraceGenericFiber L)
+    [Module.Free ℤ (traceEndRing E.toAffine)]
+
+
+    (V : WeierstrassCurve L) [V.IsElliptic]
+    (hV : V = ((W.map (PowerSeries.map (residue A))).map a).map B.toSubring.subtype)
+    (U : WeierstrassCurve (ResidueField B)) [U.IsElliptic]
+    (hU : U = ((sliceShift (D.map C) l X).map a).map (residue B))
+    (β : AddMonoid.End U.toAffine.Point) (nonScalar : ∀ m : ℤ, β ≠ (m : AddMonoid.End U.toAffine.Point))
+    (q : E.toAffine.Point →+ V.toAffine.Point)
+    (Z : WeierstrassCurve.Affine B) (hZ : Z = ((sliceShift (D.map C) l X).map a).toAffine)
+    (R : Type*) [CommRing R] [Algebra B R] [Algebra Z.CoordinateRing R]
+    [IsScalarTower B Z.CoordinateRing R] (d : Z.CoordinateRing) [IsLocalization.Away d R]
+    (S Y : Bool → R) (hx : S false = pdLocX Z R) (hy : S true = pdLocY Z R)
+    (hgen : TraceOpenPullback S B.toSubring.subtype Y E V q)
+    (hspec : TraceOpenPullback S (residue B) Y U U β) :
+    ∃ (L : IntermediateField F K) (B : Subring K) (_ : IsLocalRing B),
+      FiniteDimensional F L ∧ (∀ x : K, x ∈ B ↔ x ∈ L ∧ ‖x‖ ≤ 1) ∧
+      ∃ g : PowerSeries A →+* B, IsLocalHom g ∧ ‖(g X : K)‖ < 1 ∧
+        (∀ a : A, (g (C a) : K) = algebraMap F K (i a)) ∧
+        ∃ e : VariableChange B, e • W.map g = sliceShift ((T.map PowerSeries.C).map g) l (g X) ∧
+          e.map (residue B) = 1 := by
+
+
+  obtain ⟨P,Q,hg,hs⟩ := trace_common_of_localization (B := ↥B)
+    B.toSubring.subtype (residue B) Z R d S Y hx hy E V U q β hgen hspec
+  exact slice_integral_of_formula i hb hr W T l he ht p D hD h B a f hf fa E hE bad count
+    degree genericFiber V hV U hU β nonScalar q P Q hg hs
+
+end Q484.Crystal

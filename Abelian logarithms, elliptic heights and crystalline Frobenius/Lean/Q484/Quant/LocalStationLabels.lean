@@ -1,0 +1,185 @@
+import Q484.Quant.LocalStationDisc
+import Q484.Criterion.LabelledChain
+import Q484.Criterion.PhysicalChain
+
+namespace Q484.Quant
+open Q484.Smooth Q484.Criterion NumberField Q484.Spectral Q484.Tensor Q484.Readout Polynomial Real Q484.Main Q484.Stopping
+open scoped Classical
+
+variable {ι K : Type} [Fintype ι] [DecidableEq ι] [Field K] [CharZero K]
+
+/- The grid size, true evaluation, stopped section and sampled index in
+selected_grid_jets are fixed here before any trace witnesses are used. -/
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 11000000 in
+theorem actualStationLabelledJetTrace {k : ℕ} (τ : ℂ) (U : Matrix ι ι ℂ) (a : ι → ℤ)
+    (f : MvPolynomial ι ℚ) (x : ι → K)
+    (Φ : PowerSpace ι k →L[ℂ] ℂ) (S : Set ((Fin k → Letter ι) → ℤ))
+    (primes : Finset ℕ) (aux D : ℕ)
+    {F A : Type} [Field F] [NumberField F]
+    (height rows sizeN window copies : ℕ)
+    (hd : 0 < (Fintype.card (sliceData height rows sizeN window)))
+    (m q : ℕ) (hm : 0 < (m : ℝ)) (hq : 0 < q)
+    (R : Ideal (RingOfIntegers F) → Subring F)
+    (frac : ∀ M : Ideal (RingOfIntegers F), M.IsMaximal → ∀ r ∈ R M,
+      ∃ b : RingOfIntegers F, b ∉ M ∧ ∃ y : RingOfIntegers F,
+        algebraMap (RingOfIntegers F) F b * r = algebraMap (RingOfIntegers F) F y)
+    (places : Finset (Ideal (RingOfIntegers F)))
+    (Kv : ↥places → Type) [∀ v, NormedField (Kv v)] [∀ v, CharZero (Kv v)]
+    (embed : ∀ v, F →+* Kv v) (hdense : ∀ v, DenseRange (embed v))
+    (ultra : ∀ v, ∀ point y : Kv v, ‖point + y‖ ≤ max ‖point‖ ‖y‖)
+    (hr : ∀ v, ∀ a : F, ‖embed v a‖ ≤ 1 → a ∈ R v.val)
+    (deg : ℕ)
+    (endpoint : Matrix (sliceWords rows window × sliceEndpoint height rows sizeN window)
+      (sliceEndpoint height rows sizeN window) F)
+    (term : Ideal (RingOfIntegers F) →
+      Matrix (sliceWords rows window × sliceEndpoint height rows sizeN window)
+        (sliceEndpoint height rows sizeN window) (MvPolynomial ι F))
+    (point : ∀ v, ι → Kv v)
+    (grid : Ideal (RingOfIntegers F) → ι → Fin (copies * ((0 + 1) * deg) + 1) → F)
+    (hinj : ∀ v : ↥places, ∀ a, Function.Injective (fun i => embed v (grid v.val a i)))
+    (major accuracy : ℝ) (hB : 1 ≤ major)
+    (hdeg : ∀ v i j, (MvPolynomial.map (embed v) (term v.val i j)).totalDegree ≤ deg)
+    (hend : ∀ v i j, localPair major ((2 : ℝ) ^ (-30 * accuracy) * major)
+      (embed v (endpoint i j)) (MvPolynomial.eval (point v) (MvPolynomial.map (embed v) (term v.val i j))))
+    (ξ : F)
+    (charge : ↥places → ℝ) (hcost : ∀ v, ‖embed v ξ‖ * (major * (major) ^ copies)
+      ≤ (2 : ℝ) ^ charge v) (hcharge : ∀ v, charge v + q ≤ 30 * accuracy)
+    (hnorm : ∀ v, (2 : ℝ) ^ (-(q : ℝ)) ≤ ‖embed v ((2 : F) ^ q)‖)
+    (hnodes : (copies * ((0 + 1) * deg) + 1) ≤ sampledIndex S primes aux ^ D)
+    (hs : ∀ v ∈ places, v.IsMaximal)
+    (loc : ∀ m : Ideal (RingOfIntegers F), m.IsMaximal → ∀ z u : RingOfIntegers F,
+      u ∉ m → algebraMap (RingOfIntegers F) F z / algebraMap (RingOfIntegers F) F u ∈ R m)
+    (hξ : ∀ m : Ideal (RingOfIntegers F), m.IsMaximal → m ∉ places →
+      ∀ j, localMultiple (2 ^ q) (R m : Set F) (ξ * (stationTensor copies endpoint) j))
+    (P : ((ChainEntries (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies) → ℝ) → ℝ) (diam delta : ℝ) (cmp : twoErrorAt (identityPower (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies) P diam delta)
+    (s : Finset A) (cost u len : A → ℝ) (C H γ ε scale data ideal δ : ℝ)
+    (hstep : ∀ i ∈ s, cost i ≤ u i * C + len i * H + len i * ε)
+    (hu : ∑ i ∈ s, u i = 1) (hlen : ∑ i ∈ s, len i = 1 + 2 * γ)
+    (hγ : 0 ≤ γ) (hdim : C + H ≤ scale + data + ε)
+    (hgap : 1 ≤ scale - 2 * H)
+    (hideal : (1 + γ) * scale + data - δ ≤ ideal)
+    (hslack : ε + (1 + 2 * γ) * ε + δ ≤ γ / 2)
+    (overhead tol Dhalf : ℝ) (hD : 0 < Dhalf)
+    (hq' : m * Dhalf ≤ q) (hY : P (identityPower (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies) = (copies : ℝ) * ideal)
+    {Systems I J : Type} {groups ρ : ℕ} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [Nonempty Systems]
+    {G : Type} [Field G] [NumberField G] [Algebra G F] [FiniteDimensional G F] [Algebra G ℂ]
+    (imag : G) (himag : imag ^ 2 = -1)
+    [DecidablePred (pairedProlongation (F := F) G)] (r : ℕ)
+    [hne : Nonempty (↥places × (ι → Fin (copies * ((0 + 1) * deg) + 1)) × (F →ₐ[G] ℂ))]
+    (hprecision : m ≤ r*(1 + copies * (2 + 2*(rows * window))))
+    (φ : Systems → (((i : ChainSites (rows * window)) → siteBasis (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies i) → ℂ) → ℝ)
+    (χ : Systems → ∀ n : ℕ, (((i : ChainSites (rows * window)) → Fin n → siteBasis (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies i) → ℂ) → ℝ)
+    (mult : ∀ b n U, χ b n (sitePower n U) = (φ b U)^n)
+    (sumSites : ∀ b, SiteSum (siteBasis (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies) (PairedIndex r (1 + copies * (2 + 2*(rows * window))) (↥places × (ι → Fin (copies * ((0 + 1) * deg) + 1)) × (F →ₐ[G] ℂ))) (φ b))
+    (powSites : ∀ b (n k : ℕ), SiteSum (fun i => Fin n → siteBasis (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies i)
+      (Fin (n * k + 1)) (χ b n))
+    (base : ℝ) (hdiam : 0 < diam) (hbase : 0 ≤ base)
+    (ho : diam * (log (Fintype.card (PairedIndex r (1 + copies * (2 + 2*(rows * window))) (↥places × (ι → Fin (copies * ((0 + 1) * deg) + 1)) × (F →ₐ[G] ℂ)))) / log 2) ≤ overhead)
+    (hbaseEq : base = (copies : ℝ) * ∑ i ∈ s, cost i)
+    (hP : ∀ Y, P Y = ⨆ b, diam * (log (φ b (grouped (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies Y)) / log 2))
+    (radius B₁ C₁ D₁ : ℝ) (hacc : 0 < accuracy) (hrad : 2 ≤ radius)
+    (hdegree : radius ^ (-C₁) * (Module.finrank ℚ G : ℝ) < 2)
+    (cover : DiscCover F)
+    (hdisc : ∀ v ∈ places, ∀ i : ι → Fin (copies * ((0+1)*deg) + 1), ∀ ht : ∃ j, (stationTensor copies ((term v).map (MvPolynomial.eval (fun l => grid v l (i l))))) j ≠ 0,
+      discCost (shiftFraction q ((stationTensor copies ((term v).map (MvPolynomial.eval (fun l => grid v l (i l)))))) ht) ≤ accuracy * radius ^ (B₁ - 1))
+    {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℂ Z]
+    (coord : (sliceWords rows window × sliceEndpoint height rows sizeN window) →
+      sliceEndpoint height rows sizeN window → Z →L[ℂ] ℂ)
+    (hc : ∀ u v, ‖coord u v‖ ≤ 1)
+    (X Y : Ideal (RingOfIntegers F) → (ι → Fin (copies * ((0 + 1) * deg) + 1)) →
+      (F →ₐ[ℚ] ℂ) → Z)
+    (site : ∀ v ∈ places, ∀ i, ∀ (σ : F →ₐ[ℚ] ℂ) r c,
+      σ (MvPolynomial.eval (fun l => grid v l (i l)) (term v r c)) = coord r c (X v i σ))
+    (gap : ℝ) (hg0 : 0 ≤ gap) (hg1 : gap ≤ 1)
+    (he : ∀ v ∈ places, ∀ i, ∀ j ∈ Finset.univ.filter (pairedProlongation (F := F) G), ‖X v i j - Y v i j‖ ≤ gap)
+    (bad : ∀ v ∈ places, ∀ i, (∑ j ∈ Finset.univ.filter (fun j => ¬ (pairedProlongation (F := F) G) j),
+      Real.sqrt (Fintype.card (StationStreams (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies)) * ‖X v i j‖ ^ copies) ≤
+      (2 : ℝ) ^ (accuracy * radius ^ (B₁ - 1)))
+    (discBudget : ∀ v ∈ places, ∀ i, (∑ j ∈ Finset.univ.filter (pairedProlongation (F := F) G),
+      Real.sqrt (Fintype.card (StationStreams (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies)) *
+        (copies * gap * (‖X v i j‖ + 1) ^ copies)) ≤
+      (2 : ℝ) ^ (-(accuracy * radius ^ D₁) + 2 * accuracy * radius ^ (B₁ - 1)))
+    (a₀ b₀ : ℝ) (ha : ‖traceVector (identityPower (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies ∘ streamEntries (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies) - rawVector ξ (stationTensor copies endpoint)‖ ≤ a₀)
+    (hy : ∀ v ∈ places, ∀ i (ψ : F →ₐ[G] ℂ) a b,
+      coord a b (Y v i (conjEmbedding (ψ.restrictScalars ℚ))) =
+        star (coord a b (Y v i (ψ.restrictScalars ℚ))))
+    (entryBound : ℝ) (hentry : 1 ≤ entryBound)
+    (hw₀ : (2 : ℝ)^(accuracy * radius^(B₁ + C₁ + 2)) + 2 / (2 : ℝ)^r ≤ entryBound)
+    (hw' : (2 : ℝ)^(accuracy * radius^(B₁ + C₁ + 2)) ≤ 2^r)
+    (hφ : ∀ b W, 0 ≤ φ b W)
+    (c : (↥places × (ι → Fin (copies * ((0 + 1) * deg) + 1)) × (F →ₐ[G] ℂ)) → ℕ → Fin 2 → Fin groups → Matrix J J ℂ)
+    (row : (↥places × (ι → Fin (copies * ((0 + 1) * deg) + 1)) × (F →ₐ[G] ℂ)) → ℕ → Fin 2 → Matrix (Fin groups × (I × J)) (Fin ρ) ℂ)
+    (col : (↥places × (ι → Fin (copies * ((0 + 1) * deg) + 1)) × (F →ₐ[G] ℂ)) → ℕ → Fin 2 → Matrix (Fin ρ) (Fin groups × (I × J)) ℂ)
+    (right : (↥places × (ι → Fin (copies * ((0 + 1) * deg) + 1)) × (F →ₐ[G] ℂ)) → Matrix (Fin groups × (I × J)) (EndIndex (rows*window) (Fintype.card (sliceData height rows sizeN window))) ℂ)
+    (left : (↥places × (ι → Fin (copies * ((0 + 1) * deg) + 1)) × (F →ₐ[G] ℂ)) → Matrix (EndIndex (rows*window) (Fintype.card (sliceData height rows sizeN window))) (Fin groups × (I × J)) ℂ)
+    (hcEntry : ∀ k j b h i l, EntryRange r entryBound (c k j b h i l))
+    (hp : ∀ k j b i l, EntryRange r entryBound (row k j b i l))
+    (hcol : ∀ k j b i l, EntryRange r entryBound (col k j b i l))
+    (hright : ∀ k i l, EntryRange r entryBound (right k i l))
+    (hleft : ∀ k i l, EntryRange r entryBound (left k i l))
+    (hchain : ∀ k (j : SliceSlot height rows sizeN window),
+      (left k * gaugeProduct (fun i => assignedBlocks (repeatedInput I
+        (c k i (chainLetter (sliceWord height rows sizeN window j) i))) +
+        row k i (chainLetter (sliceWord height rows sizeN window j) i) * col k i (chainLetter (sliceWord height rows sizeN window j) i))
+        (rows*window) * right k) (sliceOutput height rows sizeN window j) (sliceInput height rows sizeN window j) =
+        coord j.1 j.2 (Y k.1.val k.2.1 (k.2.2.restrictScalars ℚ)))
+    (repeatCount : ℕ) (hrep : 0 < repeatCount)
+    (ψ : Systems → ∀ n : ℕ, ((∀ i, Fin (n * (copies*(rows*window)*((repeatCount-1)^2)) + 1) × (Fin n → siteBasis (rows*window) (Fintype.card (sliceData height rows sizeN window)) copies i)) → ℂ) → ℝ)
+    (mono : ∀ b n (W : ∀ i, Matrix (Fin n → siteBasis (rows*window) (Fintype.card (sliceData height rows sizeN window)) copies i)
+      (Fin (n * (copies*(rows*window)*((repeatCount-1)^2)) + 1) × (Fin n → siteBasis (rows*window) (Fintype.card (sliceData height rows sizeN window)) copies i)) ℂ) V, χ b n (contractSites W V) ≤ ψ b n V)
+    (add : ∀ b n U, ψ b n (blockTensor U) = ∑ j, χ b n (U j))
+    (nonneg : ∀ b n T, 0 ≤ χ b n T)
+    (scalar : ∀ b n (c : ℂ) T, χ b n (c • T) ≤ χ b n T)
+    (bound : ∀ b (U : (Fin (rows*window) → Fin 2) → ℕ →
+        Matrix (Fin (packingBound groups repeatCount (rows*window)) × J) (Fin (packingBound groups repeatCount (rows*window)) × J) ℂ)
+      (D : (Fin (rows*window) → Fin 2) → ℕ → Matrix (gaugeRepeatState I J groups repeatCount (rows*window)) (gaugeRepeatState I J groups repeatCount (rows*window)) ℂ)
+      (right' : Matrix (gaugeRepeatState I J groups repeatCount (rows*window)) (EndIndex (rows*window) (Fintype.card (sliceData height rows sizeN window))) ℂ)
+      (left' : Matrix (EndIndex (rows*window) (Fintype.card (sliceData height rows sizeN window))) (gaugeRepeatState I J groups repeatCount (rows*window)) ℂ),
+      (∀ (i : Fin (rows*window)) (w w' : Fin (rows*window) → Fin 2), w i = w' i →
+        U w i.val = U w' i.val ∧ D w i.val = D w' i.val) →
+      (∀ w (i : Fin (rows*window)), (D w i.val).rank ≤ ρ) →
+      φ b (chainOutput (fun w j => Matrix.kronecker (1 : Matrix (Fin repeatCount × I) (Fin repeatCount × I) ℂ)
+        (U w j) + D w j) right' left') ≤ exp (base * log 2 / diam))
+    (htail : (Real.sqrt (Fintype.card (StationStreams (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies)) *
+      (2 * (((Fintype.card (↥places × (ι → Fin (copies * ((0 + 1) * deg) + 1)) × (F →ₐ[G] ℂ)) : ℝ) * (Fintype.card (StationPath (rows * window) (Fin groups × (I × J)) ((Fin groups × (I × J)) ⊕ Fin ρ)) : ℝ)^copies) * (((1 + copies * (2 + 2*(rows * window))) : ℝ) * (2 / (2 : ℝ)^r) * entryBound^(1 + copies * (2 + 2*(rows * window))))))) + Real.sqrt (Fintype.card (StationStreams (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies)) *
+      (2 * (((Fintype.card (↥places × (ι → Fin (copies * ((0 + 1) * deg) + 1)) × (F →ₐ[G] ℂ)) : ℝ) * (Fintype.card (StationPath (rows * window) (Fin groups × (I × J)) ((Fin groups × (I × J)) ⊕ Fin ρ)) : ℝ)^copies) * (2 * (2 * (r : ℝ) + 1))^(1 + copies * (2 + 2*(rows * window)))) / (2 : ℝ)^m) ≤ b₀)
+    (herr : a₀ + (∑ _v ∈ places, ∑ _i : ι → Fin (copies * ((0 + 1) * deg) + 1), discTraceError accuracy radius B₁ C₁ D₁) + b₀ ≤ tol)
+    (htol : tol < 1) (hsmall : (3 / Real.log 2) * tol + Dhalf⁻¹ < 1)
+    (size : 0 ≤ (copies : ℝ) * ideal + diam * (Real.log (Fintype.card (ChainEntries (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies)) / Real.log 2))
+    (small : ((3 / Real.log 2) * tol + Dhalf⁻¹) *
+      ((copies : ℝ) * ideal + diam * (Real.log (Fintype.card (ChainEntries (rows * window) (Fintype.card (sliceData height rows sizeN window)) copies)) / Real.log 2)) ≤ 1)
+    (budget : 1 + delta * (Real.log 3 / Real.log 2) + overhead < (copies : ℝ) * γ / 2) :
+    ∃ N : ℕ, 0 < N ∧ N ≤ sampledIndex S primes aux ^ D ∧
+      ∃ t : TraceData (MvPolynomial.aeval x f) (equationSpace ℂ S) Φ
+        (fun _ : Option (ι → Fin N) => 1)
+        (fun i => MvPolynomial.aeval (gridPoint a i) f) (gridJet k τ U f a) none
+        ((2:ℝ)^((sampledIndex S primes aux)^4))⁻¹, TraceCongruences t := by
+  have hpad : 1 + 2 / (2 : ℝ)^r ≤ entryBound := by
+    have hrad' : 0 < radius := lt_of_lt_of_le (by norm_num) hrad
+    exact le_trans (add_le_add (Real.one_le_rpow (by norm_num : (1 : ℝ) ≤ 2)
+      (show 0 ≤ accuracy * radius^(B₁ + C₁ + 2) by positivity)) (le_refl _)) hw₀
+  obtain ⟨blocks,rowFactor,colFactor,rightEnd,leftEnd,repr,estimate⟩ :=
+    labelledChain copies repeatCount r entryBound hpad (fun _ : Unit => c)
+      (fun _ => row) (fun _ => col) (fun _ => right) (fun _ => left)
+      (fun _ => hcEntry) (fun _ => hp) (fun _ => hcol) (fun _ => hright) (fun _ => hleft)
+  obtain ⟨z,hmask,hassign,hrange,hrepr⟩ := repr ()
+  refine actualStationDiscJetTrace (σ := EntryLabels Unit r entryBound)
+    (I := Fin groups × (I × J)) (J := Fin ρ) τ U a f x Φ S primes aux D
+    height rows sizeN window copies hd m q hm hq R frac places Kv embed hdense ultra hr
+    deg endpoint term point grid hinj major accuracy hB hdeg hend ξ charge hcost hcharge
+    hnorm hnodes hs loc hξ P diam delta cmp s cost u len C H γ ε scale data ideal δ
+    hstep hu hlen hγ hdim hgap hideal hslack overhead tol Dhalf hD hq' hY imag himag r
+    hprecision φ χ mult sumSites powSites base hdiam hbase ho hbaseEq hP radius B₁ C₁ D₁
+    hacc hrad hdegree cover hdisc coord hc X Y site gap hg0 hg1 he bad discBudget a₀ b₀ ha hy
+    entryBound hentry hw₀ hw' hφ entryMask (.inl false) (.inl true) rfl rfl blocks rowFactor
+    colFactor rightEnd leftEnd z hmask hassign hrange ?_ ?_ htail herr htol hsmall size small budget
+  · intro k j
+    rw [hrepr k (sliceWord height rows sizeN window j)]
+    exact hchain k j
+  · intro b k w hw
+    exact estimate k w hw hrep diam base hdiam hbase (φ b) (hφ b) (χ b) (ψ b)
+      (mult b) (mono b) (add b) (nonneg b) (scalar b) (bound b)
+
+end Q484.Quant
+

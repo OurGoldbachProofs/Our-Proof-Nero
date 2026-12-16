@@ -3,7 +3,7 @@
 Ziyu Neroli  
 Our Proof & Department of Mathematics, Imperial College London, United Kingdom
 
-Except for Problem 1084 (PDF only), each folder contains the paper, its Lean source files and the verification logs. Open the Lean directory for build instructions and dependencies.
+Problem 1084 is available as a PDF. For the other papers, open the Lean directory for source files, build instructions and verification status. Projects marked “Lean in progress” include partial formalizations.
 
 ## Erdős problems
 
@@ -31,3 +31,5 @@ Except for Problem 1084 (PDF only), each folder contains the paper, its Lean sou
 - [The Bays conjecture](The%20Bays%20conjecture/paper.pdf) · [Lean](The%20Bays%20conjecture/Lean)
 - [Effective dynamical Mordell-Lang for surface maps of small topological degree](Effective%20dynamical%20Mordell-Lang%20for%20surface%20maps%20of%20small%20topological%20degree/paper.pdf) · [Lean](Effective%20dynamical%20Mordell-Lang%20for%20surface%20maps%20of%20small%20topological%20degree/Lean)
 - [Uniform torsion over solvable extensions](Uniform%20torsion%20over%20solvable%20extensions/paper.pdf) · [Lean](Uniform%20torsion%20over%20solvable%20extensions/Lean)
+- [Monodromy towers and torsion over solvable extensions](Monodromy%20towers%20and%20torsion%20over%20solvable%20extensions/paper.pdf) · [LaTeX](Monodromy%20towers%20and%20torsion%20over%20solvable%20extensions/paper.tex) · [Lean in progress](Monodromy%20towers%20and%20torsion%20over%20solvable%20extensions/Lean)
+- [Abelian logarithms, elliptic heights and crystalline Frobenius](Abelian%20logarithms%2C%20elliptic%20heights%20and%20crystalline%20Frobenius/paper.pdf) · [LaTeX](Abelian%20logarithms%2C%20elliptic%20heights%20and%20crystalline%20Frobenius/paper.tex) · [Lean in progress](Abelian%20logarithms%2C%20elliptic%20heights%20and%20crystalline%20Frobenius/Lean)

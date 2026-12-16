@@ -1,0 +1,66 @@
+import Q484.Readout.SectionProduct
+import Q484.Readout.SectionPolynomial
+import Q484.Readout.IdealPolynomial
+import Q484.Readout.SectionEval
+import Q484.Readout.ConstantDen
+open CategoryTheory AlgebraicGeometry
+open scoped CategoryTheory.MonObj NumberField Classical
+namespace Q484.Readout
+open Q484.Geometry Q484.Arch Q484.Spread Q484.TangentBase Q484.Smooth
+
+variable {K L : Type} [Field K] [Field L] [Algebra K L]
+    {A : AbelianVariety K} {E : VectorExtension A} {ρ : Type} [Fintype ρ] {n : ℕ}
+
+set_option maxHeartbeats 4500000
+set_option backward.isDefEq.respectTransparency false
+
+theorem integralSectionProduct [NumberField K]
+    {base : fieldSource K ⟶ E.total} (C : RegularChart E.total base ρ) (hU : IsAffineOpen C.U)
+    (c : E.parameters (Fin n)) (good : chartGood c)
+    (gen : letI := (sectionConstants C).toAlgebra
+           ∀ s : Γ(E.total.left,C.U), ∃ p : MvPolynomial ρ K, MvPolynomial.aeval C.coord p = s) :
+    ∃ a b : ℕ, 0 < b ∧
+    ∀ {L : Type} [Field L] [NumberField L] [Algebra K L] {T : Type} {d : ℕ}
+      (ψ : T → L →+* ℂ) (w : T → Fin d → ℂ) (I : Ideal (𝓞 L)) (B : ℕ)
+      (i : Fin d) (e : Option (Fin n) → Fin n ↪ Fin d)
+      (x : L) (_ : IdealClears I x) (y : Option (Fin n) → fieldRows E.total L)
+      (hy : ∀ j, (y j).toMul.left (⊥ : PrimeSpectrum L) ∈ C.U)
+      (z : T → Unit ⊕ (Option (Fin n) × ρ) → ℂ),
+      (∀ t, z t (.inl ()) = ψ t x + w t i) →
+      (∀ t j u, sectionTube C c good (ψ t) (y j) (C.coord u)
+        (fun l => w t (e j l)) (z t (.inr (j,u)))) →
+      (∀ j u, IdealClears I (sectionValue C.U (C.coord u) (y j).toMul.left (hy j))) →
+      ∀ u, IntegralSeries ψ w I (I ^ a * Ideal.span {(b : 𝓞 L)}) B 1 (fun t => z t u) := by
+  classical
+  letI := (sectionConstants C).toAlgebra
+  obtain ⟨D,F,hF,_,hD⟩ := sectionPolynomial (E := E) C hU c good gen
+  obtain ⟨b,hb,hb'⟩ := constantDen (fun p : Fin n × ρ => F p.1 p.2)
+  let a := Finset.univ.sup (fun p : Fin n × ρ => (F p.1 p.2).totalDegree)
+  refine ⟨a,b,hb,?_⟩
+  intro L _ _ _ T d ψ w I B i e x hx y hy z h0 ht hw
+  refine productSeries ψ w I (I ^ a * Ideal.span {(b : 𝓞 L)}) B i e x hx
+    (fun j u => sectionJet C (fun l => D l) (y j) (hy j) (C.coord u)) ?_ z h0 ?_
+  · intro j u
+    let ev := sectionRing C (y j).toMul (hy j)
+    have hd (l : Fin n) (v : ρ) :
+        IdealFlow (K := K) C.coord ev I (D l (C.coord v)) (I * (I ^ a * Ideal.span {(b : 𝓞 L)})) := by
+      refine idealFlow_generator_deriv C.coord ev I _ (D l) v (F l v) (hF l v) a ?_ ?_
+      · exact le_trans (Finset.le_sup (f := fun p : Fin n × ρ => (F p.1 p.2).totalDegree)
+          (Finset.mem_univ (l,v))) (Nat.le_succ a)
+      · intro m hm
+        change IdealClears _ (sectionRing C (y j).toMul (hy j) (sectionConstants C ((F l v).coeff m)))
+        rw [sectionRing_constants]
+        exact hb' L (l,v) m hm
+    refine algebraicJet_clears_direct (fun l => D l) ev (C.coord u) ?_
+    intro m _ q
+    exact ((IdealFlow.gen (K := K) (X := C.coord) (ev := ev) (I := I) u).word D hd q).eval (hw j)
+  · intro t j u
+    letI : Algebra K ℂ := ((ψ t).comp (algebraMap K L)).toAlgebra
+    let σ : L →ₐ[K] ℂ := { ψ t with commutes' := fun _ => rfl }
+    obtain ⟨exp,h,R,W,hr,hm,hb'',hz⟩ := ht t j u
+    rw [hz]
+    exact sectionJet_radius C h (baseCoordinates ℂ c good) (fun l => D l) hD σ (y j) (hy j)
+      (C.coord u) hm hb'' (fun l => w t (e j l)) hr
+
+end Q484.Readout
+
