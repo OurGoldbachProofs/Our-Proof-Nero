@@ -868,26 +868,49 @@ dimension and general type over a number field, compute a proper closed
 subset containing all its rational points.
 \end{quote}
 
-This follows from Theorem~A of the preprint \cite{Vojta}. Indeed take
-empty boundary, relative degree one and the canonical bundle for both
-height presentations, with tolerance $1/2$. Take $H$ from the supplied projective embedding and find a nonzero section of $aK-H$ by increasing $a$.
-Take $K+T=bH$, increasing $b$ until $T=bH-K$ is globally generated and
+Apply Theorem~A of \cite{Vojta} over the given field $k$, with empty
+boundary, relative degree one and tolerance $1/2$. We describe the
+height presentation since it determines the exceptional set returned
+by the algorithm. Let $H$ be the embedding bundle and find a nonzero
+section $s$ of $aK-H$ for some $a>0$. Such a section exists by
+bigness. Conversely its powers embed the sections of $mH$ into those
+of $maK$, certifying bigness.
+
+Choose $b\ge1$ and generators of $T=bH-K$. To obtain them, take
+generators of $-K$ on each standard affine open $x_i\ne0$ and
+multiply by $x_i^b$. On every other chart a sufficiently high power
+of $x_i/x_j$ clears the localisation denominators. The extensions
+agree on overlaps by integrality and still generate on the original
+open. One can therefore enumerate $b$ and local expressions together,
+testing transitions and the absence of common zeros. Present $K$ as
+$bH-T$ in both places in Theorem~A, using all degree $b$ monomials.
+Writing $h$ for the embedding height gives $h_K=bh-h_T$ exactly.
+
+Multiply $s$ by each coordinate and every product of $a$ generators
+of $T$. On $x_j\ne0$ divide each resulting section by $x_j^{ab}$
+and express it as a polynomial in the coordinate ratios. Choose
+$c\ge0$ so that all these polynomials have degree at most $ab+c$.
+Homogenising on each chart represents the original products times
+$x_j^c$ by forms of degree $ab+c$ globally, by density.
+Omit identically zero coordinates. Off $V(s)$ the height of the
+whole array satisfies
 \[
- \operatorname{Sym}^a H^0(K+T)\longrightarrow H^0(a(K+T))
+ (1+c)h+a h_T\le (ab+c)h+C .
 \]
-is surjective. This can be tested by linear algebra and holds for
-$K+T$ a sufficiently high power of a very ample bundle. Use complete bases for both systems. Express all
-products of the section, a coordinate of $H$ and $a$ generators of $T$
-as degree $a$ forms in the coordinates of $K+T$. The elementary height
-bound for these forms gives $h_H+a h_T\le a h_{K+T}+c$ off the divisor:
-one can take $c$ to be the logarithmic projective height of the whole
-coefficient array plus the logarithm of the number of monomials.
-Thus $h_K\ge-c/a$. Prescribe in Theorem~A an integer strictly below
-$-c/(2a)-\log|\operatorname{disc} k|/[k:\mathbb Q]$ over the given
-field $k$, using rational upper estimates for the subtracted quantities. Use the constant equation $1$ for the empty boundary.
-The inequality would imply $h_K/2<-c/(2a)$. No rational point outside the two exceptional sets can
-satisfy the inequality. Their union is proper. This use of the
-effective exceptional set goes beyond qualitative non-density.
+Indeed the local maximum of the products is the product of the
+maxima, and the common factor from $s$ cancels. For $C$ take an
+upper bound for the projective height of the coefficient array plus
+the logarithm of the number of monomials. Clearing denominators and
+using root bounds on the conjugates gives a rational upper estimate.
+Thus $h_K\ge-C/a$.
+
+Use the constant equation $1$ for the empty boundary, so its counting
+term vanishes. Prescribe an integer strictly below
+$-C/(2a)-\log|\operatorname{disc} k|/[k:\mathbb Q]$, using the
+discriminant of an integral power basis as an upper bound for the
+absolute field discriminant. A rational point outside the returned
+closed set and $V(s)$ would satisfy $h_K/2<-C/(2a)$. Their union
+is proper by integrality and is the closed set we use below.
 
 \begin{theorem}\label{thm:count}
 Given an algorithm for the non-density problem displayed above over every finite extension of $k$,
@@ -917,17 +940,23 @@ their intersections. Their complement has smaller generic dimension.
 After shrinking, its contribution is bounded by recursion. If the
 generic dimension has dropped, recurse immediately.
 
-Separate the geometric components of this smooth open by factoring
-through the finite étale scheme of generic components, spread out over
-a dense open of the base. For clarity, decompose over an algebraic
-closure of the function field, adjoining the finitely many coefficients
-of defining ideals and taking a Galois closure. The permuted factors
-of the split component algebra descend by taking invariants. The map
-selecting the component is defined on disjoint opens. Its equations
-and those of the finite étale algebra spread by clearing denominators.
-A rational point selects a rational component, so a bound for each new
-family multiplied by the degree of the cover suffices, summed over
-pieces. The new bases have the same dimension. Subsequent shrinkings on
+On each retained affine open let $F$ be the base function field
+and take its relative algebraic closure in the function field of
+the component. This extension is finite. Adjoining a transcendence
+basis bounds the degree of every finite subextension by the same
+finite degree, so one of maximal degree contains them all.
+Shrink the open until a primitive element is regular. Its value
+selects a unique root of its minimal polynomial. The coordinate
+ring now contains the extension field, over which the open is
+geometrically integral. Indeed a monic factor of an irreducible
+polynomial over that field would have coefficients algebraic over
+it and hence already in it. Tensor first with finite simple
+extensions and then pass to their union. Spread the minimal
+polynomial and the selecting function over a dense open, inverting
+the discriminant. This gives a finite \'etale change of base.
+A rational point selects a rational lift. Multiply the bound on
+the new family by the degree and add over the retained pieces.
+The new bases have the same dimension. Subsequent shrinkings on
 them contribute lower-dimensional base problems there. Remove the
 closure of the image of the nonsmooth locus of the new morphism;
 generic smoothness of the given open makes this closure proper. Shrink to smooth bases.
@@ -989,6 +1018,63 @@ $i$-tuples over $b$ in $Z_i$: each shorter tuple has too many
 extensions to lie in $O_{i-1}$. Consequently $b\in Z_0$.
 Recurse on this proper closed subset of the base and take the maximum
 with all $M_i$. This completes the algorithm.
+Here is a finite search implementing the induction. It also avoids
+computing a resolution. Record each family by constructible
+relations on affine charts. Assign a point to its first chart and
+encode each required inverse by one extra coordinate. Order all
+finite labelled trees by encoding length and require the prescribed
+input at the root. The following five rules suffice.
+\begin{enumerate}
+\item Certify a bound $b$ by excluding $b+1$ distinct geometric
+points in a fibre. This includes empty fibres.
+\item Cover a relation by finitely many subrelations and add the
+bounds, extending each by the empty relation off its base.
+\item Give a relation assigning at most $D$ lifts to each base point
+and a graph assigning exactly one of them to each point of the
+family. Check that the lifted pair belongs to the child. Multiply
+its bound by $D$.
+\item Extend the number field by a specified finite extension,
+keeping the equations and the bound. The old points inject into
+the new ones.
+\item Give the sets $O_i$ above, including $O_n$. Over the complement
+of $O_0$ take the original family. Over each $O_{i-1}$ take the
+last coordinates which fail to extend the prefix into $O_i$.
+Check these relations in both directions and take the maximum
+of the child bounds.
+\end{enumerate}
+In the last rule certify that each tuple in $O_n$ has a unique
+geometric image on the verified target outside the very closed set
+returned for that target over the current field. Normalise at the
+first nonzero projective coordinate. Uniqueness gives rationality
+on rational inputs, as in the third rule. If a fibre exceeded the
+maximum, one could extend a rational prefix successively into
+every $O_i$, contradicting the last check. Repetitions are allowed.
+
+All graph tests use elimination. For example, to eliminate one
+variable, branch on the degrees and take the product of the
+inequations. If every equation vanishes identically the product
+must be a nonzero polynomial. Otherwise the monic gcd of the
+equations must have positive degree $d$ and must not divide the
+$d$th power of that product, by the root multiplicities.
+Branching on remainders terminates by strict degree decrease.
+Call the arithmetic algorithm only after checking its domain.
+Equivalently include its finite computation from the exact input
+to the decoded answer and check each transition.
+
+For existence of the last rule one may transfer all coefficients
+at once. Choose a nonempty principal domain mapping into one affine
+target chart, with image containing a nonempty principal open there.
+The two nonemptiness conditions, the fraction identities and the
+existence of a preimage for every point of that open are first-order
+conditions together with the target and section tests. Transfer them
+before computing the exceptional set. Over the resulting finite
+extension use its complement on the domain for $O_n$ and project
+successively. This version uses the fourth rule and needs no descent
+of the exceptional set. Equal-dimensional changes above are finite
+preparations. The omitted loci have smaller fibre dimension after
+shrinking, and the discarded base has smaller dimension. The same
+strict decreases apply to the children of the last rule. Thus the
+induction supplies a finite tree, and enumeration reaches one.
 \end{proof}
 
 \begin{corollary}\label{cor:degree}
@@ -1068,41 +1154,53 @@ Use the Hilbert schemes for these polynomials and mark the origin and
 Gotzmann construction (Haiman and Sturmfels, \emph{Multigraded Hilbert
 schemes}, arXiv:math/0201271v1, \S4, Lemma~4.1 and Proposition~4.2). The following tests define an effective constructible
 set over \(k\).
-Require a smooth connected nondegenerate variety of dimension \(a\).
-Require that the graph lie in its triple product, be smooth, and
-project bijectively on geometric points to the first two factors.
-This projection is an isomorphism. Indeed it is proper quasi-finite,
-hence finite, and the unique dominating component is birational by
-characteristic zero. Normality of the target gives the assertion on
-that component, leaving no points for any other component.
-Check the commutative group axioms, including existence of inverses,
-and that the marked points form a basis of the \(N\)-torsion.
-Require that the divisor be effective Cartier, invariant under inversion,
-and that its \(2N\)-fold multiple be a hyperplane section as a scheme.
-These tests suffice for a principal polarisation, since the divisor
-is then ample with Euler characteristic one. Nondegeneracy and
-Riemann--Roch ensure completeness of the embedding.
+Require smoothness of pure dimension $a$ and nondegeneracy.
+Require the addition graph to be a smooth closed subscheme of the
+triple product projecting bijectively on geometric points to the
+first two factors. This projection is proper and quasi-finite,
+hence finite. Over each connected component of the smooth target
+a dominating component is birational by characteristic zero, hence
+isomorphic by normality. Smoothness makes the source components
+disjoint, and bijectivity leaves no further component.
+Check the commutative group axioms on geometric points, including
+existence of inverses. The shear $(x,y)\mapsto(x,x+y)$ is an
+isomorphism by the same argument, so inversion is regular.
 
-For clarity, the scheme tests here use saturated ideals. On affine
-charts one can stratify by specialised Gr\"obner bases, computing first
-over the generic point of each irreducible component and removing the
-zero loci of the finitely many denominators and leading coefficients
-needed for the calculations, then recurring on the complement.
-This applies also to saturation by elimination, to the powers of the
-divisor ideal modulo the ambient ideal of the variety, and to the
-Jacobian and local generator tests. On a smooth connected variety a
-nonzero proper ideal locally generated by one element defines an
-effective Cartier divisor. Connectedness of a smooth projective fibre
-can be tested by \(h^0(\mathcal O)=1\), computed by the graded
-resolution algorithm on the same kind of stratification (spread out
-the resolution and its exactness by generic freeness, or use
-specialised syzygy bases). Inversion is a morphism, as also follows
-by projecting its reduced graph by the same finite birational argument.
-It acts projectively for the required symmetric embeddings. To test
-symmetry before knowing this, require a projective transformation
-inducing inversion and preserving the divisor ideal. All remaining
-pointwise tests use elimination of quantifiers over algebraically
-closed fields.
+In the structure sheaf of this group require the $2N$th power of
+the divisor ideal $I$ to equal the ideal of a hyperplane section
+containing no component. This forces the divisor to be Cartier.
+Locally write $I^{2N}=(h)$ with $h$ a nonzero divisor. Express $h$
+as a sum of products $xy$ with $x\in I$ and $y\in I^{2N-1}$.
+Some $xy/h$ is a unit in the local ring. For $z\in I$ the quotient
+$(zy/h)/(xy/h)$ belongs to that ring and multiplying it by $x$
+gives $z$. Thus $x$ generates $I$ and is a nonzero divisor.
+
+The identity component is an abelian variety of dimension $a$.
+The divisor bundle on it is ample since its $2N$th power is the
+embedding bundle. By Riemann--Roch its contribution to the leading
+coefficient of the Hilbert polynomial of the group is $(2N)^a$
+times a positive integer. The whole leading coefficient is $(2N)^a$.
+Every other component would contribute positively in the same
+degree. Hence the group is connected and the divisor has Euler
+characteristic one, giving a principal polarisation. Nondegeneracy
+makes restriction of linear forms injective and both spaces have
+dimension $(2N)^a$ by Riemann--Roch and ample vanishing.
+The embedding is therefore complete. Require a projective
+transformation inducing inversion and preserving the divisor ideal,
+and check that the marked points form a basis of the $N$-torsion.
+
+For the scheme tests use the actual ideals on standard affine charts,
+including multiplicities. Run the ideal algorithms symbolically,
+branching on zero tests and discarding inconsistent branches by
+elimination. This gives a finite tree. Otherwise an infinite path
+would have every finite collection of its conditions realisable.
+The ideal generated by its equalities would be disjoint from the
+multiplicative set of its inequations, since a violation uses only
+finitely many conditions. Localise, pass to a residue field and take
+its algebraic closure. The resulting parameters realise the entire
+path, contrary to termination over that field. This applies to
+saturation, ideal powers and the Jacobian tests, with denominators
+inverted only on the corresponding nonvanishing branches.
 
 Finally, translation by any marked basis point acts projectively
 since the embedding bundle induces \(2N\lambda\). Compute its lifts
@@ -1123,7 +1221,7 @@ polarised varieties exactly when they are projectively equivalent,
 by canonicity of the embedding and torsion-freeness of the homomorphism
 group of abelian varieties.
 
-Enumerate smooth geometrically integral locally closed schemes in
+Enumerate nonempty smooth locally closed schemes of pure dimension in
 projective spaces over \(k\), with finite open covers and morphisms
 on the charts to the Hilbert and marking spaces just described.
 Require their geometric images to pass the tests after forgetting
@@ -1146,12 +1244,21 @@ the smooth base. The hyperplane bundle on each chart induces a
 homomorphism to the dual killing the full \(2N\)-torsion, as can be
 checked on geometric fibres since this torsion is finite \'etale over
 a reduced base. It factors uniquely through multiplication by \(2N\).
+Indeed the two pullbacks along the fibre product of multiplication
+by $2N$ agree, since the two arguments differ by a point of its
+kernel. Faithfully flat descent gives the factorisation and the
+same argument on the product gives the group law.
 The resulting principal polarisations agree on overlaps and the
 markings are symplectic. The classifying morphism to the true fine
-moduli scheme is bijective on geometric points. It is quasi-finite
-and birational in characteristic zero, hence an open immersion by
-Zariski's main theorem and normality of the target. Surjectivity
-finishes the proof.
+moduli scheme is bijective on geometric points and hence quasi-finite.
+Over an algebraic closure some component dominates the integral
+target, so its dimension equals that of the target. By purity and
+quasi-finiteness every component then dominates. Two components
+would have images containing intersecting dense opens, contradicting
+bijectivity since smooth components are disjoint. The candidate is
+therefore geometrically integral. In characteristic zero the map
+is birational, hence an open immersion by Zariski's main theorem
+and normality of the target. Surjectivity finishes the proof.
 \end{proof}
 
 In applying the lemma to a principally polarised \(A/F\), the field
@@ -1194,8 +1301,12 @@ Let \(X/K\) be a principally polarised abelian variety of dimension
  [L:\mathbb Q]\le d\,|\operatorname{GL}_{2m}(\mathbb Z/N\mathbb Z)|.
 \]
 By Corollary~\ref{cor:degree} we can choose a positive integer
-\(C\), depending only on \(m,d\), such that \(\#Y(L)\le C\). Here
-we take the least such power of three and the first eligible primes. Choose \(C+1\) distinct primes
+\(C\), depending only on \(m,d\), such that \(\#Y(L)\le C\).
+At each degree sum the chart bounds, assigning each actual point to
+the solution on its first chart. Take the maximum of these sums over
+the allowed degrees, enlarged to at least one. This choice precedes
+the choice of $X$ and of its endomorphisms.
+Here we take the least such power of three and the first eligible primes. Choose \(C+1\) distinct primes
 \(p\equiv 1\pmod 4\), and let \(P\) be the largest of them.
 
 Write \(E:=\operatorname{End}_K(X)\) and denote the Rosati involution
@@ -1211,6 +1322,29 @@ linearity. The principal polarisation makes \(*\) integral on
 metric induced by the polarisation. Thus the inner product is
 integral on \(E\) and its norm is the Hilbert--Schmidt norm, with
 \(\|xy\|\le\|x\|\|y\|\) and \(\|1\|=\sqrt{2m}\).
+For clarity, use the same lattice $\Lambda=H_1(X(\mathbb C),\mathbb Z)$
+for the metric and the level structure. In the complex torus
+description a loop lifts to a path whose endpoint difference is
+in $\Lambda$. This identifies the fundamental group, already
+abelian, with the period lattice. Every endomorphism acts by its
+complex linear lift and the action is faithful since the lattice
+spans. Write $\psi$ for the Riemann form and $J$ for the complex
+structure, with $\psi(Jx,x)>0$ for $x\ne0$. The polarisation
+identifies the lattice with its dual by contraction with $\psi$.
+Indeed the mixed term of the pullback of the polarising bundle
+by addition, after removing the two projection factors, is
+$\psi(x,y)$ on $(x,0),(0,y)$. This is the pullback of the
+normalised Poincar\'e bundle by the polarisation on the second
+factor. Pulling back on the first factor acts by the dual map
+on the second. Thus
+\[
+ \psi(ux,y)=\psi(x,u^*y),\qquad
+ \psi(Jux,y)=\psi(Jx,u^*y).
+\]
+An orthonormal basis for this last metric gives transpose as
+adjoint, while the integral basis gives integral traces. On the
+fourth power take the orthogonal direct sum in the same order
+as the four factors.
 
 Let \(\lambda_j\) be the successive minima of this lattice.
 Suppose that for some \(1\le i<\operatorname{rank}_{\mathbb Z}E\)
@@ -1254,13 +1388,22 @@ Consequently, if \(\mu\) is the product polarisation, the integral
 homomorphism \(\mu T_p^*T_p\) is a principal polarisation over \(K\).
 Indeed, its Riemann form is the pullback by \(T_p\) of the form
 of \(\mu\), hence is positive and unimodular.
+The determinant of the pulled-back form changes by
+$(\det T_p)^2=1$. Equivalently, after pullback by multiplication
+by $p$ the homomorphism is the polarisation $(pT_p)^*\mu$.
 
 Fix a symplectic level \(N\) marking \(\alpha\) for \(\mu\) over
 \(L\). Since \(p\nmid N\), both \(T_p\) and its inverse act on
 \(X^4[N]\) over \(K\). The Weil pairing for \(\mu T_p^*T_p\) is the
 pullback of the original pairing by \(T_p\), so \(T_p^{-1}\alpha\)
-is a symplectic marking for the new polarisation. These \(C+1\)
-marked varieties give points of \(Y(L)\). Two of them, indexed by
+is a symplectic marking for the new polarisation.
+Indeed division by $N$ identifies $\Lambda^4/N\Lambda^4$ with
+the level group, compatibly with integral endomorphisms. Apply
+functoriality of the Weil pairing to $pT_p$. The two pairings
+in the pullback identity then agree after raising to $p^2$,
+which is invertible modulo $N$. All markings therefore use the
+single field $L$.
+These \(C+1\) marked varieties give points of \(Y(L)\). Two of them, indexed by
 distinct primes \(p,q\), must represent the same point.
 
 Let \(f\) be a geometric isomorphism from the marked variety for
@@ -1737,10 +1880,13 @@ Then \([G:H]\leq (n^2)!\). The map
  h\longmapsto\bigl(xZ\longmapsto hxh^{-1}x^{-1}\bigr)
 \]
 is a homomorphism since the commutators in the formula are central.
-Its kernel is \(C_G(N)=Z\). The scalar group \(Z\) lies in the multiplicative group of a field,
-so a cyclic group of order \(m\) has at most \(m\) homomorphisms to
-\(Z\), one for each possible image of a generator among the roots of \(x^m=1\). Decomposing the abelian group \(N/Z\) into cyclic factors
-gives \([H:Z]\leq |N/Z|\leq n^2\).
+Its kernel is \(C_G(N)=Z\). Distinct characters of \(N/Z\) with
+values in the scalar group are linearly independent as field-valued
+functions. In a shortest relation translate by an element on which
+two characters differ, then subtract a multiple of the original
+relation cancelling one but not the other. This contradicts
+minimality. The function space has dimension \(|N/Z|\), giving
+\([H:Z]\le |N/Z|\le n^2\).
 As \(Z\) preserves every line, it remains to compare the two bounds. For \(n\ge 2\), we have \(n\le (n-1)^2+1\le n^2\), so
 \[
  nJ(n-1) \le (n-1)^2\bigl((n-1)^2+1\bigr)! \le n^2(n^2)!=J(n). \qedhere
@@ -1819,17 +1965,22 @@ is in the ideal of a list of order $k$, a representation after
 multiplying $f$ by a nonzero integer $u$ gives order at least
 $k-\lceil\log_2|u|\rceil$ for $f$. All losses below are of this form.
 
-Use induction on the dimension of the rational zero scheme.
-The unit ideal is immediate by representing $1$. Decompose the radical
-as an intersection of primes by rational primary decomposition.
-For every product choosing one generator from each prime, compute a
-positive power lying in the original ideal, together with a representation.
-For $s$ primes, maximum power $e$ and maximum loss $c$, an input of
-order at least $es t+c$ has order at least $t$ on one prime list:
-otherwise choose in each a generator of order less than $t$.
-The zero ideal needs no approximation. Thus it suffices to treat
-a prime ideal of the same or lower dimension. These affine thresholds
-can always be replaced by multiplicative ones since $n\ge1$.
+Use Noetherian induction on the ideal generated over $\mathbb Q$,
+passing to strictly larger ideals. For the zero ideal take constant
+one. If the list generates the unit ideal, represent a nonzero
+integer $u$ in the integral ideal and take
+$1+\lceil\log_2|u|\rceil$. Otherwise, if the ideal is not prime,
+choose integral polynomials $a,b$ outside it whose product lies
+in it. Clear denominators to obtain
+\[
+ uab=\sum_i h_i f_i,\qquad 0\ne u\in\mathbb Z ,
+\]
+where the $f_i$ are the listed equations. Let $A_1,A_2$ be the
+constants after adjoining $a$ and $b$ separately. Take
+$A_1+A_2+\lceil\log_2|u|\rceil$. At the prescribed input order
+the sum of the orders of $a,b$ is at least $(A_1+A_2)n$, since
+$n\ge1$. One child applies and its solution solves the original
+equations. It remains to treat a nonzero prime ideal.
 
 For a nonzero prime of codimension $r$ choose $r$ generators
 $f_1,\ldots,f_r$ whose Jacobian has an $r$-rowed minor $J$ nonzero
@@ -1849,6 +2000,12 @@ of order at least $(2A'+2)n-v_\ell(J)$. Indeed the adjugate Newton
 step has at least this order, preserves the determinant valuation and
 leaves errors of at least twice the step order. Iteration converges.
 The value of $q$ remains nonzero, so every original equation vanishes.
+To compute the constant, enumerate finite trees with these rules.
+At a split check the integral identity, and at a Jacobian step
+check the minor and the representations of all $qf_i$ before
+adjoining $qJ$. The estimates require neither primality nor strict
+enlargement as tests. These properties were used to prove existence
+of a finite tree, so the enumeration terminates.
 \end{proof}
 
 \subsection{The derived series of a Lie lattice}\label{sec:lie-growth}
@@ -1926,6 +2083,10 @@ on each rational closed subvariety of this parameter space satisfying
 Jacobi, by induction on dimension. Rational irreducible components
 can be treated separately, and a component where \(f\) vanishes
 identically has no inputs.
+Equivalently, use the preceding binary split on the defining
+ideal. Here the equations hold exactly, so one factor vanishes
+and the maximum of the two child constants suffices. The entry
+$f$ remains fixed throughout the tree.
 
 On an irreducible component with coordinate ring \(A\), over an
 algebraic closure of its fraction field there is an exact \(u\)
@@ -2211,7 +2372,6 @@ matrices congruent to the identity modulo \(2^s\) is congruent to
 the identity modulo \(2^{2s}\). Thus the \(h\)-th derived group fixes
 \(E[2^{2^h}]\), and \(E^g\) gives the claimed lower bound.
 This completes the proof of Theorem~\ref{thm:main}.
-
 \par\smallskip\noindent\textit{Formalization.}\enspace
 The accompanying \href{https://github.com/Nero-17/Some-conjectures/tree/main/Monodromy\%20towers\%20and\%20torsion\%20over\%20solvable\%20extensions/Lean}{Lean sources} include the earlier formalization of the
 qualitative torsion bounds and the ongoing development for this paper.
@@ -2293,6 +2453,10 @@ coordinates and use all these finitely many hyperplanes on every
 cone. The cuts are coherent, as witnessed by the sum of the absolute
 values of the forms. After a regular refinement the vanishing locus
 on each cone is a face, since every form has constant weak sign there.
+For projectivity use the normalised blowup associated with this
+order function and then a smooth strict toroidal refinement
+(\href{https://arxiv.org/abs/alg-geom/9609013}{Abramovich--Wang},
+Theorems~1.1 and~0.2 with trivial group).
 Replace $(X,D)$ by this smooth modification. In its coordinates put
 $|v|=\sum_i v_i$, the order of the new reduced boundary on the ray.
 
@@ -2305,11 +2469,14 @@ subgroup of level three is torsion-free. Take a smooth projective
 toroidal resolution $f:Y\to X$ of the normalisation in this cover.
 Let $D_\infty$ be the reduced union of boundary divisors of $Y$
 lying on infinite rays. The variation extends over $Y-D_\infty$.
-Indeed at an intersection of the remaining boundary divisors all
-local monodromies upstairs are trivial. Schmid's nilpotent orbit
+At a crossing the meridians generate the local fundamental group.
+Each remaining meridian has finite image trivial modulo three,
+including those introduced by the refinement. All nilpotent
+logarithms therefore vanish simultaneously.
+Schmid's nilpotent orbit
 theorem (\emph{Variation of Hodge structure: the singularities of the
 period mapping}, Theorem 4.12) then extends the period map into the
-period domain, since all nilpotent logarithms vanish. The local
+period domain. The local
 system extends and horizontality holds by continuity.
 By Brunebarbe and Cadorel, \emph{Hyperbolicity of varieties supporting
 a variation of Hodge structure}, Theorem 1.1(1),
@@ -2395,13 +2562,16 @@ of $v$ by
  \sum_{j=0}^{m-1}
  h^0\bigl(B_{n,v},g_n^*\mathcal O_{X'}(mL-jE_v)\bigr).
 \]
-Fix $q$ clearing the denominators of $L$ and an ample integral $A$
-such that $qA-qL+tE_v$ is globally generated for every integer
-$0\le t\le q$ and every short ray. For $q\mid m$,
-$mA-mL+jE_v$ is globally generated by writing $j$ as a sum of
-$m/q$ such integers. A section avoiding all associated points of
-$B_{n,v}$ after pullback bounds each summand by
-$h^0(B_{n,v},mg_n^*A)$. The Hilbert polynomial of this last sheaf
+Fix $q$ clearing the denominators of $L$ and of the preceding
+comparison on the fixed cover. Take an ample integral $H$ so large
+that $q(H-L)$, $H$ and all $H+E_v$ are globally generated. Put
+$A=2H$. For $q\mid m$ and $0\le j<m$ use
+\[
+ mA-mL+jE_v=(m/q)q(H-L)+(m-j)H+j(H+E_v).
+\]
+A section avoiding all associated points of $B_{n,v}$ after
+pullback bounds each summand by $h^0(B_{n,v},mg_n^*A)$.
+The Hilbert polynomial of this last sheaf
 as a function of $m$ has coefficient of $m^{r-1}$ equal to
 \[
  \frac{A^{r-1}\cdot E_v}{(r-1)!}
@@ -2424,13 +2594,21 @@ over $E_v$. For an unmarked finite component the term $E_v/s_v$
 supplies at least $m$ zeros. For an unmarked infinite component
 the first estimate suffices. On marked components the imposed
 vanishing supplies at least $m$ zeros. The surviving sections
-therefore give regular pluricanonical forms. Birational invariance
-of plurigenera gives
+therefore give regular pluricanonical forms. Write $\rho(n,v)$
+for the sum of $e_C\deg(C/E_v)$ over the marked components and set
 \[
-       \operatorname{vol}(K_{Y_n})
-       \ge d_n\operatorname{vol}(L)-o(d_n).
+ c_L=\limsup_{\substack{m\to\infty\\q\mid m}}
+       \frac{r!\,h^0(X',mL)}{m^r}>0 .
 \]
-This proves the theorem.
+The comparison by a generic basis gives $d_n c_L$ for the pullback
+at each fixed $n$. The normalised cost bound has an ordinary limit
+along the same multiples by the Hilbert polynomial. Hence
+\[
+ \operatorname{vol}(K_{Y_n})\ge
+ d_n c_L-r\sum_v (A^{r-1}\cdot E_v)\rho(n,v).
+\]
+Divide by $d_n$. There are only finitely many short rays and each
+ratio $\rho(n,v)/d_n$ tends to zero. This proves the theorem.
 \end{proof}
 
   \section{Geometric towers and uniform specialisation}\label{sec:finiteimages}
@@ -2534,14 +2712,39 @@ polarisation gives a polarisation, and the bracket is a flat Hodge
 tensor. The connected geometric algebraic monodromy on this variation
 is \(\operatorname{Inn}(\mathfrak a)\).
 
-Over \(\mathbb C\) use the algebraicity of the period image
-of Bakker--Brunebarbe--Tsimerman \cite{BBT} to factor the period map through a
-dominant algebraic map with quasi-finite period map on the image.
-Take the relative algebraic closure of the image function field
-in \(\mathbb C(S)\) and shrink. This gives a smooth map with
-geometrically connected fibres to a smooth base \(V\), generically
-finite over the period image. The base has positive dimension since
-constant period would put the integral monodromy in a compact
+We construct the period quotient on this fixed stage. For the
+period factorisation take, if necessary, a connected finite Galois
+cover killing the component group of algebraic monodromy, preserving
+the period domain component and imposing level three on the retained
+lattice. Take the normal core of the intersection of these finite-index
+subgroups. The connected monodromy lies in the generic Mumford--Tate
+group of the retained variation. Use the arithmetic subgroup preserving
+its lattice and component and acting trivially modulo three.
+By Bakker--Brunebarbe--Tsimerman \cite[Theorem~1.1]{BBT} the period
+map upstairs factors through a dominant algebraic map followed by an
+immersion on a smooth open of the image.
+
+Evaluate this algebraic map at all deck translates, on the common
+dense open where the values lie in one affine chart. For each value
+with coordinates $z_1,\ldots,z_t$ form the linear polynomial
+$X_0+\sum_i z_iX_i$. The coefficients of the product over the deck
+group are invariant rational functions, hence give a rational map
+on $S$. Unique factorisation recovers the unordered tuple, with
+multiplicities. Thus the coefficient image has the dimension of
+the ordered tuple image. The translated maps have the same
+differential kernel at a general point, since flat markings of
+the original variation differ by constant changes of frame.
+The tuple has the rank of a single map. In characteristic zero
+the coefficient map has this same generic rank, and its differential
+kernel contains, hence equals, the kernel for the tuple.
+
+Take the relative algebraic closure of the coefficient image field
+in $\mathbb C(S)$ and shrink. This gives a smooth map with
+geometrically connected fibres to a smooth base $V$. The finite
+change of image is generically \'etale. Thus the lifted filtration
+is constant along fibre paths in flat coordinates and has full
+transverse rank on a dense open. The base has positive dimension
+since constant period would put the integral monodromy in a compact
 stabiliser, contradicting the positive-dimensional adjoint image.
 
 
@@ -2570,13 +2773,24 @@ its period map quasi-finite.
 
 
 In particular the fibre group acts trivially on every sheet, by
-the choice of $b$. By the exact sequence and Riemann existence,
-all the restricted covers are pullbacks of connected finite
-\'etale covers of $V$ of the same degrees. Every loop downstairs
-lifts to a loop upstairs. The fixed-sheet assertion thus holds
-on $V$ for every loop nontrivial on its descended variation.
-The period map has full rank somewhere by quasi-finiteness.
-Theorem~\ref{thm:tower-volume} proves the asserted lower bound.
+the choice of $b$. Fix a base point and a lift at the fixed stage.
+For $j\ge b$ the endpoint of a lifted loop identifies the fibre
+with $\Delta_b/HU_j$. By exactness this very action factors through
+$\pi_1(V)$. Riemann existence gives a connected finite \'etale cover
+of $V$ whose pullback is the original restricted cover, since their
+pointed permutation sets agree. The identifications commute with
+reduction of cosets. Projection gives the required dominant rational
+map. Every loop downstairs lifts to a loop upstairs, so the fixed-sheet
+assertion holds for every loop acting nontrivially on the descended
+variation. Its period map has full rank somewhere. Use
+Theorem~\ref{thm:tower-volume} on this common base. In the notation
+of its proof we may take
+\[
+ c_H=\frac{c_L}{2[\Delta:HU_b]},
+\]
+where $\Delta$ denotes the original group. Indeed the degree over
+the fixed stage is $[\Delta:HU_j]/[\Delta:HU_b]$. The auxiliary
+period cover does not enter this index.
 
 Finally the space of closed subgroups is compact, by taking the
 inverse limit of subgroup sets of the finite congruence quotients.
@@ -2698,16 +2912,15 @@ Over $\mathbb C$ the same cover is attached to
 $\Delta\cap HU_j$, of index $[\Gamma:HU_j]$ in $\Delta$, tending
 to infinity. Theorem~\ref{thm:cadgeo} gives a dominant rational
 map to a positive-dimensional variety of general type at high level.
-This contradicts weak Bombieri--Lang. Indeed take a smooth projective
-model of the target and spread the map and target over an integral
-finitely generated $k$-algebra. After shrinking, the fibres are
-smooth projective and geometrically integral, and the maps dominant
-by constructibility of the image on the domain of definition.
-Bigness persists here by spreading a nonzero section of a multiple
-of the canonical bundle minus a very ample divisor, retaining
-nonvanishing on an open set of the parameter space. At a closed
-parameter the map is defined over a number field and the dense
-rational lifts give dense points there.
+Take a smooth projective model of the target. As in the proof of
+Theorem~\ref{thm:count}, transfer together its equations, a nonzero
+section of $aK-H$, the map on a principal domain and a nonempty
+open contained in the image. All are then defined over one finite
+extension of $k$. The rational lifts remain dense over this extension.
+Indeed on affine charts expand each vanishing polynomial in a
+$k$-basis of the extension and use density for each coefficient.
+Restriction to the domain preserves density there, so its image
+is dense on the transferred target, contrary to weak Bombieri--Lang.
 
 A compact $p$-adic Lie group is topologically finitely generated,
 so has finitely many open subgroups of bounded index. Stratifying
